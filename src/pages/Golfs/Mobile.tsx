@@ -667,7 +667,7 @@ function VosQuestionsDeGolf() {
           </div>
           <p>
             Oui. Les langues se décident au cadrage, avec les pages et les menus à traduire, avant le devis.
-            Le studio travaille lui-même en français et en anglais.
+            Château l’Arc Golf Club a ainsi son site en français et en anglais.
           </p>
         </div>
         <div className="mo-q">
@@ -744,6 +744,7 @@ function MoFt() {
             <Link to="/expertises/site-concept">Site concept</Link>
             <Link to="/expertises/e-commerce">E-commerce</Link>
             <Link to="/expertises/developpement-applications">Développement d’applications</Link>
+            <Link to="/expertises/configurateur-3d">Configurateur 3D</Link>
             <Link to="/expertises/saas">SaaS</Link>
             <Link to="/expertises/automatisations">Automatisations</Link>
             <Link to="/expertises/seo">SEO</Link>

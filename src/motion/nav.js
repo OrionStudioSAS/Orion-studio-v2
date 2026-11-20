@@ -36,6 +36,7 @@ const PATHS = {
   'site-concept': '/expertises/site-concept',
   'e-commerce': '/expertises/e-commerce',
   'developpement-applications': '/expertises/developpement-applications',
+  'configurateur-3d': '/expertises/configurateur-3d',
   saas: '/expertises/saas',
   automatisations: '/expertises/automatisations',
   seo: '/expertises/seo',

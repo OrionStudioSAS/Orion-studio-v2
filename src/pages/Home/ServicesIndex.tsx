@@ -42,6 +42,12 @@ const GROUPS: { title: string; items: Item[] }[] = [
         icon: '/px/picon-8236c841.svg',
       },
       {
+        id: 'configurateur-3d',
+        name: 'Configurateur 3D',
+        d: 'Vos clients composent leur produit en 3D, avec le prix en direct.',
+        icon: '/px/picon-3d.svg',
+      },
+      {
         id: 'saas',
         name: 'SaaS',
         d: 'Votre logiciel en ligne, de la première version au lancement.',
@@ -94,13 +100,14 @@ const LEADS: Record<string, string> = {
     'Fiches produits claires, panier fluide, paiement sans friction : une boutique Shopify sur mesure que vous gérez vous-même.',
   'developpement-applications':
     'Espaces clients, outils internes, back-offices : des applications web robustes, agréables à utiliser et faciles à faire évoluer.',
+  'configurateur-3d':
+    'Vos clients choisissent les options de votre produit, le voient en 3D et suivent le prix en direct. Vous recevez une commande ou un devis complet.',
   saas: 'Comptes utilisateurs, abonnements, tableaux de bord : votre logiciel en ligne, prêt à accueillir vos premiers clients et à grandir avec eux.',
   automatisations:
     'Une demi-journée dans vos locaux, offerte, pour repérer ce qui peut tourner tout seul. Ensuite, on est payés sur les heures que vos équipes gagnent.',
   seo: 'Audit, SEO technique, contenus et référencement local : votre site remonte sur les recherches qui amènent de vrais clients, pas seulement du trafic.',
   geo: 'Vos clients posent leurs questions aux IA. On structure votre site et vos contenus pour que votre marque apparaisse, et soit citée, dans leurs réponses.',
-  'sea':
-    'Search, Performance Max, campagnes locales : des campagnes construites et pilotées pour générer des demandes, avec des pages qui convertissent.',
+  sea: 'Search, Performance Max, campagnes locales : des campagnes construites et pilotées pour générer des demandes, avec des pages qui convertissent.',
 }
 
 // Les sites et applications : une vraie réalisation du studio, dans une fenêtre de navigateur.
@@ -111,7 +118,8 @@ const SHOTS: Record<string, { src: string; name: string }> = {
   'site-concept': { src: '/images/661531aedb86a4.jpg', name: 'Château l’Arc Golf Club' },
   'e-commerce': { src: '/images/4decbda594bb3c.jpg', name: 'Les Bocaux du Vexin' },
   'developpement-applications': { src: '/images/94f1f7140db692.jpg', name: 'Orion Admin · Château l’Arc' },
-  saas: { src: '/images/cfe60288d854b0.png', name: 'Stand-ING · configurateur 3D' },
+  'configurateur-3d': { src: '/images/cfe60288d854b0.png', name: 'Stand-ING · configurateur 3D' },
+  saas: { src: '/images/b1046185927fed.jpg', name: 'Stand-ING · espace exposant' },
 }
 
 const Search = ({ q }: { q: string }) => (

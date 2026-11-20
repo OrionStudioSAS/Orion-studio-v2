@@ -29,6 +29,7 @@ export const TITLES: Record<string, string> = {
   'site-concept': 'Site concept et page de lancement' + S,
   'e-commerce': 'Création de site e-commerce Shopify' + S,
   'developpement-applications': 'Développement d’applications web' + S,
+  'configurateur-3d': 'Configurateur 3D sur mesure' + S,
   saas: 'Développement de SaaS' + S,
   seo: 'SEO : référencement naturel' + S,
   geo: 'GEO : être cité par ChatGPT et les IA' + S,

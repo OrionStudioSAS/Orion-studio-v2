@@ -159,6 +159,7 @@ const EXP_PAGE = {
   'Site concept': 'site-concept',
   'E-commerce': 'e-commerce',
   'Développement d’applications': 'developpement-applications',
+  'Configurateur 3D': 'configurateur-3d',
   SaaS: 'saas',
   Automatisations: 'automatisations',
   SEO: 'seo',

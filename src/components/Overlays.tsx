@@ -30,6 +30,10 @@ export function MobileMenu() {
           <img className="pxsvg picon" src="/px/picon-8236c841.svg" alt="" width={20} height={20} />
           <span>Développement d’applications</span>
         </Link>
+        <Link to="/expertises/configurateur-3d" className="mo-mi" data-exp="configurateur-3d">
+          <img className="pxsvg picon" src="/px/picon-3d.svg" alt="" width={20} height={20} />
+          <span>Configurateur 3D</span>
+        </Link>
         <Link to="/expertises/saas" className="mo-mi" data-exp="saas">
           <img className="pxsvg picon" src="/px/picon-saas.svg" alt="" width={20} height={20} />
           <span>SaaS</span>

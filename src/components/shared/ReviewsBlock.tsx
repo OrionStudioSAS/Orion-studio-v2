@@ -11,6 +11,27 @@ const Star = () => (
 export function ReviewsBlock({ mobile = false }: { mobile?: boolean }) {
   return (
     <section className={mobile ? 'crv crv-m' : 'crv'}>
+      {/* hors du cadre : le titre, la note Google et les flèches ; le cadre ne garde que la vidéo et l'avis */}
+      <div className="crv-top">
+        <div>
+          <span className="crv-kick">Avis clients</span>
+          <h2 className={mobile ? 'mo-h2' : 'h2'}>
+            Ils en parlent <span className="serif">mieux que nous.</span>
+          </h2>
+        </div>
+        <div className="crv-score">
+          <b>5,0</b>
+          <span className="crv-score-st" role="img" aria-label="5 étoiles sur 5">
+            <Star />
+            <Star />
+            <Star />
+            <Star />
+            <Star />
+          </span>
+          <span>Note Google</span>
+          <a className="btn av-btn">Lire les avis Google</a>
+        </div>
+      </div>
       <div className="crv-card">
         <img
           className="crv-bg"
@@ -18,10 +39,6 @@ export function ReviewsBlock({ mobile = false }: { mobile?: boolean }) {
           alt=""
         />
         <div className="crv-veil" />
-        <div className="crv-k">
-          <span>Avis clients</span>
-          <span>Ils en parlent mieux que nous</span>
-        </div>
         <div className="crv-main">
           <div className="avs-row crv-story">
             {REVIEWS.map((r, i) => (
@@ -69,16 +86,7 @@ export function ReviewsBlock({ mobile = false }: { mobile?: boolean }) {
               {REVIEWS.map((r, i) => (
                 <div key={r.to} className="crv-q" hidden={i > 0}>
                   {r.quote ? (
-                    <>
-                      <div className="crv-stars" role="img" aria-label="5 étoiles sur 5">
-                        <Star />
-                        <Star />
-                        <Star />
-                        <Star />
-                        <Star />
-                      </div>
-                      <blockquote>{r.quote}</blockquote>
-                    </>
+                    <blockquote>{r.quote}</blockquote>
                   ) : (
                     <blockquote className="crv-todo">L’avis de {r.name} arrive bientôt.</blockquote>
                   )}
@@ -100,30 +108,27 @@ export function ReviewsBlock({ mobile = false }: { mobile?: boolean }) {
                 </div>
               ))}
             </div>
-            {/* des flèches et un compteur : on voit tout de suite qu'il y a d'autres avis */}
-            <div className="crv-nav">
-              <button type="button" className="crv-ar" data-d="-1" aria-label="Avis précédent">
-                ←
-              </button>
-              <span className="crv-n" aria-live="polite">
-                <b>01</b> / {String(REVIEWS.length).padStart(2, '0')}
-              </span>
-              <button type="button" className="crv-ar" data-d="1" aria-label="Avis suivant">
-                →
-              </button>
-              <span className="crv-dots" aria-hidden="true">
-                {REVIEWS.map((r, i) => (
-                  <i className={i === 0 ? 'on' : undefined} key={r.to} />
-                ))}
-              </span>
-            </div>
-            <div className="crv-score">
-              <b>5,0</b>
-              <span>/ 5 · Note Google</span>
-              <a className="btn av-btn">Lire les avis Google</a>
-            </div>
           </div>
         </div>
+      </div>
+      {/* sous le cadre : les flèches et le compteur */}
+      <div className="crv-nav">
+        <span className="crv-n" aria-live="polite">
+          <b>01</b> / {String(REVIEWS.length).padStart(2, '0')}
+        </span>
+        <span className="crv-dots" aria-hidden="true">
+          {REVIEWS.map((r, i) => (
+            <i className={i === 0 ? 'on' : undefined} key={r.to} />
+          ))}
+        </span>
+        <span className="crv-ars">
+          <button type="button" className="crv-ar" data-d="-1" aria-label="Avis précédent">
+            ←
+          </button>
+          <button type="button" className="crv-ar" data-d="1" aria-label="Avis suivant">
+            →
+          </button>
+        </span>
       </div>
     </section>
   )

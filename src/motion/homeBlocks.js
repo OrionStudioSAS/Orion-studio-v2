@@ -1,186 +1,273 @@
-import {
-  G,
-  ST,
-  anim,
-  $,
-  $$,
-  local,
-  onView,
-  onWin,
-  pageEvery,
-  pageClear,
-  pixelate,
-  smoothTo,
-  up,
-} from './core'
+import { FINE, G, ST, anim, $, $$, local, onView, onWin, pageAfter, pixelate, smoothTo, up } from './core'
 
-/* ---------- logos clients : chacun leur tour, ils laissent voir le site réalisé ---------- */
+/* ---------- logos clients : le site réalisé se dessine en pixels sur le logo, à un moment au hasard ----------
+   Chaque case vit à son rythme : plusieurs sites peuvent être visibles en même temps.
+   Le dessin part d'un point au hasard et avance avec un liseré orange, puis se retire depuis un autre point. */
+const HC_TILE = 14
+function hcTiles(cell) {
+  const shot = $('.hc-shot', cell)
+  const cv = document.createElement('canvas')
+  cv.className = 'hc-cv'
+  cell.appendChild(cv)
+  const ctx = cv.getContext('2d')
+  let img = null,
+    tiles = [],
+    w = 0,
+    h = 0,
+    p = 0,
+    tw = null
+  const size = () => {
+    const r = cell.getBoundingClientRect()
+    const k = r.width / cell.offsetWidth || 1 // la page est mise à l'échelle
+    w = cell.offsetWidth
+    h = cell.offsetHeight
+    const d = Math.min(2, devicePixelRatio || 1) * k
+    cv.width = Math.round(w * d)
+    cv.height = Math.round(h * d)
+    ctx.setTransform(d, 0, 0, d, 0, 0)
+    tiles = []
+    for (let y = 0; y < h; y += HC_TILE) for (let x = 0; x < w; x += HC_TILE) tiles.push({ x, y, s: -1 })
+  }
+  const load = () =>
+    img
+      ? Promise.resolve()
+      : new Promise((res) => {
+          const i = new Image()
+          i.onload = () => {
+            img = i
+            res()
+          }
+          i.onerror = () => res()
+          i.src = shot.currentSrc || shot.getAttribute('src')
+        })
+  // ordre du dessin : la distance au point de départ, avec un peu de désordre pour garder l'effet pixel
+  const order = () => {
+    const ox = Math.random() * w,
+      oy = Math.random() * h
+    let max = 0
+    for (const t of tiles) {
+      t.d = Math.hypot(t.x + HC_TILE / 2 - ox, t.y + HC_TILE / 2 - oy) + Math.random() * HC_TILE * 2.2
+      if (t.d > max) max = t.d
+    }
+    for (const t of tiles) t.t = (t.d / max) * 0.86
+  }
+  const EDGE = 0.12
+  const draw = () => {
+    if (!img) return
+    const sc = Math.max(w / img.naturalWidth, h / img.naturalHeight),
+      dw = img.naturalWidth * sc
+    for (const t of tiles) {
+      const s = p > t.t + EDGE ? 2 : p > t.t ? 1 : 0
+      if (s === t.s) continue
+      t.s = s
+      ctx.clearRect(t.x, t.y, HC_TILE, HC_TILE)
+      if (s === 2)
+        ctx.drawImage(
+          img,
+          (t.x + (dw - w) / 2) / sc,
+          t.y / sc,
+          HC_TILE / sc,
+          HC_TILE / sc,
+          t.x,
+          t.y,
+          HC_TILE,
+          HC_TILE,
+        )
+      else if (s === 1) {
+        ctx.fillStyle = '#FF4D1A'
+        ctx.fillRect(t.x + 1, t.y + 1, HC_TILE - 2, HC_TILE - 2)
+      }
+    }
+  }
+  const to = (v, dur) =>
+    load().then(() => {
+      if (!w) size()
+      order()
+      if (tw) tw.kill()
+      cell.classList.toggle('on', v === 1)
+      const o = { v: p }
+      return new Promise((res) => {
+        tw = G.to(o, {
+          v,
+          duration: dur,
+          ease: 'none',
+          onUpdate: () => {
+            p = o.v
+            draw()
+          },
+          onComplete: res,
+        })
+      })
+    })
+  const refit = () => {
+    if (!w) return
+    size()
+    draw()
+  }
+  return { show: (d = 1.1) => to(1, d), hide: (d = 0.9) => to(0, d), refit, shown: () => p > 0.5 }
+}
+
 function clientsBlock(R) {
   const cells = $$('.hc-c', R)
   if (!cells.length) return
   up([$('.hc-h p', R)], $('.hc-h', R), { y: 20 })
   up(cells, $('.hc-g', R), { y: 24, s: 0.05 })
   if (!anim) return
-  let i = 0,
-    timer = null,
-    prev = null
-  const off = () => prev && prev.classList.remove('on')
-  const start = () => {
-    if (timer === null)
-      timer = pageEvery(() => {
-        off()
-        prev = cells[i++ % cells.length]
-        prev.classList.add('on')
-      }, 2600)
-  }
-  const stop = () => {
-    off()
-    pageClear(timer)
-    timer = null
-  }
-  // le tour automatique se tait quand on survole, et hors de l'écran
   const g = $('.hc-g', R)
-  g.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && stop())
-  g.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && start())
-  new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop()))).observe(g)
-}
-
-/* ---------- passage du pixel au vrai site, case par case, piloté de l'extérieur (0 → 1) ---------- */
-const loadImg = (src) => {
-  const i = new Image()
-  i.src = src
-  return i.decode().then(() => i)
-}
-function coverLayer(img, w, h, focusY) {
-  const c = document.createElement('canvas')
-  c.width = w
-  c.height = h
-  const x = c.getContext('2d'),
-    k = Math.max(w / img.naturalWidth, h / img.naturalHeight),
-    dw = img.naturalWidth * k,
-    dh = img.naturalHeight * k
-  x.imageSmoothingEnabled = false
-  x.drawImage(img, (w - dw) / 2, (h - dh) * focusY, dw, dh)
-  return c
-}
-function pixelSwap(media, cell) {
-  const a = $('.wk-a', media),
-    b = $('.wk-b', media)
-  let cv = null,
-    ctx = null,
-    layers = null,
-    cells = [],
-    p = 0
-  const paint = (force) => {
-    for (const c of cells) {
-      const on = p > c.t
-      if (!force && on === c.on) continue
-      c.on = on
-      ctx.drawImage(layers[on ? 1 : 0], c.x, c.y, c.s, c.s, c.x, c.y, c.s, c.s)
-    }
+  g.classList.add('hc-js')
+  let vis = false
+  const rnd = (a, b) => a + Math.random() * (b - a)
+  const fx = cells.map((c) => Object.assign(hcTiles(c), { hover: false }))
+  // chaque case a sa propre boucle : une pause au hasard, le site, puis de nouveau le logo.
+  // Jamais plus de trois sites à la fois, pour que les logos restent lisibles.
+  const MAX = 3
+  let live = 0
+  const loop = (f, wait = rnd(3000, 9000)) => {
+    pageAfter(() => {
+      if (!g.isConnected) return
+      if (!vis || f.hover || live >= MAX) return loop(f, rnd(800, 2500))
+      live++
+      f.show().then(() =>
+        pageAfter(
+          () => {
+            if (!g.isConnected) return
+            const end = () => {
+              live--
+              loop(f)
+            }
+            if (f.hover) return end()
+            f.hide().then(end)
+          },
+          rnd(2600, 4800),
+        ),
+      )
+    }, wait)
   }
-  const apply = () => {
-    media.classList.toggle('real', p >= 1)
-    if (!cv) return
-    cv.hidden = p <= 0 || p >= 1
-    if (!cv.hidden) paint(false)
-  }
-  return {
-    async load() {
-      if (cv || !anim) return
-      const dpr = Math.min(2, devicePixelRatio || 1),
-        w = Math.round(media.offsetWidth * dpr),
-        h = Math.round(media.offsetHeight * dpr),
-        s = Math.round(cell * dpr)
-      if (!w || !h) return
-      const [ia, ib] = await Promise.all([loadImg(a.src), loadImg(b.src)]).catch(() => [])
-      if (!ia || !media.isConnected) return
-      layers = [coverLayer(ia, w, h, 0.5), coverLayer(ib, w, h, 0)]
-      cv = document.createElement('canvas')
-      cv.className = 'wk-cv'
-      cv.width = w
-      cv.height = h
-      ctx = cv.getContext('2d')
-      media.append(cv)
-      const cols = Math.ceil(w / s)
-      for (let j = 0; j < Math.ceil(h / s); j++)
-        for (let i = 0; i < cols; i++)
-          cells.push({ x: i * s, y: j * s, s, on: false, t: Math.random() * 0.6 + (i / cols) * 0.38 + 0.01 })
-      paint(true)
-      apply()
-    },
-    set(v) {
-      p = anim ? v : v > 0.5 ? 1 : 0
-      apply()
-    },
-  }
+  fx.forEach((f) => loop(f, rnd(400, 8000)))
+  cells.forEach((c, i) => {
+    const f = fx[i]
+    c.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return
+      f.hover = true
+      if (!f.shown()) f.show(0.7)
+    })
+    c.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return
+      f.hover = false
+      f.hide(0.7)
+    })
+  })
+  new IntersectionObserver((es) => es.forEach((e) => (vis = e.isIntersecting))).observe(g)
+  onWin('resize', () => fx.forEach((f) => f.refit()))
 }
 
 const zoomOf = (el) => parseFloat(el.closest('.site-d, .site-m').style.zoom) || 1
-const stageH = (el) => innerHeight / zoomOf(el)
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
-// écran trop court pour la maquette : la section redevient une section normale
-const MIN_STAGE = 600
 
-/* ---------- réalisations : les projets défilent à l'horizontale pendant que la section reste à l'écran ---------- */
+/* ---------- réalisations : les noms défilent derrière un ordinateur et un téléphone ----------
+   La section reste à l'écran le temps de faire défiler les noms ; quand un nom passe au centre,
+   il passe en noir et les deux écrans glissent vers ce projet (le téléphone un peu après). */
 function workTrack(R, mob) {
-  const outer = $('.hw', R)
-  if (!outer) return
-  const stage = $('.hw-stage', outer),
-    view = $('.hw-view', outer),
-    track = $('.hw-track', outer),
-    cards = $$('.hw-c', track),
-    swaps = cards.map((c) => pixelSwap($('.wk-m', c), mob ? 12 : 20)),
-    cells = $$('.hw-bar span', outer)
-  let travel = 0,
-    vw = 0,
-    pinned = true,
-    last = 0
-  const update = (p) => {
-    last = p
-    if (!pinned) return
-    const x = -p * travel
-    track.style.transform = `translate3d(${x}px,0,0)`
-    cards.forEach((c, i) => {
-      const d = (c.offsetLeft + c.offsetWidth / 2 + x - vw / 2) / vw,
-        ad = Math.abs(d)
-      if (anim) c.style.transform = `translateY(${d * d * 70}px) rotate(${d * 4}deg) scale(${1 - ad * 0.07})`
-      swaps[i].set(clamp((0.5 - ad) / 0.26))
-    })
-    const n = Math.round(p * cells.length)
-    cells.forEach((s, i) => {
-      s.className = i < n - 1 ? 'on' : i === n - 1 ? 'cur' : ''
-    })
+  const sec = $('.hw', R)
+  if (!sec) return
+  const st = $('.hw-st', sec),
+    line = $('.hw-line', sec),
+    words = $$('.hw-w', sec),
+    caps = $$('.hw-c', sec),
+    dev = $('.hw-dev', sec),
+    phone = $('.dv-ph', sec),
+    screens = [$$('.dv-scr img', sec), $$('.dv-pscr img', sec)],
+    n = words.length
+  up([$('.hw-head', sec)], sec, { y: 20 })
+  if (!anim) {
+    sec.classList.add('static')
+    return
   }
-  const layout = () => {
-    const h = stageH(outer)
-    pinned = h >= MIN_STAGE
-    outer.classList.toggle('no-stick', !pinned)
-    if (!pinned) {
-      outer.style.height = ''
-      track.style.transform = ''
-      cards.forEach((c, i) => {
-        c.style.transform = ''
-        swaps[i].set(1)
-      })
-      return
-    }
-    vw = view.offsetWidth
-    const end = track.lastElementChild
-    travel = Math.max(0, end.offsetLeft + end.offsetWidth + (mob ? 21 : 72) - vw)
-    outer.style.height = h + travel * (mob ? 1.15 : 0.95) + 'px'
-    update(last)
+  // les écrans : seul le premier est en place, les autres attendent en dessous
+  screens.forEach((imgs) => imgs.forEach((im, i) => G.set(im, { y: 0, yPercent: i ? 100 : 0 })))
+  let cur = 0
+  const show = (k) => {
+    cur = k
+    screens.forEach((imgs, s) =>
+      imgs.forEach((im, i) =>
+        G.to(im, {
+          yPercent: i < k ? -100 : i === k ? 0 : 100,
+          duration: 0.8,
+          ease: 'power3.inOut',
+          delay: s ? 0.08 : 0,
+          overwrite: true,
+        }),
+      ),
+    )
+    words.forEach((w, i) => w.classList.toggle('on', i === k))
+    caps.forEach((c, i) => {
+      c.classList.toggle('on', i === k)
+      c.tabIndex = i === k ? 0 : -1
+    })
+    phone.classList.toggle('off', caps[k].dataset.phone !== '1')
+    dev.setAttribute('href', caps[k].getAttribute('href'))
   }
+  // le défilement se partage entre les projets puis la fin (le cercle noir)
+  const MAIN = Math.max(1, n - 1) * 0.9,
+    END = 1.1,
+    pm = MAIN / (MAIN + END),
+    end = $('.hw-end', sec)
+  const layout = () => (sec.style.height = (innerHeight / zoomOf(sec)) * (1 + MAIN + END) + 'px')
   onWin('site:fit', layout)
   layout()
-  onView(outer, () => swaps.forEach((s) => s.load()), 'top bottom+=800')
   ST.create({
-    trigger: outer,
+    trigger: sec,
     start: 'top top',
     end: 'bottom bottom',
     onUpdate: (s) => update(s.progress),
     onRefresh: (s) => update(s.progress),
   })
+  // le rond orange de la fin est aimanté : il suit la souris dès qu'elle s'en approche
+  if (FINE) {
+    const mag = $('.hw-end-mag', end),
+      xt = G.quickTo(mag, 'x', { duration: 0.6, ease: 'power3.out' }),
+      yt = G.quickTo(mag, 'y', { duration: 0.6, ease: 'power3.out' }),
+      st2 = G.quickTo(mag, 'scale', { duration: 0.5, ease: 'power3.out' })
+    end.addEventListener('mousemove', (e) => {
+      const r = mag.getBoundingClientRect(),
+        k = mag.offsetWidth / r.width || 1,
+        dx = (e.clientX - r.left - r.width / 2) * k,
+        dy = (e.clientY - r.top - r.height / 2) * k,
+        d = Math.hypot(dx, dy),
+        near = d < 160
+      xt(near ? dx * 0.35 : 0)
+      yt(near ? dy * 0.35 : 0)
+      st2(near ? 1 + (1 - d / 160) * 0.18 : 1)
+    })
+    end.addEventListener('mouseleave', () => {
+      xt(0)
+      yt(0)
+      st2(1)
+    })
+  }
+  function update(q) {
+    const p = Math.min(1, q / pm),
+      e = Math.max(0, (q - pm) / (1 - pm)),
+      c = Math.min(1, e / 0.6),
+      grow = c * c * (3 - 2 * c),
+      t = Math.max(0, Math.min(1, (e - 0.35) / 0.4))
+    end.style.clipPath = `circle(${grow * 120}% at 50% 54%)`
+    end.style.setProperty('--t', t.toFixed(3))
+    end.classList.toggle('on', grow > 0.95)
+    dev.style.transform = `translate(-50%, -50%) scale(${1 - grow * 0.15})`
+    const vw = st.offsetWidth,
+      x = -p * (line.scrollWidth - vw * 0.4)
+    line.style.transform = `translate3d(${x}px,-50%,0)`
+    let best = 0,
+      bd = Infinity
+    words.forEach((w, i) => {
+      const d = Math.abs(w.offsetLeft + x + w.offsetWidth / 2 - vw / 2)
+      if (d < bd) {
+        bd = d
+        best = i
+      }
+    })
+    if (best !== cur) show(best)
+  }
 }
 
 /* ---------- avis clients : un client, sa vidéo et son avis ---------- */

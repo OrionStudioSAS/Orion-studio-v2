@@ -8,6 +8,7 @@ export type ServiceId =
   | 'site-concept'
   | 'e-commerce'
   | 'developpement-applications'
+  | 'configurateur-3d'
   | 'saas'
   | 'seo'
   | 'geo'
@@ -29,6 +30,7 @@ export const PROJECTS = {
     to: '/realisations/housses-taxi',
     pixel: '/images/6fd799a3a74785.png',
     real: '/images/17eafb1d2deb75.jpg',
+    phone: '/images/309c514cdd4e40.jpg',
   },
   dathy: {
     name: 'DATHY',
@@ -37,6 +39,7 @@ export const PROJECTS = {
     to: '/realisations/dathy',
     pixel: '/images/dc0beeb280fba7.png',
     real: '/images/d6469bcda29f1a.jpg',
+    phone: '/images/5267a9059c97a6.jpg',
   },
   moulin: {
     name: 'Le Moulin de Balme',
@@ -45,6 +48,7 @@ export const PROJECTS = {
     to: '/realisations/moulin-de-balme',
     pixel: '/images/4a723a9387332c.png',
     real: '/images/ce971a6eeb6bd1.jpg',
+    phone: '/images/916cfee082e014.jpg',
   },
   chateau: {
     name: 'Château l’Arc Golf Club',
@@ -61,6 +65,7 @@ export const PROJECTS = {
     to: '/realisations/entrepreneurs-du-vexin',
     pixel: '/images/17682ce2f50cef.png',
     real: '/images/f7f70ac67d2f8d.jpg',
+    phone: '/images/0532b458e8d391.jpg',
   },
   swing: {
     name: 'Swing Call',
@@ -69,6 +74,7 @@ export const PROJECTS = {
     to: '/realisations/swing-call',
     pixel: '/images/6cb0d8d4f25c2a.png',
     real: '/images/a4c19bfe3dd683.jpg',
+    phone: '/images/1fa831215552e3.jpg',
   },
   standing: {
     name: 'Stand-ING',
@@ -93,6 +99,7 @@ export const PROJECTS = {
     to: '/realisations/ocha-and-co',
     pixel: '/images/881de3b40197db.png',
     real: '/images/71eb80b3e243f6.jpg',
+    phone: '/images/91efd754b4bd4f.jpg',
   },
   osmose: {
     name: 'Osmose Nutrition',
@@ -101,6 +108,7 @@ export const PROJECTS = {
     to: '/realisations/osmose-nutrition',
     pixel: '/images/5e44d143820ccb.png',
     real: '/images/b351708a31fde9.jpg',
+    phone: '/images/895a729eedcaa4.jpg',
   },
   admin: {
     name: 'Orion Admin',
@@ -149,6 +157,12 @@ export const SERVICE_LINKS = [
     name: 'Développement d’applications',
     d: 'Des outils sur mesure pour votre métier.',
     icon: '/px/picon-8236c841.svg',
+  },
+  {
+    id: 'configurateur-3d',
+    name: 'Configurateur 3D',
+    d: 'Vos clients composent leur produit en 3D.',
+    icon: '/px/picon-3d.svg',
   },
   {
     id: 'saas',
@@ -639,6 +653,82 @@ export const SERVICES: Record<ServiceId, Service> = {
       },
     ],
   },
+  'configurateur-3d': {
+    what: {
+      title: 'un configurateur 3D ?',
+      lead: 'C’est un outil en ligne où vos clients composent eux-mêmes leur produit et le voient en 3D, choix après choix, avec le prix qui se met à jour. À la fin, ils valident leur commande ou leur demande de devis.',
+      points: [
+        {
+          t: 'À quoi ça sert',
+          d: 'À vendre des produits sur mesure sans multiplier les allers-retours : le client voit ce qu’il commande, et vous recevez une demande complète et chiffrée.',
+        },
+        {
+          t: 'Pour qui',
+          d: 'Les fabricants et les marques dont les produits se personnalisent : mobilier, stands, cuisines, aménagements, objets sur mesure.',
+        },
+        {
+          t: 'Un exemple',
+          d: 'Chez Stand-ING, chaque exposant compose son stand en 3D (moquette, cloisons, mobilier, enseigne) et reçoit son bon de commande, sans appeler personne.',
+        },
+      ],
+    },
+    steps: [
+      [
+        'On liste les options',
+        'Ce que le client peut choisir, les règles entre les options et le calcul du prix. Le devis fixe le périmètre.',
+      ],
+      [
+        'On prépare la 3D',
+        'On part de vos modèles 3D ou de vos fichiers de fabrication, et on les prépare pour qu’ils s’affichent vite dans le navigateur.',
+      ],
+      [
+        'On développe le configurateur',
+        'Vue 3D, choix des options, prix en direct, récapitulatif : on livre par étapes, sur une version de test que vous pouvez essayer.',
+      ],
+      [
+        'On le branche',
+        'Bon de commande, devis, BAT ou panier de votre boutique : le configurateur suit votre façon de vendre.',
+      ],
+    ],
+    after: [
+      {
+        t: 'Chaque demande arrive complète',
+        d: 'Le client a tout choisi lui-même : vous recevez une commande précise, avec ses options et son prix.',
+      },
+      {
+        t: 'Votre catalogue évolue',
+        d: 'Une nouvelle option, une nouvelle gamme, un nouveau tarif : on l’ajoute quand vous en avez besoin.',
+      },
+      {
+        t: 'Le code est à vous',
+        d: 'Des technologies répandues et un code documenté : n’importe quelle équipe peut reprendre le configurateur.',
+      },
+    ],
+    refs: [
+      {
+        p: 'standing',
+        note: 'Un configurateur de stand en 3D : chaque exposant compose son stand, voit le prix et reçoit son bon de commande.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Faut-il déjà avoir des modèles 3D ?',
+        a: 'Pas forcément. Si vous en avez, on part de ceux-là et on les prépare pour le web. Sinon, on regarde avec vous comment les obtenir à partir de vos plans ou de vos fichiers de fabrication.',
+      },
+      {
+        q: 'Le configurateur peut-il se brancher sur ma boutique ?',
+        a: 'Oui : il peut produire un devis, un bon de commande, ou ajouter le produit configuré au panier de votre boutique en ligne.',
+      },
+      {
+        q: 'Est-ce que ça fonctionne sur téléphone ?',
+        a: 'Oui. La 3D s’affiche dans le navigateur, sans application à installer, et on adapte le niveau de détail pour qu’elle reste fluide sur mobile.',
+      },
+      {
+        q: 'À qui appartiennent le code et les modèles ?',
+        a: 'À vous. Le code, les modèles 3D et les données sont à votre nom, et le projet est facile à reprendre si besoin.',
+      },
+    ],
+  },
   saas: {
     what: {
       title: 'un SaaS ?',
@@ -839,7 +929,7 @@ export const SERVICES: Record<ServiceId, Service> = {
       },
     ],
   },
-  'sea': {
+  sea: {
     what: {
       title: 'le SEA ?',
       lead: 'C’est la publicité sur les moteurs de recherche, Google en tête. Vos annonces apparaissent quand quelqu’un cherche ce que vous proposez, et vous payez quand on clique dessus.',
@@ -993,6 +1083,7 @@ const EXTRA: Record<ServiceId, Point[]> = {
   'e-commerce': [ACCESS, SEO_GEO, ADS],
   // une application sert vos équipes ou vos clients connectés : pas de référencement à vendre
   'developpement-applications': [],
+  'configurateur-3d': [],
   saas: [SAAS_GROWTH],
   seo: [SEO_GEO_LINK, ADS],
   geo: [ADS],

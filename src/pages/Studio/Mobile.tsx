@@ -166,7 +166,7 @@ function OnPasseNosJournees() {
     <section className="mo-sec mo-mf" style={{ borderTop: 'none' }}>
       <div className="mo-k">
         <span>Le studio</span>
-        <span>Paris · France et international · FR / EN</span>
+        <span>Paris · France</span>
       </div>
       <h2 className="mo-mh st2-mh">
         <div className="mo-ml">
@@ -1013,6 +1013,7 @@ function MoFt() {
             <Link to="/expertises/site-concept">Site concept</Link>
             <Link to="/expertises/e-commerce">E-commerce</Link>
             <Link to="/expertises/developpement-applications">Développement d’applications</Link>
+            <Link to="/expertises/configurateur-3d">Configurateur 3D</Link>
             <Link to="/expertises/saas">SaaS</Link>
             <Link to="/expertises/automatisations">Automatisations</Link>
             <Link to="/expertises/seo">SEO</Link>

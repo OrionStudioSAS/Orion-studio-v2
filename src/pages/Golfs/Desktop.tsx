@@ -47,7 +47,7 @@ function Hero() {
               <rect x="1.5" y="10.5" width="3" height="1.5" fill="#FF4D1A" />
               <rect x="9" y="10.5" width="3" height="1.5" fill="#FF4D1A" />
             </svg>
-            <span>5/5 sur Google · Paris · France et international · FR / EN</span>
+            <span>5/5 sur Google · Paris · France</span>
           </div>
         </div>
       </div>
@@ -1227,7 +1227,7 @@ function VosQuestionsDeGolf() {
             </div>
             <p>
               Oui. Les langues se décident au cadrage, avec les pages et les menus à traduire, avant le devis.
-              Le studio travaille lui-même en français et en anglais.
+              Château l’Arc Golf Club a ainsi son site en français et en anglais.
             </p>
           </div>
           <div className="q">

@@ -504,6 +504,7 @@ function MoFt() {
             <Link to="/expertises/site-concept">Site concept</Link>
             <Link to="/expertises/e-commerce">E-commerce</Link>
             <Link to="/expertises/developpement-applications">Développement d’applications</Link>
+            <Link to="/expertises/configurateur-3d">Configurateur 3D</Link>
             <Link to="/expertises/saas">SaaS</Link>
             <Link to="/expertises/automatisations">Automatisations</Link>
             <Link to="/expertises/seo">SEO</Link>

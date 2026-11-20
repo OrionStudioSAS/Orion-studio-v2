@@ -177,6 +177,13 @@ export function Nav() {
                   <span>Applications web, espaces clients et outils métiers.</span>
                 </div>
               </Link>
+              <Link to="/expertises/configurateur-3d" className="mm-it" data-exp="configurateur-3d">
+                <img className="pxsvg picon" src="/px/picon-3d.svg" alt="" width={20} height={20} />
+                <div>
+                  <b>Configurateur 3D</b>
+                  <span>Vos clients composent leur produit en 3D et voient le prix en direct.</span>
+                </div>
+              </Link>
               <Link to="/expertises/saas" className="mm-it" data-exp="saas">
                 <img className="pxsvg picon" src="/px/picon-saas.svg" alt="" width={20} height={20} />
                 <div>

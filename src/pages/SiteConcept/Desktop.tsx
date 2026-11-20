@@ -53,7 +53,7 @@ function Hero() {
               <rect x="1.5" y="10.5" width="3" height="1.5" fill="#FF4D1A" />
               <rect x="9" y="10.5" width="3" height="1.5" fill="#FF4D1A" />
             </svg>
-            <span>5/5 sur Google · Paris · France et international · FR / EN</span>
+            <span>5/5 sur Google · Paris · France</span>
           </div>
         </div>
       </div>
