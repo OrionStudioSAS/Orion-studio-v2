@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { MobileNav } from '../../components/shared/MobileNav'
 import { ServiceSections } from '../../components/services/ServiceSections'
+import { MoAuditChat } from '../../components/shared/AuditChat'
 
 function MoHero() {
   return (
@@ -34,103 +35,7 @@ function MoMedia() {
       <div className="hm-layer">
         <img className="mo-media-bg" src="/images/cabd38389825fd.png" alt="" />
       </div>
-      <div className="mo-chat">
-        <div className="mo-greet">
-          <img className="pxsvg omark" src="/px/omark-72fafdaa.svg" alt="" width={25} height={24} />
-          <span>Que voulez-vous faire configurer ?</span>
-        </div>
-        <div className="mo-comp">
-          <div className="mo-in">
-            <span className="ch2-url">
-              Mes clients composent leur produit en 3D et reçoivent leur devis
-              <span className="caret" />
-            </span>{' '}
-            <span className="ch2-hint">Collez l’adresse de votre site</span>
-          </div>
-          <div className="mo-crit">
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Vue 3D
-            </span>
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Devis
-            </span>
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Commande
-            </span>
-          </div>
-          <div className="mo-cfoot">
-            <span className="ib">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M7 1V13M1 7H13" stroke="#0E0E0C" strokeWidth="1.4" />
-              </svg>
-            </span>
-            <span className="ib">
-              <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 3H15M1 11H15" stroke="#0E0E0C" strokeWidth="1.4" />
-                <rect
-                  x="4"
-                  y="1"
-                  width="3"
-                  height="4"
-                  rx="1"
-                  fill="#fff"
-                  stroke="#0E0E0C"
-                  strokeWidth="1.4"
-                />
-                <rect
-                  x="9"
-                  y="9"
-                  width="3"
-                  height="4"
-                  rx="1"
-                  fill="#fff"
-                  stroke="#0E0E0C"
-                  strokeWidth="1.4"
-                />
-              </svg>
-            </span>
-            <span className="send mo-send">Envoyer mon besoin</span>
-          </div>
-        </div>
-        <div className="mo-sug">
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-b6521826.svg" alt="" width={10} height={10} />
-            <b>Afficher mes produits en 3D</b>
-          </span>
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-b6521826.svg" alt="" width={10} height={10} />
-            <b>Calculer le prix en direct</b>
-          </span>
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-909d41ec.svg" alt="" width={10} height={10} />
-            <b>Brancher ma boutique</b>
-          </span>
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-66b9ea70.svg" alt="" width={10} height={10} />
-            <b>Refaire mon site</b>
-          </span>
-        </div>
-        <div className="ch2-note mo-note">
-          <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.7" y="5" width="8.6" height="6.3" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
-            <path
-              d="M2.6 5V3.4C2.6 2 3.7 0.9 5 0.9C6.3 0.9 7.4 2 7.4 3.4V5"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-          </svg>
-          <span>Gratuit. On vous répond sous quelques jours avec une première piste et une estimation.</span>
-        </div>
-      </div>
+      <MoAuditChat />
       <div className="mo-capt">Stand-ING, en pixels</div>
     </div>
   )

@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { SECTORS } from '../../components/sectors/sectors'
+import { SecIcon } from '../Sector/Parts'
 import { MobileNav } from '../../components/shared/MobileNav'
 
 function MoHero() {
@@ -301,6 +303,19 @@ function SxList() {
           <span className="sx-feats">Annonces synchronisées · Demande d’estimation · Alertes acquéreurs</span>
         </div>
       </Link>
+      {SECTORS.map((s) => (
+        <Link to={`/pour-qui/${s.slug}`} className="sx-row" data-sector={s.key} data-q={s.q} key={s.slug}>
+          <span className="sx-th">
+            <img src={s.img} alt="" />
+            <SecIcon icon={s.icon} />
+          </span>
+          <div>
+            <h3>{s.name}</h3>
+            <p>{s.serif}</p>
+            <span className="sx-feats">{s.feats.join(' · ')}</span>
+          </div>
+        </Link>
+      ))}
     </div>
   )
 }

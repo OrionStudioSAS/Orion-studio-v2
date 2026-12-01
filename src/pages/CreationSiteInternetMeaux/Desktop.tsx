@@ -5,6 +5,7 @@ import { MmVeilLive } from '../../components/shared/MmVeilLive'
 import { IlsNousOntFait } from '../../components/shared/IlsNousOntFait'
 import { CommentOnTravaille } from '../../components/shared/CommentOnTravaille'
 import { Footer } from '../../components/shared/Footer'
+import { AuditChat } from '../../components/shared/AuditChat'
 
 function Hero() {
   return (
@@ -69,154 +70,7 @@ function HeroMedia() {
           alt="La cathédrale Saint-Étienne de Meaux au-dessus de la Marne, en pixel art"
         />
       </div>
-      <div className="chat ch2">
-        <div className="greet ch2-greet">
-          <img className="pxsvg omark" src="/px/omark-eff2793b.svg" alt="" width={31} height={30} />
-          <span>On regarde le site de votre entreprise meldoise ?</span>
-        </div>
-        <div className="composer ch2-comp">
-          <div className="ch2-in">
-            <span className="ch2-url">
-              https://www.votre-entreprise.fr
-              <span className="caret" />
-            </span>{' '}
-            <span className="ch2-hint">Collez l’adresse de votre site, ou décrivez votre projet</span>
-          </div>
-          <div className="ch2-foot">
-            <div className="ch2-l">
-              <span className="ib">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M7 1V13M1 7H13" stroke="#0E0E0C" strokeWidth="1.4" />
-                </svg>
-              </span>
-              <span className="ib">
-                <svg
-                  width="16"
-                  height="14"
-                  viewBox="0 0 16 14"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 3H15M1 11H15" stroke="#0E0E0C" strokeWidth="1.4" />
-                  <rect
-                    x="4"
-                    y="1"
-                    width="3"
-                    height="4"
-                    rx="1"
-                    fill="#fff"
-                    stroke="#0E0E0C"
-                    strokeWidth="1.4"
-                  />
-                  <rect
-                    x="9"
-                    y="9"
-                    width="3"
-                    height="4"
-                    rx="1"
-                    fill="#fff"
-                    stroke="#0E0E0C"
-                    strokeWidth="1.4"
-                  />
-                </svg>
-              </span>{' '}
-              <span className="tg">
-                <img className="pxsvg omark" src="/px/omark-214dbacb.svg" alt="" width={14} height={14} />
-                <b>Analyse complète</b>
-              </span>
-              <span className="cr">
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-                </svg>
-                Horaires
-              </span>
-              <span className="cr">
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-                </svg>
-                Commandes
-              </span>
-              <span className="cr">
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-                </svg>
-                Google
-              </span>
-              <span className="cr">
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-                </svg>
-                Mobile
-              </span>
-            </div>
-            <span className="send ch2-send">
-              Analyser mon site <span className="kbd">↵</span>
-            </span>
-          </div>
-        </div>
-        <div className="ch2-sug">
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-66b9ea70.svg" alt="" width={10} height={10} />
-            <b>Refaire le site de la boutique</b>
-          </span>
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-ca3eed21.svg" alt="" width={10} height={10} />
-            <b>Prendre les commandes en ligne</b>
-          </span>
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-6fc0fa75.svg" alt="" width={10} height={10} />
-            <b>Remonter sur Google</b>
-          </span>
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-92b066cf.svg" alt="" width={10} height={10} />
-            <b>Être cité par ChatGPT</b>
-          </span>
-        </div>
-        <div className="ch2-note">
-          <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.7" y="5" width="8.6" height="6.3" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
-            <path
-              d="M2.6 5V3.4C2.6 2 3.7 0.9 5 0.9C6.3 0.9 7.4 2 7.4 3.4V5"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-          </svg>
-          <span>
-            Gratuit. Analyse de votre site et maquette de page d’accueil personnalisée, par e-mail sous
-            quelques jours.
-          </span>
-        </div>
-      </div>
+      <AuditChat />
       <div className="capt">La cathédrale Saint-Étienne et la Marne, à l’heure bleue</div>
     </div>
   )
@@ -1245,7 +1099,8 @@ function VosQuestionsAMeaux() {
               </svg>
             </div>
             <p>
-              Oui. Le studio est à Paris : on peut se voir à Meaux pour lancer le projet, puis tout avance en visio et par message.
+              Oui. Le studio est à Paris : on peut se voir à Meaux pour lancer le projet, puis tout avance en
+              visio et par message.
             </p>
           </div>
           <div className="q">

@@ -3,8 +3,9 @@ import { hero } from './hero'
 import { steps } from './sections'
 
 /* ---------- Ressources : liste filtrable, article avec sommaire actif ---------- */
-const ART = 'etre-cite-par-les-ia',
-  ART_URL = 'https://orion-studio.io/ressources/etre-cite-par-chatgpt-perplexity'
+const ART = 'etre-cite-par-les-ia'
+// l'adresse publique de l'article ouvert (et non celle du site de test)
+const artUrl = () => 'https://orion-studio.io' + location.pathname
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ')
 let toastT = null
 function toast(html) {
@@ -214,11 +215,11 @@ function resArticle(R, mob) {
         c.textContent = 'Copier le lien'
         c.classList.remove('ok')
       }, 2200)
-      if (!ok) toast(`<b>Copie impossible ici</b><small>${ART_URL}</small>`)
+      if (!ok) toast(`<b>Copie impossible ici</b><small>${artUrl()}</small>`)
     }
     const f = () => {
       try {
-        navigator.clipboard.writeText(ART_URL).then(
+        navigator.clipboard.writeText(artUrl()).then(
           () => done(true),
           () => done(false),
         )

@@ -1,3 +1,4 @@
+import { readOf } from '../../components/articles'
 import { Link } from 'react-router-dom'
 import { Nav } from '../../components/shared/Nav'
 import { MmVeilLive } from '../../components/shared/MmVeilLive'
@@ -133,73 +134,61 @@ function RWrap() {
 function RGrid() {
   return (
     <div className="r-grid">
-      <a
-        className="r-card"
-        data-k="guides"
-        data-soon="Shopify, Webflow ou sur-mesure : comment choisir en 2026"
-      >
+      <Link to="/ressources/shopify-webflow-ou-sur-mesure" className="r-card" data-k="guides">
         <span className="r-im">
           <img src="/images/015f650fa5e47b.png" alt="" />
         </span>
         <div className="k">
           <span>Guides</span>
-          <span>8 min de lecture</span>
+          <span>{readOf('shopify-webflow-ou-sur-mesure')} min de lecture</span>
         </div>
         <h3>Shopify, Webflow ou sur-mesure : comment choisir en 2026</h3>
         <span className="r-date">21 octobre 2026</span>
-      </a>
-      <a
-        className="r-card"
-        data-k="methode"
-        data-soon="Refonte de site : le cahier des charges en douze questions"
-      >
+      </Link>
+      <Link to="/ressources/cahier-des-charges-refonte" className="r-card" data-k="methode">
         <span className="r-im">
           <img src="/images/aee46e2ea20958.png" alt="" />
         </span>
         <div className="k">
           <span>Méthode</span>
-          <span>6 min de lecture</span>
+          <span>{readOf('cahier-des-charges-refonte')} min de lecture</span>
         </div>
         <h3>Refonte de site : le cahier des charges en douze questions</h3>
         <span className="r-date">14 octobre 2026</span>
-      </a>
-      <a className="r-card" data-k="seo" data-soon="SEO local : les dix réglages de votre fiche Google">
+      </Link>
+      <Link to="/ressources/seo-local-fiche-google" className="r-card" data-k="seo">
         <span className="r-im">
           <img src="/images/bf5c99b2affb23.png" alt="" />
         </span>
         <div className="k">
           <span>SEO & GEO</span>
-          <span>7 min de lecture</span>
+          <span>{readOf('seo-local-fiche-google')} min de lecture</span>
         </div>
         <h3>SEO local : les dix réglages de votre fiche Google</h3>
         <span className="r-date">7 octobre 2026</span>
-      </a>
-      <a
-        className="r-card"
-        data-k="golf"
-        data-soon="Site de golf : ce que les joueurs regardent avant de réserver"
-      >
+      </Link>
+      <Link to="/ressources/site-de-golf-reservation" className="r-card" data-k="golf">
         <span className="r-im">
           <img src="/images/43c1e04cd1ba76.png" alt="" />
         </span>
         <div className="k">
           <span>Golf</span>
-          <span>9 min de lecture</span>
+          <span>{readOf('site-de-golf-reservation')} min de lecture</span>
         </div>
         <h3>Site de golf : ce que les joueurs regardent avant de réserver</h3>
         <span className="r-date">30 septembre 2026</span>
-      </a>
-      <a className="r-card" data-k="auto" data-soon="Automatiser ses devis avec Make : un exemple pas à pas">
+      </Link>
+      <Link to="/ressources/automatiser-devis-make" className="r-card" data-k="auto">
         <span className="r-im">
           <img src="/images/8353e035bb2d3a.png" alt="" />
         </span>
         <div className="k">
           <span>Automatisations</span>
-          <span>10 min de lecture</span>
+          <span>{readOf('automatiser-devis-make')} min de lecture</span>
         </div>
         <h3>Automatiser ses devis avec Make : un exemple pas à pas</h3>
         <span className="r-date">23 septembre 2026</span>
-      </a>
+      </Link>
       <div className="r-cta">
         <svg
           className="o-star"
@@ -223,88 +212,72 @@ function RGrid() {
           Analyser mon site <span className="kbd">↵</span>
         </a>
       </div>
-      <a
-        className="r-card"
-        data-k="guides"
-        data-soon="Le SEA pour une PME : par où commencer avec un petit budget"
-      >
+      <Link to="/ressources/sea-pme-petit-budget" className="r-card" data-k="guides">
         <span className="r-im">
           <img src="/images/f963f77cbfab80.png" alt="" />
         </span>
         <div className="k">
           <span>Guides</span>
-          <span>8 min de lecture</span>
+          <span>{readOf('sea-pme-petit-budget')} min de lecture</span>
         </div>
         <h3>Le SEA pour une PME : par où commencer avec un petit budget</h3>
         <span className="r-date">16 septembre 2026</span>
-      </a>
-      <a className="r-card" data-k="shop" data-soon="Fiches produits Shopify : anatomie d’une page qui vend">
+      </Link>
+      <Link to="/ressources/fiches-produits-shopify" className="r-card" data-k="shop">
         <span className="r-im">
           <img src="/images/514c26ed6ab15b.png" alt="" />
         </span>
         <div className="k">
           <span>E-commerce</span>
-          <span>9 min de lecture</span>
+          <span>{readOf('fiches-produits-shopify')} min de lecture</span>
         </div>
         <h3>Fiches produits Shopify : anatomie d’une page qui vend</h3>
         <span className="r-date">9 septembre 2026</span>
-      </a>
-      <a
-        className="r-card"
-        data-k="seo"
-        data-soon="llms.txt : à quoi sert ce fichier, et faut-il l’ajouter ?"
-      >
+      </Link>
+      <Link to="/ressources/llms-txt" className="r-card" data-k="seo">
         <span className="r-im">
           <img src="/images/2140baa9120499.png" alt="" />
         </span>
         <div className="k">
           <span>SEO & GEO</span>
-          <span>5 min de lecture</span>
+          <span>{readOf('llms-txt')} min de lecture</span>
         </div>
         <h3>llms.txt : à quoi sert ce fichier, et faut-il l’ajouter ?</h3>
         <span className="r-date">2 septembre 2026</span>
-      </a>
-      <a
-        className="r-card"
-        data-k="guides"
-        data-soon="Indépendants : les cinq pages indispensables de votre site"
-      >
+      </Link>
+      <Link to="/ressources/independants-pages-indispensables" className="r-card" data-k="guides">
         <span className="r-im">
           <img src="/images/b177a26d522956.png" alt="" />
         </span>
         <div className="k">
           <span>Guides</span>
-          <span>6 min de lecture</span>
+          <span>{readOf('independants-pages-indispensables')} min de lecture</span>
         </div>
         <h3>Indépendants : les cinq pages indispensables de votre site</h3>
         <span className="r-date">26 août 2026</span>
-      </a>
-      <a className="r-card" data-k="methode" data-soon="Espace client : quand faut-il en créer un ?">
+      </Link>
+      <Link to="/ressources/espace-client" className="r-card" data-k="methode">
         <span className="r-im">
           <img src="/images/bc4f84b8174216.png" alt="" />
         </span>
         <div className="k">
           <span>Méthode</span>
-          <span>7 min de lecture</span>
+          <span>{readOf('espace-client')} min de lecture</span>
         </div>
         <h3>Espace client : quand faut-il en créer un ?</h3>
         <span className="r-date">19 août 2026</span>
-      </a>
-      <a
-        className="r-card"
-        data-k="guides"
-        data-soon="Vitesse de site : ce qui ralentit vraiment votre page d’accueil"
-      >
+      </Link>
+      <Link to="/ressources/vitesse-de-site" className="r-card" data-k="guides">
         <span className="r-im">
           <img src="/images/1fc3e456af0ef4.png" alt="" />
         </span>
         <div className="k">
           <span>Guides</span>
-          <span>6 min de lecture</span>
+          <span>{readOf('vitesse-de-site')} min de lecture</span>
         </div>
         <h3>Vitesse de site : ce qui ralentit vraiment votre page d’accueil</h3>
         <span className="r-date">12 août 2026</span>
-      </a>
+      </Link>
     </div>
   )
 }

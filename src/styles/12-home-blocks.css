@@ -2520,3 +2520,11 @@
   padding: 8px 11px;
   font-size: 13px;
 }
+
+/* Pages secteurs construites à partir des données : l'illustration (petite) remplit l'en-tête, pixels nets */
+.sx-media-px .hm-layer img:where(:not(.pxsvg)) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}

@@ -1,3 +1,4 @@
+import { ROUTES } from '../routes'
 import { menuSet } from './chrome'
 import { expertises } from './sections'
 import { TITLES } from '../seo'
@@ -55,6 +56,8 @@ const PATHS = {
   'creation-site-internet-meaux': '/creation-site-internet/meaux',
   'creation-site-internet-massy': '/creation-site-internet/massy',
 }
+// toute page déclarée dans les routes est joignable par son nom, même si elle manque ci-dessus
+for (const r of ROUTES) if (r.path !== '*' && !(r.view in PATHS)) PATHS[r.view] = r.path
 // les titres des pages viennent de seo.ts, partagés avec le pré-rendu
 let navigate = null
 let pendingAfter = null

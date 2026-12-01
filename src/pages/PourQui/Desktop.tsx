@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { Nav } from '../../components/shared/Nav'
 import { MmVeilLive } from '../../components/shared/MmVeilLive'
 import { Footer } from '../../components/shared/Footer'
+import { SECTORS } from '../../components/sectors/sectors'
+import { SecIcon } from '../Sector/Parts'
 
 function FqHero() {
   return (
@@ -319,6 +321,19 @@ function SxGrid() {
         <span className="sx-feats">Annonces synchronisées · Demande d’estimation · Alertes acquéreurs</span>
         <span className="lnk">Voir la page</span>
       </Link>
+      {/* les secteurs dont la page est construite à partir des données */}
+      {SECTORS.map((s) => (
+        <Link to={`/pour-qui/${s.slug}`} className="sx-card" data-sector={s.key} data-q={s.q} key={s.slug}>
+          <span className="sx-th">
+            <img src={s.img} alt="" />
+            <SecIcon icon={s.icon} />
+          </span>
+          <h3>{s.name}</h3>
+          <p className="serif">{s.serif}</p>
+          <span className="sx-feats">{s.feats.join(' · ')}</span>
+          <span className="lnk">Voir la page</span>
+        </Link>
+      ))}
     </div>
   )
 }

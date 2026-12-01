@@ -80,7 +80,7 @@ export function AdminBlock({ mobile = false }: { mobile?: boolean }) {
                 </button>
               </div>
               <div className="adb-snav">
-                <b>Maison Arlette</b>
+                <b>Votre restaurant</b>
                 <span>La carte</span>
                 <span>Réserver</span>
                 <span>Contact</span>

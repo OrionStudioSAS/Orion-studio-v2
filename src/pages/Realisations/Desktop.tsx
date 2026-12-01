@@ -388,7 +388,8 @@ function RzGrid() {
           <span className="p-tag">Interface d’administration · en option</span>
         </div>
         <p className="p-desc">
-          L’interface faite sur mesure pour piloter son site : chiffres, contenus, langues et tout ce que l’activité demande.
+          L’interface faite sur mesure pour piloter son site : chiffres, contenus, langues et tout ce que
+          l’activité demande.
         </p>
         <Link to="/orion-admin" className="lnk rz-more" data-proj="orion-admin">
           Voir le projet

@@ -84,6 +84,16 @@ Object.assign(SECTOR_PAGE, {
   golf: 'golf',
 })
 Object.assign(SECTOR_PAGE, { pme: 'tpe-pme', indep: 'independants', shop: 'marques-e-commerce' })
+// les secteurs dont la page est construite à partir des données
+Object.assign(SECTOR_PAGE, {
+  avocat: 'avocats',
+  compta: 'experts-comptables',
+  sante: 'sante-bien-etre',
+  archi: 'architectes',
+  vin: 'domaines-viticoles',
+  event: 'reception-evenementiel',
+  boutique: 'commerces',
+})
 
 /* ---------- « Tous les secteurs » : recherche par métier (mots voisins compris) ---------- */
 function sectorsPage(R) {

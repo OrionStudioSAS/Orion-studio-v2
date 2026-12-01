@@ -1,3 +1,6 @@
+import { ARTICLES } from './components/articles'
+import { SECTORS } from './components/sectors/sectors'
+
 /**
  * Référencement : adresse du site, titres des pages et description de l'agence.
  * Utilisé par le site (titre de l'onglet) et par le pré-rendu (HTML lu par Google et les IA).
@@ -73,4 +76,8 @@ export const TITLES: Record<string, string> = {
   'mentions-legales': 'Mentions légales' + S,
   confidentialite: 'Confidentialité' + S,
   404: 'Page introuvable' + S,
+  // les articles du blog : leur titre complet
+  ...Object.fromEntries(ARTICLES.map((a) => [a.slug, a.title + S])),
+  // les secteurs construits à partir des données
+  ...Object.fromEntries(SECTORS.map((s) => [s.slug, s.title + S])),
 }

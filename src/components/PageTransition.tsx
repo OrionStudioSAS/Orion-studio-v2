@@ -90,7 +90,7 @@ export function PageTransition({ children }: { children: (location: Location) =>
       shownRef.current = next
       flushSync(() => setShown(next))
       // Retour / avance du navigateur : on retrouve l'endroit où l'on était
-      const top = typeRef.current === 'POP' ? scrollByKey.current.get(next.key) ?? 0 : 0
+      const top = typeRef.current === 'POP' ? (scrollByKey.current.get(next.key) ?? 0) : 0
       jumpTo(top)
       setTimeout(runPendingAfter, 80)
     }

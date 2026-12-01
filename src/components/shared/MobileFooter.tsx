@@ -1,14 +1,32 @@
 import { Link } from 'react-router-dom'
 
-export function MobileFooter() {
+/** Le pied de page mobile ; `cta` remplace l'appel à l'action (ex. en bas d'un article). */
+export function MobileFooter({
+  cta,
+}: { cta?: { t: string; serif: string; btn: string; link?: { to: string; label: string } } } = {}) {
   return (
     <footer className="mo-ft">
       <div className="mo-cta">
-        <h2>
-          Un projet en tête ?<span className="serif">Construisons-le.</span>
-        </h2>
-        <a className="btn btn-acc mo-btn">Démarrer un projet</a>{' '}
-        <a className="btn btn-line mo-btn">Analyser mon site</a>{' '}
+        {cta ? (
+          <>
+            <h2>
+              {cta.t}
+              <span className="serif">{cta.serif}</span>
+            </h2>
+            <a className="btn btn-acc mo-btn">{cta.btn}</a>{' '}
+            <Link to={cta.link?.to ?? '/ressources'} className="btn btn-line mo-btn">
+              {cta.link?.label ?? 'Lire nos autres articles'}
+            </Link>{' '}
+          </>
+        ) : (
+          <>
+            <h2>
+              Un projet en tête ?<span className="serif">Construisons-le.</span>
+            </h2>
+            <a className="btn btn-acc mo-btn">Démarrer un projet</a>{' '}
+            <a className="btn btn-line mo-btn">Analyser mon site</a>{' '}
+          </>
+        )}
         <span className="mail">
           ou écrivez à <b>hello@orion-studio.io</b>
         </span>

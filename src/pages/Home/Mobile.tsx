@@ -1,3 +1,4 @@
+import { readOf } from '../../components/articles'
 import { Link } from 'react-router-dom'
 import { MobileFooter } from '../../components/shared/MobileFooter'
 import { ClientsBlock } from './ClientsBlock'
@@ -6,6 +7,7 @@ import { AdminBlock } from '../../components/shared/AdminBlock'
 import { OrioSteps } from '../../components/shared/OrioSteps'
 import { ReviewsBlock } from '../../components/shared/ReviewsBlock'
 import { WorkTrack } from '../../components/shared/WorkTrack'
+import { MoAuditChat } from '../../components/shared/AuditChat'
 
 function MoNav() {
   return (
@@ -44,8 +46,8 @@ function MoHero() {
       </h1>
       <p className="mo-lead">
         Orion Studio conçoit et développe des sites sur-mesure, des boutiques Shopify et des applications web.
-        Une équipe à taille humaine basée à Paris, qui travaille partout en France en visio, du premier croquis
-        à la mise en ligne.
+        Une équipe à taille humaine basée à Paris, qui travaille partout en France en visio, du premier
+        croquis à la mise en ligne.
       </p>
       <div className="mo-btns">
         <a className="btn btn-ink mo-btn" data-go="cta">
@@ -93,103 +95,7 @@ function MoMedia() {
         />
         <i className="betel" style={{ left: '193px', top: '136px' }} />
       </div>
-      <div className="mo-chat">
-        <div className="mo-greet">
-          <img className="pxsvg omark" src="/px/omark-72fafdaa.svg" alt="" width={25} height={24} />
-          <span>
-            On regarde votre site
-            <br />
-            ensemble ?
-          </span>
-        </div>
-        <div className="mo-comp">
-          <div className="mo-in">
-            <span className="ch2-url">
-              https://www.maison-arlette.fr
-              <span className="caret" />
-            </span>{' '}
-            <span className="ch2-hint">Collez l’adresse de votre site</span>
-          </div>
-          <div className="mo-crit">
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Design
-            </span>
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              SEO
-            </span>
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Vitesse
-            </span>
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Conversion
-            </span>
-          </div>
-          <div className="mo-cfoot">
-            <span className="ib">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M7 1V13M1 7H13" stroke="#0E0E0C" strokeWidth="1.4" />
-              </svg>
-            </span>
-            <span className="ib">
-              <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 3H15M1 11H15" stroke="#0E0E0C" strokeWidth="1.4" />
-                <rect
-                  x="4"
-                  y="1"
-                  width="3"
-                  height="4"
-                  rx="1"
-                  fill="#fff"
-                  stroke="#0E0E0C"
-                  strokeWidth="1.4"
-                />
-                <rect
-                  x="9"
-                  y="9"
-                  width="3"
-                  height="4"
-                  rx="1"
-                  fill="#fff"
-                  stroke="#0E0E0C"
-                  strokeWidth="1.4"
-                />
-              </svg>
-            </span>{' '}
-            <span className="send mo-send">Analyser mon site</span>
-          </div>
-        </div>
-        <div className="mo-sug">
-          <span className="sg" data-pj>
-            <img className="pxsvg picon" src="/px/picon-2c356b90.svg" alt="" width={10} height={10} />
-            <b>Je n’ai pas encore de site</b>
-          </span>
-        </div>
-        <div className="ch2-note mo-note">
-          <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.7" y="5" width="8.6" height="6.3" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
-            <path
-              d="M2.6 5V3.4C2.6 2 3.7 0.9 5 0.9C6.3 0.9 7.4 2 7.4 3.4V5"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-          </svg>
-          <span>
-            Gratuit et sans engagement. Analyse et maquette envoyées par e-mail sous quelques jours.
-          </span>
-        </div>
-      </div>
+      <MoAuditChat />
       <div className="mo-capt">
         22 h 40 — <b>Bételgeuse</b>, l’étoile rouge d’Orion
       </div>
@@ -579,15 +485,15 @@ function Ressources() {
       </div>
       <div className="mo-rail">
         <div className="mo-track">
-          <a className="mo-art">
+          <Link to="/ressources/shopify-webflow-ou-sur-mesure" className="mo-art">
             <img src="/images/1547cebce5d492.png" alt="" />
             <div className="k">
               <span>Guide</span>
-              <span>8 min de lecture</span>
+              <span>{readOf('shopify-webflow-ou-sur-mesure')} min de lecture</span>
             </div>
             <h3>Shopify, Webflow ou sur-mesure : comment choisir en 2026</h3>
             <span className="more">Lire l’article</span>
-          </a>
+          </Link>
           <Link to="/ressources/etre-cite-par-chatgpt-perplexity" className="mo-art">
             <img src="/images/b665a1ab308a17.png" alt="" />
             <div className="k">
@@ -597,15 +503,15 @@ function Ressources() {
             <h3>Être cité par ChatGPT et Perplexity : ce qui marche vraiment</h3>
             <span className="more">Lire l’article</span>
           </Link>
-          <a className="mo-art">
+          <Link to="/ressources/cahier-des-charges-refonte" className="mo-art">
             <img src="/images/204444271e8f06.png" alt="" />
             <div className="k">
               <span>Méthode</span>
-              <span>6 min de lecture</span>
+              <span>{readOf('cahier-des-charges-refonte')} min de lecture</span>
             </div>
             <h3>Refonte de site : le cahier des charges en douze questions</h3>
             <span className="more">Lire l’article</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

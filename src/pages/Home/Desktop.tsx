@@ -1,3 +1,4 @@
+import { readOf } from '../../components/articles'
 import { Link } from 'react-router-dom'
 import { Nav } from '../../components/shared/Nav'
 import { MmVeilLive } from '../../components/shared/MmVeilLive'
@@ -8,6 +9,7 @@ import { OrioSteps } from '../../components/shared/OrioSteps'
 import { ReviewsBlock } from '../../components/shared/ReviewsBlock'
 import { WorkTrack } from '../../components/shared/WorkTrack'
 import { Footer } from '../../components/shared/Footer'
+import { AuditChat } from '../../components/shared/AuditChat'
 
 function Hero() {
   return (
@@ -72,141 +74,7 @@ function HeroMedia() {
         />
         <i className="betel" style={{ left: '698px', top: '106px' }} />
       </div>
-      <div className="chat ch2">
-        <div className="greet ch2-greet">
-          <img className="pxsvg omark" src="/px/omark-eff2793b.svg" alt="" width={31} height={30} />
-          <span>On regarde votre site ensemble ?</span>
-        </div>
-        <div className="composer ch2-comp">
-          <div className="ch2-in">
-            <span className="ch2-url">
-              https://www.maison-arlette.fr
-              <span className="caret" />
-            </span>{' '}
-            <span className="ch2-hint">Collez l’adresse de votre site</span>
-          </div>
-          <div className="ch2-foot">
-            <div className="ch2-l">
-              <span className="ib">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M7 1V13M1 7H13" stroke="#0E0E0C" strokeWidth="1.4" />
-                </svg>
-              </span>
-              <span className="ib">
-                <svg
-                  width="16"
-                  height="14"
-                  viewBox="0 0 16 14"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 3H15M1 11H15" stroke="#0E0E0C" strokeWidth="1.4" />
-                  <rect
-                    x="4"
-                    y="1"
-                    width="3"
-                    height="4"
-                    rx="1"
-                    fill="#fff"
-                    stroke="#0E0E0C"
-                    strokeWidth="1.4"
-                  />
-                  <rect
-                    x="9"
-                    y="9"
-                    width="3"
-                    height="4"
-                    rx="1"
-                    fill="#fff"
-                    stroke="#0E0E0C"
-                    strokeWidth="1.4"
-                  />
-                </svg>
-              </span>{' '}
-              <span className="tg">
-                <img className="pxsvg omark" src="/px/omark-214dbacb.svg" alt="" width={14} height={14} />
-                <b>Analyse complète</b>
-              </span>
-              <span className="cr">
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-                </svg>
-                Design
-              </span>
-              <span className="cr">
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-                </svg>
-                SEO
-              </span>
-              <span className="cr">
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-                </svg>
-                Vitesse
-              </span>
-              <span className="cr">
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-                </svg>
-                Conversion
-              </span>
-            </div>
-            <span className="send ch2-send">
-              Analyser mon site <span className="kbd">↵</span>
-            </span>
-          </div>
-        </div>
-        <div className="ch2-sug">
-          <span className="sg" data-pj>
-            <img className="pxsvg picon" src="/px/picon-2c356b90.svg" alt="" width={10} height={10} />
-            <b>Je n’ai pas encore de site</b>
-          </span>
-        </div>
-        <div className="ch2-note">
-          <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.7" y="5" width="8.6" height="6.3" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
-            <path
-              d="M2.6 5V3.4C2.6 2 3.7 0.9 5 0.9C6.3 0.9 7.4 2 7.4 3.4V5"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-          </svg>
-          <span>
-            Gratuit et sans engagement. Analyse et maquette envoyées par e-mail sous quelques jours.
-          </span>
-        </div>
-      </div>
+      <AuditChat />
     </div>
   )
 }
@@ -541,17 +409,17 @@ function Ressources() {
         </Link>
       </div>
       <div className="res">
-        <a className="art" data-cur="Lire">
+        <Link to="/ressources/shopify-webflow-ou-sur-mesure" className="art" data-cur="Lire">
           <span className="art-im">
             <img src="/images/1547cebce5d492.png" alt="" />
           </span>
           <div className="k">
             <span>Guide</span>
-            <span>8 min de lecture</span>
+            <span>{readOf('shopify-webflow-ou-sur-mesure')} min de lecture</span>
           </div>
           <h3>Shopify, Webflow ou sur-mesure : comment choisir en 2026</h3>
           <span className="more">Lire l’article</span>
-        </a>
+        </Link>
         <Link to="/ressources/etre-cite-par-chatgpt-perplexity" className="art" data-cur="Lire">
           <span className="art-im">
             <img src="/images/b665a1ab308a17.png" alt="" />
@@ -563,17 +431,17 @@ function Ressources() {
           <h3>Être cité par ChatGPT et Perplexity : ce qui marche vraiment</h3>
           <span className="more">Lire l’article</span>
         </Link>
-        <a className="art" data-cur="Lire">
+        <Link to="/ressources/cahier-des-charges-refonte" className="art" data-cur="Lire">
           <span className="art-im">
             <img src="/images/204444271e8f06.png" alt="" />
           </span>
           <div className="k">
             <span>Méthode</span>
-            <span>6 min de lecture</span>
+            <span>{readOf('cahier-des-charges-refonte')} min de lecture</span>
           </div>
           <h3>Refonte de site : le cahier des charges en douze questions</h3>
           <span className="more">Lire l’article</span>
-        </a>
+        </Link>
       </div>
     </section>
   )

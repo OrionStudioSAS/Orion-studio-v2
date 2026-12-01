@@ -288,7 +288,8 @@ function LeBackOfficeDans() {
         </div>
         <h3 className="mc-boh">Le tableau de bord du club</h3>
         <p className="mc-bop">
-          Pour le Château l’Arc, Orion Admin est le back-office du quotidien : chiffres du site, installations, tarifs, pop-up et compétitions.
+          Pour le Château l’Arc, Orion Admin est le back-office du quotidien : chiffres du site,
+          installations, tarifs, pop-up et compétitions.
         </p>
         <Link to="/orion-admin" className="btn btn-acc mo-btn">
           Découvrir Orion Admin

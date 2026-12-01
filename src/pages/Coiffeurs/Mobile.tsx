@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { MobileNav } from '../../components/shared/MobileNav'
 import { MoCommentOnTravaille2 } from '../../components/shared/MoCommentOnTravaille2'
+import { MoAuditChat } from '../../components/shared/AuditChat'
 
 function MoHero() {
   return (
@@ -37,116 +38,7 @@ function MoMedia() {
           alt="Un salon de coiffure parisien, en pixel art"
         />
       </div>
-      <div className="mo-chat">
-        <div className="mo-greet">
-          <img className="pxsvg omark" src="/px/omark-72fafdaa.svg" alt="" width={25} height={24} />
-          <span>
-            On regarde le site
-            <br />
-            de votre salon ?
-          </span>
-        </div>
-        <div className="mo-comp">
-          <div className="mo-in">
-            <span className="ch2-url">
-              https://www.votre-salon.fr
-              <span className="caret" />
-            </span>{' '}
-            <span className="ch2-hint">Collez l’adresse de votre site</span>
-          </div>
-          <div className="mo-crit">
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Rendez-vous
-            </span>
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Prestations
-            </span>
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Google
-            </span>
-            <span className="cr">
-              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 5.2L4.3 8.5L11 1.5" stroke="#FF4D1A" strokeWidth="1.8" />
-              </svg>
-              Mobile
-            </span>
-          </div>
-          <div className="mo-cfoot">
-            <span className="ib">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M7 1V13M1 7H13" stroke="#0E0E0C" strokeWidth="1.4" />
-              </svg>
-            </span>
-            <span className="ib">
-              <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 3H15M1 11H15" stroke="#0E0E0C" strokeWidth="1.4" />
-                <rect
-                  x="4"
-                  y="1"
-                  width="3"
-                  height="4"
-                  rx="1"
-                  fill="#fff"
-                  stroke="#0E0E0C"
-                  strokeWidth="1.4"
-                />
-                <rect
-                  x="9"
-                  y="9"
-                  width="3"
-                  height="4"
-                  rx="1"
-                  fill="#fff"
-                  stroke="#0E0E0C"
-                  strokeWidth="1.4"
-                />
-              </svg>
-            </span>
-            <span className="send mo-send">Analyser mon site</span>
-          </div>
-        </div>
-        <div className="mo-sug">
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-66b9ea70.svg" alt="" width={10} height={10} />
-            <b>Refaire le site du salon</b>
-          </span>
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-909d41ec.svg" alt="" width={10} height={10} />
-            <b>Prendre les rendez-vous en ligne</b>
-          </span>
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-6fc0fa75.svg" alt="" width={10} height={10} />
-            <b>Remonter sur Google</b>
-          </span>
-          <span className="sg">
-            <img className="pxsvg picon" src="/px/picon-92b066cf.svg" alt="" width={10} height={10} />
-            <b>Être cité par ChatGPT</b>
-          </span>
-        </div>
-        <div className="ch2-note mo-note">
-          <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0.7" y="5" width="8.6" height="6.3" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
-            <path
-              d="M2.6 5V3.4C2.6 2 3.7 0.9 5 0.9C6.3 0.9 7.4 2 7.4 3.4V5"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-          </svg>
-          <span>
-            Gratuit. Analyse de votre site et maquette de page d’accueil personnalisée, par e-mail sous
-            quelques jours.
-          </span>
-        </div>
-      </div>
+      <MoAuditChat />
       <div className="mo-capt">Le salon, avant le premier rendez-vous</div>
     </div>
   )

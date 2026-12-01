@@ -1,3 +1,4 @@
+import { readOf } from '../../components/articles'
 import { Link } from 'react-router-dom'
 import { MobileNav } from '../../components/shared/MobileNav'
 
@@ -411,53 +412,45 @@ function ALireEnsuite() {
         </Link>
       </div>
       <div className="mr-list ma-rel">
-        <a
-          className="mr-row"
-          data-k="seo"
-          data-soon="llms.txt : à quoi sert ce fichier, et faut-il l’ajouter ?"
-        >
+        <Link to="/ressources/llms-txt" className="mr-row" data-k="seo">
           <span className="r-im">
             <img src="/images/2140baa9120499.png" alt="" />
           </span>
           <div>
             <div className="k">
               <span>SEO & GEO</span>
-              <span>5 min</span>
+              <span>{readOf('llms-txt')} min</span>
             </div>
             <h3>llms.txt : à quoi sert ce fichier, et faut-il l’ajouter ?</h3>
             <span className="r-date">2 septembre 2026</span>
           </div>
-        </a>
-        <a className="mr-row" data-k="seo" data-soon="SEO local : les dix réglages de votre fiche Google">
+        </Link>
+        <Link to="/ressources/seo-local-fiche-google" className="mr-row" data-k="seo">
           <span className="r-im">
             <img src="/images/bf5c99b2affb23.png" alt="" />
           </span>
           <div>
             <div className="k">
               <span>SEO & GEO</span>
-              <span>7 min</span>
+              <span>{readOf('seo-local-fiche-google')} min</span>
             </div>
             <h3>SEO local : les dix réglages de votre fiche Google</h3>
             <span className="r-date">7 octobre 2026</span>
           </div>
-        </a>
-        <a
-          className="mr-row"
-          data-k="guides"
-          data-soon="Shopify, Webflow ou sur-mesure : comment choisir en 2026"
-        >
+        </Link>
+        <Link to="/ressources/shopify-webflow-ou-sur-mesure" className="mr-row" data-k="guides">
           <span className="r-im">
             <img src="/images/015f650fa5e47b.png" alt="" />
           </span>
           <div>
             <div className="k">
               <span>Guides</span>
-              <span>8 min</span>
+              <span>{readOf('shopify-webflow-ou-sur-mesure')} min</span>
             </div>
             <h3>Shopify, Webflow ou sur-mesure : comment choisir en 2026</h3>
             <span className="r-date">21 octobre 2026</span>
           </div>
-        </a>
+        </Link>
       </div>
     </section>
   )

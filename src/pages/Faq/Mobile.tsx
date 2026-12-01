@@ -238,7 +238,8 @@ function MqBody() {
               </svg>
             </div>
             <p>
-              On vous tient au courant à chaque étape : vous voyez où en est le projet et vous validez avant qu’on passe à la suite.
+              On vous tient au courant à chaque étape : vous voyez où en est le projet et vous validez avant
+              qu’on passe à la suite.
             </p>
           </div>
           <div className="mo-q">
@@ -385,7 +386,9 @@ function MqBody() {
               </svg>
             </div>
             <p>
-              Oui. Un SEO complet (technique, contenus, suivi des positions) et un GEO complet (réponses claires, données structurées, suivi dans les IA) sont inclus dans le devis de chacun de nos clients.
+              Oui. Un SEO complet (technique, contenus, suivi des positions) et un GEO complet (réponses
+              claires, données structurées, suivi dans les IA) sont inclus dans le devis de chacun de nos
+              clients.
             </p>
           </div>
           <div className="mo-q">

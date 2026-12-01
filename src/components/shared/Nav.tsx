@@ -583,11 +583,7 @@ export function Nav() {
                 </Link>
               </div>
             </div>
-            <MmCrew
-              shape="square"
-              title="Parlons de votre activité"
-              line="On s’adapte à votre métier."
-            />
+            <MmCrew shape="square" title="Parlons de votre activité" line="On s’adapte à votre métier." />
           </div>
           <div className="mm-foot">
             <span>Votre secteur n’est pas dans la liste ? On s’adapte : parlons de votre projet.</span>

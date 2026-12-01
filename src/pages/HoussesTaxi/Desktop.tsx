@@ -200,7 +200,8 @@ function OrionAdmin() {
           <span className="p-tag">Projet suivant</span>
           <h2 className="h2">Orion Admin</h2>
           <p className="lead">
-            L’interface faite sur mesure pour piloter son site : chiffres, contenus, langues et tout ce que l’activité demande.
+            L’interface faite sur mesure pour piloter son site : chiffres, contenus, langues et tout ce que
+            l’activité demande.
           </p>
           <div className="cs-nx-b">
             <Link to="/orion-admin" className="btn btn-ink" data-proj="orion-admin">

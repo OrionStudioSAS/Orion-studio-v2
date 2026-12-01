@@ -1,3 +1,4 @@
+import { readOf } from '../../components/articles'
 import { Link } from 'react-router-dom'
 import { MobileNav } from '../../components/shared/MobileNav'
 
@@ -112,83 +113,71 @@ function MrFeat() {
 function MrList() {
   return (
     <div className="mr-list">
-      <a
-        className="mr-row"
-        data-k="guides"
-        data-soon="Shopify, Webflow ou sur-mesure : comment choisir en 2026"
-      >
+      <Link to="/ressources/shopify-webflow-ou-sur-mesure" className="mr-row" data-k="guides">
         <span className="r-im">
           <img src="/images/015f650fa5e47b.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>Guides</span>
-            <span>8 min</span>
+            <span>{readOf('shopify-webflow-ou-sur-mesure')} min</span>
           </div>
           <h3>Shopify, Webflow ou sur-mesure : comment choisir en 2026</h3>
           <span className="r-date">21 octobre 2026</span>
         </div>
-      </a>
-      <a
-        className="mr-row"
-        data-k="methode"
-        data-soon="Refonte de site : le cahier des charges en douze questions"
-      >
+      </Link>
+      <Link to="/ressources/cahier-des-charges-refonte" className="mr-row" data-k="methode">
         <span className="r-im">
           <img src="/images/aee46e2ea20958.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>Méthode</span>
-            <span>6 min</span>
+            <span>{readOf('cahier-des-charges-refonte')} min</span>
           </div>
           <h3>Refonte de site : le cahier des charges en douze questions</h3>
           <span className="r-date">14 octobre 2026</span>
         </div>
-      </a>
-      <a className="mr-row" data-k="seo" data-soon="SEO local : les dix réglages de votre fiche Google">
+      </Link>
+      <Link to="/ressources/seo-local-fiche-google" className="mr-row" data-k="seo">
         <span className="r-im">
           <img src="/images/bf5c99b2affb23.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>SEO & GEO</span>
-            <span>7 min</span>
+            <span>{readOf('seo-local-fiche-google')} min</span>
           </div>
           <h3>SEO local : les dix réglages de votre fiche Google</h3>
           <span className="r-date">7 octobre 2026</span>
         </div>
-      </a>
-      <a
-        className="mr-row"
-        data-k="golf"
-        data-soon="Site de golf : ce que les joueurs regardent avant de réserver"
-      >
+      </Link>
+      <Link to="/ressources/site-de-golf-reservation" className="mr-row" data-k="golf">
         <span className="r-im">
           <img src="/images/43c1e04cd1ba76.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>Golf</span>
-            <span>9 min</span>
+            <span>{readOf('site-de-golf-reservation')} min</span>
           </div>
           <h3>Site de golf : ce que les joueurs regardent avant de réserver</h3>
           <span className="r-date">30 septembre 2026</span>
         </div>
-      </a>
-      <a className="mr-row" data-k="auto" data-soon="Automatiser ses devis avec Make : un exemple pas à pas">
+      </Link>
+      <Link to="/ressources/automatiser-devis-make" className="mr-row" data-k="auto">
         <span className="r-im">
           <img src="/images/8353e035bb2d3a.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>Automatisations</span>
-            <span>10 min</span>
+            <span>{readOf('automatiser-devis-make')} min</span>
           </div>
           <h3>Automatiser ses devis avec Make : un exemple pas à pas</h3>
           <span className="r-date">23 septembre 2026</span>
         </div>
-      </a>
+      </Link>
       <div className="r-cta mr-cta">
         <b>Et votre site, il en est où ?</b>
         <p>
@@ -197,100 +186,84 @@ function MrList() {
         </p>
         <a className="btn btn-acc mo-btn">Analyser mon site</a>
       </div>
-      <a
-        className="mr-row"
-        data-k="guides"
-        data-soon="Le SEA pour une PME : par où commencer avec un petit budget"
-      >
+      <Link to="/ressources/sea-pme-petit-budget" className="mr-row" data-k="guides">
         <span className="r-im">
           <img src="/images/f963f77cbfab80.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>Guides</span>
-            <span>8 min</span>
+            <span>{readOf('sea-pme-petit-budget')} min</span>
           </div>
           <h3>Le SEA pour une PME : par où commencer avec un petit budget</h3>
           <span className="r-date">16 septembre 2026</span>
         </div>
-      </a>
-      <a className="mr-row" data-k="shop" data-soon="Fiches produits Shopify : anatomie d’une page qui vend">
+      </Link>
+      <Link to="/ressources/fiches-produits-shopify" className="mr-row" data-k="shop">
         <span className="r-im">
           <img src="/images/514c26ed6ab15b.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>E-commerce</span>
-            <span>9 min</span>
+            <span>{readOf('fiches-produits-shopify')} min</span>
           </div>
           <h3>Fiches produits Shopify : anatomie d’une page qui vend</h3>
           <span className="r-date">9 septembre 2026</span>
         </div>
-      </a>
-      <a
-        className="mr-row"
-        data-k="seo"
-        data-soon="llms.txt : à quoi sert ce fichier, et faut-il l’ajouter ?"
-      >
+      </Link>
+      <Link to="/ressources/llms-txt" className="mr-row" data-k="seo">
         <span className="r-im">
           <img src="/images/2140baa9120499.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>SEO & GEO</span>
-            <span>5 min</span>
+            <span>{readOf('llms-txt')} min</span>
           </div>
           <h3>llms.txt : à quoi sert ce fichier, et faut-il l’ajouter ?</h3>
           <span className="r-date">2 septembre 2026</span>
         </div>
-      </a>
-      <a
-        className="mr-row"
-        data-k="guides"
-        data-soon="Indépendants : les cinq pages indispensables de votre site"
-      >
+      </Link>
+      <Link to="/ressources/independants-pages-indispensables" className="mr-row" data-k="guides">
         <span className="r-im">
           <img src="/images/b177a26d522956.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>Guides</span>
-            <span>6 min</span>
+            <span>{readOf('independants-pages-indispensables')} min</span>
           </div>
           <h3>Indépendants : les cinq pages indispensables de votre site</h3>
           <span className="r-date">26 août 2026</span>
         </div>
-      </a>
-      <a className="mr-row" data-k="methode" data-soon="Espace client : quand faut-il en créer un ?">
+      </Link>
+      <Link to="/ressources/espace-client" className="mr-row" data-k="methode">
         <span className="r-im">
           <img src="/images/bc4f84b8174216.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>Méthode</span>
-            <span>7 min</span>
+            <span>{readOf('espace-client')} min</span>
           </div>
           <h3>Espace client : quand faut-il en créer un ?</h3>
           <span className="r-date">19 août 2026</span>
         </div>
-      </a>
-      <a
-        className="mr-row"
-        data-k="guides"
-        data-soon="Vitesse de site : ce qui ralentit vraiment votre page d’accueil"
-      >
+      </Link>
+      <Link to="/ressources/vitesse-de-site" className="mr-row" data-k="guides">
         <span className="r-im">
           <img src="/images/1fc3e456af0ef4.png" alt="" />
         </span>
         <div>
           <div className="k">
             <span>Guides</span>
-            <span>6 min</span>
+            <span>{readOf('vitesse-de-site')} min</span>
           </div>
           <h3>Vitesse de site : ce qui ralentit vraiment votre page d’accueil</h3>
           <span className="r-date">12 août 2026</span>
         </div>
-      </a>
+      </Link>
     </div>
   )
 }
