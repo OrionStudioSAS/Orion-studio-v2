@@ -275,51 +275,97 @@ function reviewsBlock(R) {
   const box = $('.crv', R)
   if (!box) return
   const stories = $$('.avs-c', box),
-    quotes = $$('.crv-q', box),
-    sq = $('.crv-qs', box),
+    quotes = $$('.crv-qi', box),
+    score = $('.crv-score', box),
     num = $('.crv-n b', box),
-    dots = $$('.crv-dots i', box)
-  let cur = 0
+    tiles = $$('.crv-t', box),
+    n = quotes.length
+  let cur = 0,
+    busy = false
   const show = (i, dir = 1) => {
-    if (i === cur) return
+    if (i === cur || busy) return
+    busy = true
+    const old = quotes[cur],
+      nq = quotes[i]
     cur = i
     num.textContent = String(i + 1).padStart(2, '0')
-    dots.forEach((d, k) => d.classList.toggle('on', k === i))
-    stories.forEach((c, k) => {
-      c.hidden = k !== i
-    })
-    quotes.forEach((q, k) => {
-      q.hidden = k !== i
-    })
-    if (anim) {
-      pixelate($('.crv-story', box), '#0E0E0C', 16, 0.55)
-      G.fromTo(
-        sq,
-        { opacity: 0, x: 24 * dir },
-        { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out', overwrite: true },
-      )
+    stories.forEach((c, k) => (c.hidden = k !== i))
+    if (!anim) {
+      quotes.forEach((q, k) => (q.hidden = k !== i))
+      busy = false
+      return
     }
-  }
-  // flèches : l'avis précédent ou suivant, en boucle
-  $$('.crv-ar', box).forEach((b) =>
-    b.addEventListener('click', () => {
-      const d = Number(b.dataset.d)
-      show((cur + d + stories.length) % stories.length, d)
-    }),
-  )
-  up([$('.crv-card', box)], box, { y: 60, d: 1.1 })
-  const bg = $('.crv-bg', box)
-  if (anim)
+    G.delayedCall(0.5, () => (busy = false))
+    // toute la grille bat une fois, dans le sens du changement
     G.fromTo(
-      bg,
-      { yPercent: -5, scale: 1.12 },
+      tiles,
+      { scale: 0.97 },
       {
-        yPercent: 5,
-        scale: 1.12,
-        ease: 'none',
-        scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true },
+        scale: 1,
+        duration: 0.6,
+        ease: 'back.out(2)',
+        stagger: { each: 0.05, from: dir > 0 ? 'start' : 'end' },
       },
     )
+    // l'avis : l'ancien glisse et s'efface, le nouveau entre par morceaux
+    G.to(old, {
+      x: -40 * dir,
+      opacity: 0,
+      duration: 0.25,
+      ease: 'power2.in',
+      onComplete: () => {
+        old.hidden = true
+        G.set(old, { clearProps: 'x,opacity' })
+        nq.hidden = false
+        G.fromTo(
+          nq.children,
+          { x: 50 * dir, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.07 },
+        )
+      },
+    })
+    // la vidéo : l'image se recompose en pixels et se pose
+    pixelate($('.crv-v', box), '#0E0E0C', 18, 0.6)
+    G.fromTo($('.avs-poster', stories[i]), { scale: 1.15 }, { scale: 1, duration: 1.1, ease: 'expo.out' })
+    // la note : le chiffre roule, les étoiles se rallument une à une
+    const sb = $('.crv-roll b', score)
+    G.timeline()
+      .to(sb, { yPercent: -100 * dir, duration: 0.22, ease: 'power2.in' })
+      .set(sb, { yPercent: 100 * dir })
+      .to(sb, { yPercent: 0, duration: 0.5, ease: 'back.out(1.6)' })
+    G.fromTo(
+      $$('.crv-stars svg', score),
+      { scale: 0, rotate: -30 * dir },
+      {
+        scale: 1,
+        rotate: 0,
+        duration: 0.45,
+        ease: 'back.out(2.4)',
+        stagger: { each: 0.06, from: dir > 0 ? 'start' : 'end' },
+      },
+    )
+    // le compteur roule dans le sens de la flèche
+    G.fromTo(num, { yPercent: 100 * dir }, { yPercent: 0, duration: 0.5, ease: 'power3.out' })
+    // le lien Google : la flèche repart de la gauche
+    G.fromTo(
+      $('.crv-go i', box),
+      { x: -30, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out', delay: 0.15 },
+    )
+  }
+  const step = (d) => show((cur + d + n) % n, d)
+  $$('.crv-ar', box).forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.d))))
+  // au doigt : on glisse l'avis ou la vidéo vers la gauche ou la droite
+  let x0 = null
+  const g = $('.crv-g', box)
+  g.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true })
+  g.addEventListener('touchend', (e) => {
+    if (x0 === null) return
+    const dx = e.changedTouches[0].clientX - x0
+    x0 = null
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1)
+  })
+  up([$('.crv-head', box), ...tiles], box, { y: 40, s: 0.06, start: 'top 75%' })
 }
 
 /* ---------- nos services : la liste choisit, l'écran (ou la carte sur mobile) montre le service ---------- */

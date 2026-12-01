@@ -31,12 +31,21 @@ const Plus = ({ open = false }: { open?: boolean }) => (
 
 const Points = ({ items }: { items: readonly Point[] }) => (
   <div className="xs-pts">
-    {items.map((p) => (
-      <div className="xs-pt" key={p.t}>
-        <h3>{p.t}</h3>
-        <p>{p.d}</p>
-      </div>
-    ))}
+    {items.map((p) =>
+      // un point qui a sa propre page (ex. les types de site sur la page Site internet) y mène
+      p.links?.length === 1 ? (
+        <Link to={p.links[0].to} className="xs-pt xs-pt-go" key={p.t} aria-label={p.links[0].label}>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+          <i aria-hidden="true">→</i>
+        </Link>
+      ) : (
+        <div className="xs-pt" key={p.t}>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </div>
+      ),
+    )}
   </div>
 )
 

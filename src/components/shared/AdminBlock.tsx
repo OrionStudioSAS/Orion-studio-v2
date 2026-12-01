@@ -1,29 +1,31 @@
 import { Link } from 'react-router-dom'
 
-// Chaque point montre l'écran correspondant d'Orion Admin au Château l'Arc.
-const POINTS = [
+/** Un texte du petit site qu'on peut modifier d'un clic : il s'efface puis se réécrit. */
+const Ed = ({ children, alt }: { children: string; alt: string }) => (
+  <span className="adb-e" data-alt={alt}>
+    {children}
+  </span>
+)
+
+// Les vrais écrans d'Orion Admin au Château l'Arc
+const SCREENS = [
+  { k: 'Vos chiffres', img: '/images/94f1f7140db692.jpg', alt: 'le tableau de bord' },
   {
-    t: 'Vos chiffres : visites, provenance, clics',
-    img: '/images/94f1f7140db692.jpg',
-    alt: 'le tableau de bord',
-  },
-  {
-    t: 'Vos textes, images et traductions',
-    img: '/images/dd157dcd71774f.jpg',
-    alt: 'la modification d’un texte en cliquant dessus',
-  },
-  {
-    t: 'Des écrans faits pour votre métier',
+    k: 'Votre métier',
     img: '/images/640db08a1fe9fc.jpg',
     alt: 'l’état du parcours et le bandeau d’information',
   },
 ]
 
-/** Orion Admin en une carte : une phrase, trois points qui changent l'écran réel. Présenté comme une option. */
+/**
+ * Orion Admin dans la scène de nuit : la fenêtre est l'éditeur, on modifie le petit site dedans
+ * en cliquant sur ses textes ; les pastilles passent aux vrais écrans. Présenté comme une option.
+ */
 export function AdminBlock({ mobile = false }: { mobile?: boolean }) {
   return (
     <section className={mobile ? 'adb adb-m' : 'adb'}>
-      <div className="adb-c">
+      <img className="adb-bg" src="/images/4b8094654fed91.png" alt="" />
+      <div className="adb-in">
         <div className="adb-l">
           <span className="adb-tag">En option</span>
           {mobile ? (
@@ -41,36 +43,85 @@ export function AdminBlock({ mobile = false }: { mobile?: boolean }) {
             Une interface d’administration faite sur mesure pour votre site. Vous voyez tout, vous changez
             tout, sans nous appeler.
           </p>
-          <div className="adb-pts" role="tablist" aria-label="Ce que permet Orion Admin">
-            {POINTS.map((p, i) => (
-              <button
-                type="button"
-                role="tab"
-                aria-selected={i === 0}
-                className={i === 0 ? 'adb-pt on' : 'adb-pt'}
-                key={p.t}
-              >
-                <em>{String(i + 1).padStart(2, '0')}</em>
-                <span>{p.t}</span>
-                <i aria-hidden="true">→</i>
-                <span className="adb-pg" aria-hidden="true" />
+          <div className="adb-chips" role="tablist" aria-label="Ce que permet Orion Admin">
+            <button type="button" role="tab" aria-selected="true" className="on">
+              Mode édition
+            </button>
+            {SCREENS.map((s) => (
+              <button type="button" role="tab" aria-selected="false" key={s.k}>
+                {s.k}
               </button>
             ))}
           </div>
-          <Link to="/orion-admin" className={mobile ? 'btn btn-ink mo-btn adb-go' : 'btn btn-ink adb-go'}>
+          <Link to="/orion-admin" className={mobile ? 'btn adb-go mo-btn' : 'btn adb-go'}>
             Découvrir Orion Admin
           </Link>
         </div>
-        <div className="adb-r">
-          {POINTS.map((p, i) => (
-            <img
-              className={i === 0 ? 'on' : undefined}
-              src={p.img}
-              alt={`Orion Admin au Château l’Arc : ${p.alt}`}
-              loading="lazy"
-              key={p.t}
-            />
-          ))}
+        <div className="adb-win">
+          <div className="adb-bar">
+            <span className="adb-dots">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>Orion Admin — Mode édition</span>
+          </div>
+          <div className="adb-scr">
+            {/* un petit site d'exemple en mode édition : chaque texte encadré se modifie d'un clic */}
+            <div className="adb-site on">
+              <div className="adb-ebar">
+                <span className="adb-edot" />
+                <span className="adb-ehint">Cliquez sur un texte pour le modifier</span>
+                <span className="adb-count">
+                  <b>0</b> modification
+                </span>
+                <button type="button" className="adb-pub" disabled>
+                  Publier
+                </button>
+              </div>
+              <div className="adb-snav">
+                <b>Maison Arlette</b>
+                <span>La carte</span>
+                <span>Réserver</span>
+                <span>Contact</span>
+                <em>Exemple</em>
+              </div>
+              <div className="adb-hero">
+                <div className="adb-htext">
+                  <span className="adb-open">
+                    <i />
+                    <Ed alt="Fermé ce lundi, à demain !">Ouvert aujourd’hui · 12h – 14h30</Ed>
+                  </span>
+                  <b>
+                    <Ed alt="Le menu de saison">Le menu du jour</Ed>
+                  </b>
+                  <p>
+                    <Ed alt="Des produits frais, une carte qui change avec les saisons.">
+                      Une cuisine maison, préparée chaque matin.
+                    </Ed>
+                  </p>
+                  <span className="adb-btn">
+                    <Ed alt="Voir la carte">Réserver une table</Ed>
+                  </span>
+                </div>
+                <div className="adb-dish">
+                  <span className="adb-plate" aria-hidden="true">
+                    <i />
+                  </span>
+                  <span className="adb-dish-k">Plat du jour</span>
+                  <b>
+                    <Ed alt="Risotto aux cèpes">Blanquette de veau</Ed>
+                  </b>
+                  <span className="adb-price">
+                    <Ed alt="19 €">18 €</Ed>
+                  </span>
+                </div>
+              </div>
+            </div>
+            {SCREENS.map((s) => (
+              <img key={s.img} src={s.img} alt={`Orion Admin au Château l’Arc : ${s.alt}`} loading="lazy" />
+            ))}
+          </div>
         </div>
       </div>
     </section>

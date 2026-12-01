@@ -192,10 +192,10 @@
 
 .ch2 {
   left: 302px;
-  top: 96px;
+  top: 50%;
   width: 740px;
-  /* décalage calculé au défilement : le bloc suit le centre de l'écran sans sortir de l'image */
-  translate: 0 var(--fy, 0px);
+  /* centré verticalement dans l'image */
+  translate: 0 -50%;
 }
 /* le choix des points à analyser se fait à l'étape suivante : le champ reste simple */
 .ch2-l .tg,

@@ -558,21 +558,6 @@ function chatFlow(chat, pfx) {
     if (projD) comp.classList.remove('proj')
   }
   renderCrit()
-  follow(chat)
-}
-
-/* le bloc part du haut de l'image puis suit le centre de l'écran au défilement, sans jamais en sortir */
-function follow(chat) {
-  const media = chat.closest('.hero-media')
-  if (!media || !anim) return
-  const upd = () => {
-    const r = media.getBoundingClientRect(),
-      k = r.height / media.offsetHeight || 1,
-      max = media.offsetHeight - chat.offsetTop - chat.offsetHeight - 32,
-      want = (innerHeight / 2 - r.top) / k - chat.offsetTop - chat.offsetHeight / 2
-    chat.style.setProperty('--fy', Math.max(0, Math.min(max, want)) + 'px')
-  }
-  ST.create({ trigger: media, start: 'top bottom', end: 'bottom top', onUpdate: upd, onRefresh: upd })
 }
 
 /* ---------- héro ---------- */

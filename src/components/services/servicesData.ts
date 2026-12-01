@@ -252,18 +252,22 @@ export const SERVICES: Record<ServiceId, Service> = {
         {
           t: 'Le site vitrine',
           d: 'Pour présenter votre activité et être contacté.',
+          links: [{ to: '/expertises/site-vitrine', label: 'Découvrir le site vitrine' }],
         },
         {
           t: 'Le site dynamique',
           d: 'Pour publier un blog, prendre des réservations ou ouvrir un espace compte.',
+          links: [{ to: '/expertises/site-dynamique', label: 'Découvrir le site dynamique' }],
         },
         {
           t: 'Le site concept',
           d: 'Pour marquer les esprits lors d’un lancement ou d’une campagne.',
+          links: [{ to: '/expertises/site-concept', label: 'Découvrir le site concept' }],
         },
         {
           t: 'Le site e-commerce',
           d: 'Pour vendre vos produits en ligne, sur Shopify.',
+          links: [{ to: '/expertises/e-commerce', label: 'Découvrir le site e-commerce' }],
         },
       ],
     },

@@ -1,62 +1,81 @@
-import { FINE, G, anim, $, $$, onView, typeIn, up } from './core'
+import { G, anim, $, $$, onView, pixelate, typeIn, up } from './core'
 
-/* ---------- bloc Orion Admin : chaque point montre son écran, qui monte au défilement ---------- */
+/* ---------- bloc Orion Admin : la fenêtre est l'éditeur ----------
+   Un clic sur un texte du petit site l'efface puis le réécrit ; les pastilles passent aux vrais écrans. */
+function rewrite(el) {
+  if (el.classList.contains('ed')) return
+  const next = el.dataset.alt,
+    old = el.textContent
+  el.dataset.alt = old
+  if (!anim) {
+    el.textContent = next
+    return
+  }
+  el.classList.add('ed')
+  const o = { n: old.length }
+  G.timeline()
+    .to(o, {
+      n: 0,
+      duration: Math.min(0.6, old.length * 0.012),
+      ease: 'none',
+      onUpdate: () => (el.textContent = old.slice(0, Math.round(o.n))),
+    })
+    .to(o, {
+      n: next.length,
+      duration: Math.min(1.4, next.length * 0.03),
+      ease: 'none',
+      onUpdate: () => (el.textContent = next.slice(0, Math.round(o.n))),
+      onComplete: () => G.delayedCall(0.6, () => el.classList.remove('ed')),
+    })
+}
 function adminBlock(R) {
   const box = $('.adb', R)
   if (!box) return
-  const pts = $$('.adb-pt', box),
-    imgs = $$('.adb-r img', box)
-  let cur = 0,
-    run = null,
-    auto = anim
-  const show = (i) => {
-    if (i !== cur) {
-      cur = i
-      pts.forEach((p, k) => {
-        p.classList.toggle('on', k === i)
-        p.setAttribute('aria-selected', String(k === i))
+  const scr = $('.adb-scr', box),
+    chips = $$('.adb-chips button', box)
+  chips.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      chips.forEach((x, k) => {
+        x.classList.toggle('on', k === i)
+        x.setAttribute('aria-selected', String(k === i))
       })
-      imgs.forEach((im, k) => im.classList.toggle('on', k === i))
-    }
-    if (run) run.kill()
-    const bar = $('.adb-pg', pts[i])
-    if (auto) G.set(bar, { '--p': 0 })
-    // tant que personne n'a choisi, les écrans défilent seuls : la barre montre qu'ils se changent
-    // une fois choisi, l'onglet garde sa barre pleine : elle ne disparaît plus au survol
-    if (!auto) G.set(bar, { '--p': 1 })
-    else
-      run = G.to(bar, {
-        '--p': 1,
-        duration: 5,
-        ease: 'none',
-        onComplete: () => box.isConnected && show((i + 1) % pts.length),
-      })
+      ;[...scr.children].forEach((c, k) => c.classList.toggle('on', k === i))
+      pixelate(scr, '#0E0E0C', 16, 0.5)
+    }),
+  )
+  // chaque modification s'ajoute au compteur ; « Publier » s'allume et remet le compteur à zéro
+  const count = $('.adb-count', box),
+    pub = $('.adb-pub', box)
+  let n = 0
+  const setCount = () => {
+    count.innerHTML = `<b>${n}</b> modification${n > 1 ? 's' : ''}`
+    pub.disabled = !n
   }
-  // dès qu'on choisit un onglet (survol sur ordinateur, toucher sur mobile), le défilement s'arrête
-  const pickTab = (i) => {
-    auto = false
-    show(i)
-  }
-  pts.forEach((p, i) => {
-    p.addEventListener('click', () => pickTab(i))
-    if (FINE) p.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && pickTab(i))
+  $$('.adb-e', box).forEach((el) =>
+    el.addEventListener('click', () => {
+      if (el.classList.contains('ed')) return
+      rewrite(el)
+      n++
+      setCount()
+    }),
+  )
+  pub.addEventListener('click', () => {
+    n = 0
+    setCount()
+    pub.textContent = 'Publié ✓'
+    G.delayedCall(1.6, () => (pub.textContent = 'Publier'))
   })
-  onView(box, () => auto && show(cur), 'top 60%')
-  // le texte entre une fois, l'écran monte doucement dans la carte au défilement
-  up([$('.adb-tag', box), $('.adb-lead', box), ...pts, $('.adb-go', box)], box, {
+  up([$('.adb-tag', box), $('.adb-lead', box), $('.adb-chips', box), $('.adb-go', box)], box, {
     y: 20,
     s: 0.07,
     start: 'top 75%',
   })
+  // la fenêtre monte doucement au défilement
   if (anim)
     G.fromTo(
-      imgs,
-      { y: 90 },
-      {
-        y: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: box, start: 'top 95%', end: 'top 25%', scrub: 0.5 },
-      },
+      $('.adb-win', box),
+      { y: 80 },
+      { y: 0, ease: 'none', scrollTrigger: { trigger: box, start: 'top 95%', end: 'top 25%', scrub: 0.5 } },
     )
 }
 
