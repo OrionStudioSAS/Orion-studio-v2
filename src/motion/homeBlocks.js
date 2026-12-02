@@ -253,6 +253,9 @@ function workTrack(R, mob) {
     end.style.clipPath = `circle(${grow * 120}% at 50% 54%)`
     end.style.setProperty('--t', t.toFixed(3))
     end.classList.toggle('on', grow > 0.95)
+    // sur téléphone, quand la barre du navigateur se cache, l'écran dépasse la scène : le fond de la
+    // section passe au noir avec la fin, pour qu'aucune bande blanche n'apparaisse dessous
+    sec.classList.toggle('hw-dark', grow > 0.95)
     dev.style.transform = `translate(-50%, -50%) scale(${1 - grow * 0.15})`
     const vw = st.offsetWidth,
       x = -p * (line.scrollWidth - vw * 0.4)
@@ -408,9 +411,8 @@ const plainClick = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button)
 function servicesIndex(R, mob) {
   const sec = $('.si', R)
   if (!sec) return
-  // sur mobile, une simple liste : chaque ligne mène directement à la page du service
   if (mob) {
-    up($$('.si-col', sec), sec, { y: 24, s: 0.1, start: 'top 80%' })
+    servicesCards(sec)
     return
   }
   const box = $('.si-g', sec)
@@ -559,6 +561,51 @@ function servicesIndex(R, mob) {
     },
     'top 70%',
   )
+}
+
+/* mobile : les services défilent en cartes, la barre dessous suit la carte et permet d'y sauter */
+function servicesCards(sec) {
+  const car = $('.si-car', sec),
+    cards = $$('.si-card', sec),
+    bars = $$('.si-bar span', sec)
+  let cur = 0
+  const set = (i) => {
+    if (i === cur) return
+    cur = i
+    bars.forEach((b, k) => (b.className = k < i ? 'on' : k === i ? 'cur' : ''))
+    cards.forEach((c, k) => c.classList.toggle('go', k === i))
+  }
+  const show = (i) =>
+    car.scrollTo({
+      left: cards[i].offsetLeft - (car.clientWidth - cards[i].offsetWidth) / 2,
+      behavior: anim ? 'smooth' : 'auto',
+    })
+
+  // la carte la plus centrée devient la carte active
+  let raf = 0
+  car.addEventListener(
+    'scroll',
+    () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const c = car.scrollLeft + car.clientWidth / 2
+        let best = 0,
+          d = Infinity
+        cards.forEach((el, i) => {
+          const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c)
+          if (dd < d) {
+            d = dd
+            best = i
+          }
+        })
+        set(best)
+      })
+    },
+    { passive: true },
+  )
+  bars.forEach((b, i) => b.addEventListener('click', () => show(i)))
+
+  if (anim) up(cards.slice(0, 2), car, { y: 30, s: 0.1 })
 }
 
 export { clientsBlock, servicesIndex, workTrack, reviewsBlock }

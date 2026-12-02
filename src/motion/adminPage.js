@@ -65,11 +65,20 @@ function adminBlock(R) {
     pub.textContent = 'Publié ✓'
     G.delayedCall(1.6, () => (pub.textContent = 'Publier'))
   })
-  up([$('.adb-tag', box), $('.adb-lead', box), $('.adb-chips', box), $('.adb-go', box)], box, {
-    y: 20,
-    s: 0.07,
-    start: 'top 75%',
-  })
+  up(
+    [
+      $('.adb-top', box) || $('.adb-tag', box),
+      $('.adb-lead', box),
+      $('.adb-chips', box),
+      $('.adb-go', box),
+    ].filter(Boolean),
+    box,
+    {
+      y: 20,
+      s: 0.07,
+      start: 'top 75%',
+    },
+  )
   // la fenêtre monte doucement au défilement
   if (anim)
     G.fromTo(

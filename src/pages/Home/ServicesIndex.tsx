@@ -276,7 +276,7 @@ const Bar = () => (
 
 /**
  * Tous les services d'un coup d'œil. Sur ordinateur, l'écran collant montre le service en cours
- * et mène à sa page. Sur mobile, une simple liste : chaque ligne mène à la page du service.
+ * et mène à sa page. Sur mobile, les services défilent en cartes, la barre montre où on en est.
  */
 export function ServicesIndex({ mobile = false }: { mobile?: boolean }) {
   const lead = 'Tous nos métiers, portés par les mêmes personnes : ce qu’on dessine, on le construit.'
@@ -290,7 +290,32 @@ export function ServicesIndex({ mobile = false }: { mobile?: boolean }) {
           </h2>
           <p className="mo-lead">{lead}</p>
         </div>
-        <List />
+        <div className="si-car" aria-label="Nos services">
+          {FLAT.map((f, i) => (
+            <Link
+              to={`/expertises/${f.id}`}
+              className={i === 0 ? 'si-card go' : 'si-card'}
+              data-exp={f.id}
+              key={f.id}
+            >
+              <span className="si-cv">
+                <Visual id={f.id} />
+              </span>
+              <span className="si-top">
+                <small className="si-grp">{f.group}</small>
+                <small className="si-ct">
+                  {pad(f.n)} / {pad(FLAT.length)}
+                </small>
+              </span>
+              <strong className="si-nm">{f.name}</strong>
+              <span className="si-ld">{LEADS[f.id]}</span>
+              <span className="si-go">
+                Voir le service <i>→</i>
+              </span>
+            </Link>
+          ))}
+        </div>
+        <Bar />
       </section>
     )
   return (

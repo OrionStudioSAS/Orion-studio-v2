@@ -2908,3 +2908,37 @@
   line-height: 1.5 !important;
   color: #f4f4f1 !important;
 }
+
+/* « Orion Studio, c'est… » sur l'accueil mobile : le titre est découpé en lignes fixes ;
+   tout est agrandi d'environ 18 % pour que la ligne la plus longue atteigne le bord droit */
+.mo-mf .mo-ml {
+  gap: 12px;
+  height: 52px;
+}
+.mo-mf .mo-mt {
+  font-size: 40px;
+}
+.mo-mf .mo-ms {
+  font-size: 46px;
+}
+.mo-mf .mo-pic {
+  width: 87px;
+  height: 47px;
+}
+.mo-mf .mo-ui {
+  width: 75px;
+  height: 47px;
+}
+.mo-mf .mo-fig {
+  width: 52px;
+}
+.mo-mf .mo-site {
+  width: 87px;
+}
+.mo-mf .mo-site .mf-bar {
+  height: 11px;
+}
+.mo-mf .mo-site img:where(:not(.pxsvg)) {
+  width: 87px;
+  height: 36px;
+}

@@ -17,6 +17,7 @@ import {
   headings,
   projects,
   whoDesk,
+  whoMob,
   steps,
   faq,
   resources,
@@ -117,8 +118,10 @@ function initSite() {
 }
 
 function initHome(R, mob) {
-  if (mob) rails(R)
-  else whoDesk(R)
+  if (mob) {
+    rails(R)
+    whoMob(R)
+  } else whoDesk(R)
   hero(R, mob, firstLoad)
   manifesto(R, mob)
   headings(R, mob)

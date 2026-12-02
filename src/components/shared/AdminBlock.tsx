@@ -27,7 +27,17 @@ export function AdminBlock({ mobile = false }: { mobile?: boolean }) {
       <img className="adb-bg" src="/images/4b8094654fed91.png" alt="" />
       <div className="adb-in">
         <div className="adb-l">
-          <span className="adb-tag">En option</span>
+          {mobile ? (
+            // sur mobile, le lien vers la page monte à côté de l'étiquette : la section tient dans un écran
+            <div className="adb-top">
+              <span className="adb-tag">En option</span>
+              <Link to="/orion-admin" className="adb-more">
+                Découvrir <i aria-hidden="true">→</i>
+              </Link>
+            </div>
+          ) : (
+            <span className="adb-tag">En option</span>
+          )}
           {mobile ? (
             <h2 className="mo-h2">
               Orion Admin<span className="serif">Votre site, vous le pilotez.</span>
@@ -40,8 +50,9 @@ export function AdminBlock({ mobile = false }: { mobile?: boolean }) {
             </h2>
           )}
           <p className="adb-lead">
-            Une interface d’administration faite sur mesure pour votre site. Vous voyez tout, vous changez
-            tout, sans nous appeler.
+            {mobile
+              ? 'Une interface faite sur mesure : vous changez votre site vous-même, sans nous appeler.'
+              : 'Une interface d’administration faite sur mesure pour votre site. Vous voyez tout, vous changez tout, sans nous appeler.'}
           </p>
           <div className="adb-chips" role="tablist" aria-label="Ce que permet Orion Admin">
             <button type="button" role="tab" aria-selected="true" className="on">
@@ -125,12 +136,6 @@ export function AdminBlock({ mobile = false }: { mobile?: boolean }) {
             ))}
           </div>
         </div>
-        {/* sur mobile, le bouton passe sous la fenêtre : les pastilles restent collées à l'écran qu'elles changent */}
-        {mobile && (
-          <Link to="/orion-admin" className="btn adb-go mo-btn">
-            Découvrir Orion Admin
-          </Link>
-        )}
       </div>
     </section>
   )
