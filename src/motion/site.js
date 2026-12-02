@@ -17,7 +17,6 @@ import {
   headings,
   projects,
   whoDesk,
-  whoMob,
   steps,
   faq,
   resources,
@@ -52,8 +51,12 @@ function initSite() {
     }),
   )
 
-  let rz
+  let rz,
+    rzW = innerWidth
   addEventListener('resize', () => {
+    // sur téléphone, seule la hauteur change quand la barre d'adresse bouge : rien à recalculer
+    if (innerWidth === rzW && matchMedia('(pointer: coarse)').matches) return
+    rzW = innerWidth
     clearTimeout(rz)
     rz = setTimeout(() => {
       fit()
@@ -114,10 +117,8 @@ function initSite() {
 }
 
 function initHome(R, mob) {
-  if (mob) {
-    rails(R)
-    whoMob(R)
-  } else whoDesk(R)
+  if (mob) rails(R)
+  else whoDesk(R)
   hero(R, mob, firstLoad)
   manifesto(R, mob)
   headings(R, mob)

@@ -4,6 +4,7 @@ import { MmVeilLive } from '../../components/shared/MmVeilLive'
 import { ParSecteurDesPages } from '../../components/shared/ParSecteurDesPages'
 import { FooterNantes } from '../../components/shared/FooterNantes'
 import { AuditChat } from '../../components/shared/AuditChat'
+import { StepsSection } from '../../components/shared/StepsSection'
 
 function Hero() {
   return (
@@ -389,105 +390,6 @@ function CasClientDathy() {
   )
 }
 
-function CommentOnTravaille() {
-  return (
-    <section className="sec" style={{ padding: '0' }}>
-      <div className="shead" style={{ paddingLeft: '72px', paddingRight: '72px' }}>
-        <h2 className="h2">
-          Comment
-          <br />
-          <span className="serif">on travaille.</span>
-        </h2>
-        <p className="lead">
-          Une seule équipe du premier échange à la mise en ligne. Vous savez toujours où en est votre projet.
-        </p>
-      </div>
-      <div className="steps s-steps">
-        <div className="pixbar">
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-on" />
-          <span className="pb-cur" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-          <span className="pb-off" />
-        </div>
-        <div className="st-row" style={{ gridTemplateColumns: 'repeat(4,1fr)' }}>
-          <div className="st ">
-            <h3>
-              <i />
-              Échanger
-            </h3>
-            <p>Votre activité et vos clients en un rendez-vous.</p>
-          </div>
-          <div className="st cur">
-            <h3>
-              <i />
-              Choisir
-            </h3>
-            <p>Une direction graphique parmi des pistes proposées.</p>
-          </div>
-          <div className="st todo">
-            <h3>
-              <i />
-              Construire
-            </h3>
-            <p>Site, textes et fiche Google.</p>
-          </div>
-          <div className="st todo">
-            <h3>
-              <i />
-              Lancer
-            </h3>
-            <p>Mise en ligne et prise en main.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function VousSuivezTout() {
   return (
     <section className="sec" style={{ padding: '0' }}>
@@ -833,7 +735,7 @@ export function Desktop() {
       <CeQuIlVous />
       <CeQuOnLivre />
       <CasClientDathy />
-      <CommentOnTravaille />
+      <StepsSection />
       <VousSuivezTout />
       <LesExpertisesMobilisees />
       <ParSecteurDesPages />

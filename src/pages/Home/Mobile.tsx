@@ -4,10 +4,10 @@ import { MobileFooter } from '../../components/shared/MobileFooter'
 import { ClientsBlock } from './ClientsBlock'
 import { ServicesIndex } from './ServicesIndex'
 import { AdminBlock } from '../../components/shared/AdminBlock'
-import { OrioSteps } from '../../components/shared/OrioSteps'
 import { ReviewsBlock } from '../../components/shared/ReviewsBlock'
 import { WorkTrack } from '../../components/shared/WorkTrack'
 import { MoAuditChat } from '../../components/shared/AuditChat'
+import { StepsSection } from '../../components/shared/StepsSection'
 
 function MoNav() {
   return (
@@ -235,6 +235,45 @@ function OrionStudioCEst() {
   )
 }
 
+// « Pour qui ? » sur mobile : une carte par public, qui mène à sa page
+const WHO_M = [
+  {
+    k: 'TPE & PME',
+    t: 'Un site qui fait venir des demandes, sans y passer vos soirées.',
+    to: '/pour-qui/tpe-pme',
+    img: '/images/bfc42a5774.jpg',
+    icon: '/px/picon-4780f153.svg',
+  },
+  {
+    k: 'Indépendants',
+    t: 'Une présence pro, rapide à lancer, avec un budget maîtrisé.',
+    to: '/pour-qui/independants',
+    img: '/images/71d9f5f30a.jpg',
+    icon: '/px/picon-91b8b92b.svg',
+  },
+  {
+    k: 'Marques & e-commerçants',
+    t: 'Des boutiques Shopify qui vendent, et les outils pour grandir.',
+    to: '/pour-qui/marques-e-commerce',
+    img: '/images/6fb5fcdfb6.jpg',
+    icon: '/px/picon-8036a9f1.svg',
+  },
+  {
+    k: 'Start-up',
+    t: 'Un site qui fait comprendre votre produit et réserver des démos.',
+    to: '/pour-qui/start-up',
+    img: '/images/92f9399126.png',
+    icon: '/px/picon-44243463.svg',
+  },
+  {
+    k: 'Par secteur',
+    t: 'Golfs, restaurants, avocats, commerces… un site pensé pour votre métier.',
+    to: '/pour-qui',
+    img: '/images/0bcbd917e3.png',
+    icon: '/px/picon-44172bb4.svg',
+  },
+]
+
 function PourQui() {
   return (
     <section className="mo-sec">
@@ -244,118 +283,22 @@ function PourQui() {
           Des entreprises très différentes, un point commun : leur site compte vraiment dans leur activité.
         </p>
       </div>
-      <div className="mo-accs">
-        <div className="mo-acc mo-acc-on" data-k="pme">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-4780f153.svg" alt="" width={20} height={20} />
-            <b>TPE & PME</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-          <div className="mo-who">
-            <img className="mo-who-img" src="/images/239e996b114e64.jpg" alt="" />
-            <div className="mo-who-b">
-              <h3>Un site qui fait venir des demandes, sans y passer vos soirées.</h3>
-              <p>
-                Artisans, cabinets, commerces, entreprises de services : un site professionnel, rapide et bien
-                référencé, que vous mettez à jour vous-même, sans y passer vos soirées.
-              </p>
-              <Link to="/pour-qui/tpe-pme" className="lnk who-go" data-who-go="tpe-pme">
-                Voir la page
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="mo-acc" data-k="indep">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-91b8b92b.svg" alt="" width={20} height={20} />
-            <b>Indépendants & micro-entrepreneurs</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-        </div>
-        <div className="mo-acc" data-k="shop">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-8036a9f1.svg" alt="" width={20} height={20} />
-            <b>Marques & e-commerçants</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-        </div>
-        <div className="mo-acc" data-k="startup">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-44243463.svg" alt="" width={20} height={20} />
-            <b>Start-up</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-        </div>
-        <div className="mo-acc" data-k="secteurs">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-44172bb4.svg" alt="" width={20} height={20} />
-            <b>Par secteur : golfs, boulangeries…</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-        </div>
+      {/* une carte par public : on va directement à la page, rien ne s'ouvre ni ne se referme */}
+      <div className="mo-whos">
+        {WHO_M.map((w) => (
+          <Link to={w.to} className="mo-whoc" key={w.to}>
+            <img className="mo-whoc-img" src={w.img} alt="" />
+            <span className="mo-whoc-b">
+              <span className="mo-whoc-k">
+                <img className="pxsvg picon" src={w.icon} alt="" width={16} height={16} />
+                {w.k}
+              </span>
+              <b>{w.t}</b>
+            </span>
+            <i aria-hidden="true">→</i>
+          </Link>
+        ))}
       </div>
-    </section>
-  )
-}
-
-function CinqEtapesZeroZone() {
-  return (
-    <section className="mo-sec">
-      <div className="mo-shead">
-        <h2 className="mo-h2">
-          Cinq étapes.<span className="serif">Zéro zone grise.</span>
-        </h2>
-        <p className="mo-lead">
-          Vous savez toujours où en est votre projet. Un site vitrine prend en moyenne 4 à 8 semaines, selon
-          sa complexité et le rythme des échanges.
-        </p>
-      </div>
-      <OrioSteps mobile />
     </section>
   )
 }
@@ -529,7 +472,7 @@ export function Mobile() {
       <WorkTrack mobile />
       <ServicesIndex mobile />
       <PourQui />
-      <CinqEtapesZeroZone />
+      <StepsSection mobile />
       <AdminBlock mobile />
       <ReviewsBlock mobile />
       <LesQuestionsQuOn />

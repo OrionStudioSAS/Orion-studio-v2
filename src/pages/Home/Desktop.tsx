@@ -5,11 +5,11 @@ import { MmVeilLive } from '../../components/shared/MmVeilLive'
 import { ClientsBlock } from './ClientsBlock'
 import { ServicesIndex } from './ServicesIndex'
 import { AdminBlock } from '../../components/shared/AdminBlock'
-import { OrioSteps } from '../../components/shared/OrioSteps'
 import { ReviewsBlock } from '../../components/shared/ReviewsBlock'
 import { WorkTrack } from '../../components/shared/WorkTrack'
 import { Footer } from '../../components/shared/Footer'
 import { AuditChat } from '../../components/shared/AuditChat'
+import { StepsSection } from '../../components/shared/StepsSection'
 
 function Hero() {
   return (
@@ -262,25 +262,6 @@ function PourQui() {
   )
 }
 
-function CinqEtapesZeroZone() {
-  return (
-    <section className="sec" style={{ padding: '0' }}>
-      <div className="shead" style={{ paddingLeft: '72px', paddingRight: '72px' }}>
-        <h2 className="h2">
-          Cinq étapes.
-          <br />
-          <span className="serif">Zéro zone grise.</span>
-        </h2>
-        <p className="lead">
-          Vous savez toujours où en est votre projet. Un site vitrine prend en moyenne 4 à 8 semaines, selon
-          sa complexité et le rythme des échanges.
-        </p>
-      </div>
-      <OrioSteps />
-    </section>
-  )
-}
-
 function LesQuestionsQuOn() {
   return (
     <section className="sec" style={{ padding: '0' }}>
@@ -482,7 +463,7 @@ export function Desktop() {
       <WorkTrack />
       <ServicesIndex />
       <PourQui />
-      <CinqEtapesZeroZone />
+      <StepsSection />
       <AdminBlock />
       <ReviewsBlock />
       <LesQuestionsQuOn />

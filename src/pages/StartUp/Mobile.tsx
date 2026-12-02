@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { MobileNav } from '../../components/shared/MobileNav'
-import { MoCommentOnTravaille2 } from '../../components/shared/MoCommentOnTravaille2'
 import { MoParSecteurDesPages2 } from '../../components/shared/MoParSecteurDesPages2'
 import { MoAuditChat } from '../../components/shared/AuditChat'
+import { StepsSection } from '../../components/shared/StepsSection'
 
 function MoHero() {
   return (
@@ -498,7 +498,7 @@ export function Mobile() {
       <CeQueVotreSite />
       <CeQuOnLivre />
       <CasClientSwingCall />
-      <MoCommentOnTravaille2 />
+      <StepsSection mobile />
       <MoParSecteurDesPages2 />
       <VosQuestionsNosReponses />
       <MoFt />

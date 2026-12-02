@@ -92,10 +92,12 @@ function stepWalk(R) {
     return
   }
   set(0)
+  // sur mobile, la section reste à l'écran (titre, Orio, barre) : la progression suit tout son défilement
+  const pin = tr.closest('.s2-pin')
   ST.create({
-    trigger: tr,
-    start: 'top 72%',
-    end: 'bottom 45%',
+    trigger: pin || tr,
+    start: pin ? 'top top' : 'top 72%',
+    end: pin ? 'bottom bottom' : 'bottom 45%',
     onUpdate: (s) => set(s.progress),
     onRefresh: (s) => set(s.progress),
   })

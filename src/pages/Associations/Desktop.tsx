@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import { Nav } from '../../components/shared/Nav'
 import { MmVeilLive } from '../../components/shared/MmVeilLive'
-import { CommentOnTravaille } from '../../components/shared/CommentOnTravaille'
 import { IlsNousOntFait } from '../../components/shared/IlsNousOntFait'
 import { LesExpertisesMobilisees3 } from '../../components/shared/LesExpertisesMobilisees3'
 import { Footer } from '../../components/shared/Footer'
 import { AuditChat } from '../../components/shared/AuditChat'
+import { StepsSection } from '../../components/shared/StepsSection'
 
 function Hero() {
   return (
@@ -699,7 +699,7 @@ export function Desktop() {
       <CeQueVotreSite />
       <CeQuOnLivre />
       <CasClientAssociationDes />
-      <CommentOnTravaille />
+      <StepsSection />
       <IlsNousOntFait />
       <LesExpertisesMobilisees3 />
       <LesAutresSecteurs />

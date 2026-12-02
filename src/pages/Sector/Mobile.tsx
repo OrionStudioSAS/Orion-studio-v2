@@ -1,12 +1,12 @@
 import type { ComponentType } from 'react'
 import { Link } from 'react-router-dom'
 import { MobileNav } from '../../components/shared/MobileNav'
-import { MoCommentOnTravaille2 } from '../../components/shared/MoCommentOnTravaille2'
 import { MobileFooter } from '../../components/shared/MobileFooter'
 import { ALL_SECTORS, sectorBySlug } from '../../components/sectors/sectors'
 import type { Sector } from '../../components/sectors/types'
 import { CellUi, OthersRing, Plus } from './Parts'
 import { MoAuditChat } from '../../components/shared/AuditChat'
+import { StepsSection } from '../../components/shared/StepsSection'
 
 function SectorMobile({ s }: { s: Sector }) {
   return (
@@ -78,7 +78,7 @@ function SectorMobile({ s }: { s: Sector }) {
         </div>
       </section>
 
-      <MoCommentOnTravaille2 />
+      <StepsSection mobile />
 
       <section className="mo-sec">
         <div className="mo-shead">

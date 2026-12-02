@@ -276,7 +276,7 @@ const Bar = () => (
 
 /**
  * Tous les services d'un coup d'œil. Sur ordinateur, l'écran collant montre le service en cours
- * et mène à sa page. Sur mobile, les services défilent en cartes au-dessus de la liste.
+ * et mène à sa page. Sur mobile, une simple liste : chaque ligne mène à la page du service.
  */
 export function ServicesIndex({ mobile = false }: { mobile?: boolean }) {
   const lead = 'Tous nos métiers, portés par les mêmes personnes : ce qu’on dessine, on le construit.'
@@ -286,36 +286,10 @@ export function ServicesIndex({ mobile = false }: { mobile?: boolean }) {
       <section className="mo-sec si si-m">
         <div className="mo-shead">
           <h2 className="mo-h2">
-            Du croquis au code,<span className="serif">sans relais.</span>
+            Nos services,<span className="serif">sous un même toit.</span>
           </h2>
           <p className="mo-lead">{lead}</p>
         </div>
-        <div className="si-car" aria-label="Nos services">
-          {FLAT.map((f, i) => (
-            <Link
-              to={`/expertises/${f.id}`}
-              className={i === 0 ? 'si-card go' : 'si-card'}
-              data-exp={f.id}
-              key={f.id}
-            >
-              <span className="si-cv">
-                <Visual id={f.id} />
-              </span>
-              <span className="si-top">
-                <small className="si-grp">{f.group}</small>
-                <small className="si-ct">
-                  {pad(f.n)} / {pad(FLAT.length)}
-                </small>
-              </span>
-              <strong className="si-nm">{f.name}</strong>
-              <span className="si-ld">{LEADS[f.id]}</span>
-              <span className="si-go">
-                Voir le service <i>→</i>
-              </span>
-            </Link>
-          ))}
-        </div>
-        <Bar />
         <List />
       </section>
     )
@@ -323,9 +297,9 @@ export function ServicesIndex({ mobile = false }: { mobile?: boolean }) {
     <section className="sec si" style={{ padding: 0 }}>
       <div className="shead" style={{ paddingLeft: '72px', paddingRight: '72px' }}>
         <h2 className="h2">
-          Du croquis au code,
+          Nos services,
           <br />
-          <span className="serif">sans relais.</span>
+          <span className="serif">sous un même toit.</span>
         </h2>
         <p className="lead">{lead}</p>
       </div>

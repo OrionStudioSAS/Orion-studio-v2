@@ -912,10 +912,23 @@
   font: 400 15px/1.55 'Geist';
   color: var(--text);
 }
+/* les écrans d'exemple défilent au doigt, en une rangée : la section reste courte */
 .sxm-cards {
   display: flex;
-  flex-direction: column;
-  gap: 32px;
+  gap: 12px;
+  margin: 0 -21px;
+  padding: 0 21px 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 21px;
+  scrollbar-width: none;
+}
+.sxm-cards::-webkit-scrollbar {
+  display: none;
+}
+.sxm-card {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
 }
 .sxm-ui {
   background: var(--panel);

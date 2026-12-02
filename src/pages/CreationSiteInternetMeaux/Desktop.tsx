@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import { Nav } from '../../components/shared/Nav'
 import { MmVeilLive } from '../../components/shared/MmVeilLive'
 import { IlsNousOntFait } from '../../components/shared/IlsNousOntFait'
-import { CommentOnTravaille } from '../../components/shared/CommentOnTravaille'
 import { Footer } from '../../components/shared/Footer'
 import { AuditChat } from '../../components/shared/AuditChat'
+import { StepsSection } from '../../components/shared/StepsSection'
 
 function Hero() {
   return (
@@ -1228,7 +1228,7 @@ export function Desktop() {
       <LeTissuLocalSecteur />
       <CeQueVotreSite />
       <QuelquesRealisationsDuStudio />
-      <CommentOnTravaille />
+      <StepsSection />
       <AutourDeMeauxOn />
       <VosQuestionsAMeaux />
       <GCta />

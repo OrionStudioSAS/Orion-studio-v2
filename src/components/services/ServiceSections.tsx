@@ -119,13 +119,20 @@ export function ServiceSections({
           <Points items={s.what.points} />
         </section>
         {VISIBLE_PAGES.includes(id) && <VisibleBlock id={id} mobile />}
-        <section className="mo-sec">
-          <div className="mo-shead">
-            <h2 className="mo-h2">
-              Comment ça se passe,<span className="serif">en 4 étapes.</span>
-            </h2>
-          </div>
-          <OrioSteps mobile steps={s.steps} note={<b>Vous savez toujours où en est votre projet.</b>} />
+        <section className="mo-sec s2-msec">
+          {/* le titre, Orio et la barre restent à l'écran, les étapes apparaissent au défilement */}
+          <OrioSteps
+            mobile
+            steps={s.steps}
+            head={
+              <div className="mo-shead">
+                <h2 className="mo-h2">
+                  Comment ça se passe,<span className="serif">en {s.steps.length} étapes.</span>
+                </h2>
+                <p className="mo-lead">Vous savez toujours où en est votre projet.</p>
+              </div>
+            }
+          />
         </section>
         <section className="xs-after xs-after-m">
           <div className="xs-after-c">

@@ -1,4 +1,4 @@
-import { FINE, G, ST, anim, $, $$, local, onView, onWin, pageAfter, pixelate, smoothTo, up } from './core'
+import { FINE, G, ST, anim, $, $$, local, onView, onWin, pageAfter, pixelate, smoothTo, up, vh } from './core'
 
 /* ---------- logos clients : le site réalisé se dessine en pixels sur le logo, à un moment au hasard ----------
    Chaque case vit à son rythme : plusieurs sites peuvent être visibles en même temps.
@@ -211,7 +211,7 @@ function workTrack(R, mob) {
     END = 1.1,
     pm = MAIN / (MAIN + END),
     end = $('.hw-end', sec)
-  const layout = () => (sec.style.height = (innerHeight / zoomOf(sec)) * (1 + MAIN + END) + 'px')
+  const layout = () => (sec.style.height = (vh() / zoomOf(sec)) * (1 + MAIN + END) + 'px')
   onWin('site:fit', layout)
   layout()
   ST.create({
@@ -408,8 +408,9 @@ const plainClick = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button)
 function servicesIndex(R, mob) {
   const sec = $('.si', R)
   if (!sec) return
+  // sur mobile, une simple liste : chaque ligne mène directement à la page du service
   if (mob) {
-    servicesCards(sec)
+    up($$('.si-col', sec), sec, { y: 24, s: 0.1, start: 'top 80%' })
     return
   }
   const box = $('.si-g', sec)
@@ -558,68 +559,6 @@ function servicesIndex(R, mob) {
     },
     'top 70%',
   )
-}
-
-/* mobile : les services défilent en cartes au-dessus de la liste, la liste choisit la carte */
-function servicesCards(sec) {
-  const car = $('.si-car', sec),
-    cards = $$('.si-card', sec),
-    rows = $$('.si-r', sec),
-    bars = $$('.si-bar span', sec),
-    mark = band($('.si-mk', sec), rows)
-  let cur = 0
-  const set = (i) => {
-    if (i === cur) return
-    cur = i
-    rows.forEach((r, k) => r.classList.toggle('on', k === i))
-    bars.forEach((b, k) => (b.className = k < i ? 'on' : k === i ? 'cur' : ''))
-    cards.forEach((c, k) => c.classList.toggle('go', k === i))
-    mark(i)
-  }
-  rows[0].classList.add('on')
-  mark(0, true)
-  ST.create({ trigger: sec, start: 'top bottom', onRefresh: () => mark(cur, true) })
-
-  // la carte la plus centrée devient la carte active
-  let raf = 0
-  car.addEventListener(
-    'scroll',
-    () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const c = car.scrollLeft + car.clientWidth / 2
-        let best = 0,
-          d = Infinity
-        cards.forEach((el, i) => {
-          const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c)
-          if (dd < d) {
-            d = dd
-            best = i
-          }
-        })
-        set(best)
-      })
-    },
-    { passive: true },
-  )
-  // toucher un service de la liste remonte à sa carte
-  rows.forEach((r, i) =>
-    r.addEventListener('click', (e) => {
-      if (!plainClick(e)) return
-      e.preventDefault()
-      e.stopPropagation()
-      const c = cards[i]
-      car.scrollTo({
-        left: c.offsetLeft - (car.clientWidth - c.offsetWidth) / 2,
-        behavior: anim ? 'smooth' : 'auto',
-      })
-      set(i)
-      smoothTo(scrollY + car.getBoundingClientRect().top - 90)
-    }),
-  )
-
-  listIn(sec, rows)
-  if (anim) up(cards.slice(0, 2), car, { y: 30, s: 0.1 })
 }
 
 export { clientsBlock, servicesIndex, workTrack, reviewsBlock }

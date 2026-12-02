@@ -214,59 +214,6 @@ function whoDesk(R) {
   up([p], p, { y: 50 })
   onView(p, () => pixelate(p, '#F4F4F1', 22, 1, 0.15, { h: im.offsetHeight }))
 }
-function whoMob(R) {
-  const accs = $$('.mo-acc', R),
-    keys = accs.map((a) => a.dataset.k),
-    panel = $('.mo-who', R)
-  if (!panel) return
-  let open = accs[0]
-  const fill = (k) => {
-    const d = WHO[k]
-    $('.mo-who-img', panel).src = d.mimg
-    $('.mo-who-b h3', panel).innerHTML = d.h3
-    $('.mo-who-b p', panel).innerHTML = d.lead
-    const g = $('.who-go', panel)
-    if (g) g.dataset.whoGo = d.view || ''
-  }
-  const toggle = (a) => {
-    if (open) open.classList.remove('mo-acc-on', 'open')
-    if (a === open) {
-      panel.hidden = true
-      open = null
-      return
-    }
-    fill(a.dataset.k)
-    a.append(panel)
-    panel.hidden = false
-    a.classList.add('mo-acc-on', 'open')
-    open = a
-    if (anim)
-      G.from(panel, {
-        height: 0,
-        opacity: 0,
-        duration: 0.6,
-        ease: 'power3.out',
-        clearProps: 'height,opacity',
-      })
-  }
-  accs.forEach((a, i) => {
-    a.dataset.k = keys[i]
-    const h = $('.mo-acc-h', a)
-    swapIcon(h)
-    h.tabIndex = 0
-    h.setAttribute('role', 'button')
-    h.addEventListener('click', () => toggle(a))
-    h.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        toggle(a)
-      }
-    })
-  })
-  open.classList.add('open')
-  up(accs, accs[0], { y: 24, s: 0.07 })
-}
-
 function steps(R, mob) {
   const bar = $(mob ? '.mo-pbar' : '.steps .pixbar', R)
   if (bar && anim) {
@@ -485,7 +432,6 @@ export {
   expertises,
   WHO,
   whoDesk,
-  whoMob,
   steps,
   reviews,
   FAQ_A,

@@ -7,6 +7,9 @@ import { go } from './nav'
 import { PJ } from './projectModal'
 
 gsap.registerPlugin(ScrollTrigger)
+// sur mobile, la barre d'adresse qui apparaît ou disparaît au défilement change la hauteur de la fenêtre :
+// on ne recalcule pas les déclencheurs pour ça (sinon la page saute)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches
 const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -50,13 +53,22 @@ const resetPageScope = () => {
 }
 
 /* ---------- mise à l'échelle ---------- */
+// Hauteur d'écran « stable » : elle ne suit que les vrais changements de taille (largeur, rotation),
+// pas la barre d'adresse mobile qui se montre et se cache pendant le défilement.
+let lastW = 0,
+  stableH = 0
+const vh = () => stableH || innerHeight
 function fit() {
   const w = document.body.clientWidth
+  if (w !== lastW || !stableH) {
+    lastW = w
+    stableH = innerHeight
+  }
   const apply = (el, base) => {
     const z = w / base
     el.style.zoom = z
     // hauteur de l'écran dans l'échelle de la maquette, pour les sections qui restent à l'écran
-    el.style.setProperty('--zvh', innerHeight / z + 'px')
+    el.style.setProperty('--zvh', stableH / z + 'px')
   }
   $$('.site-d').forEach((d) => apply(d, 1440))
   $$('.site-m').forEach((m) => apply(m, 390))
@@ -260,6 +272,7 @@ function goTo(where) {
 }
 
 export {
+  vh,
   NBSP,
   RM,
   FINE,

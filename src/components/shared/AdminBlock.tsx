@@ -53,9 +53,11 @@ export function AdminBlock({ mobile = false }: { mobile?: boolean }) {
               </button>
             ))}
           </div>
-          <Link to="/orion-admin" className={mobile ? 'btn adb-go mo-btn' : 'btn adb-go'}>
-            Découvrir Orion Admin
-          </Link>
+          {!mobile && (
+            <Link to="/orion-admin" className="btn adb-go">
+              Découvrir Orion Admin
+            </Link>
+          )}
         </div>
         <div className="adb-win">
           <div className="adb-bar">
@@ -123,6 +125,12 @@ export function AdminBlock({ mobile = false }: { mobile?: boolean }) {
             ))}
           </div>
         </div>
+        {/* sur mobile, le bouton passe sous la fenêtre : les pastilles restent collées à l'écran qu'elles changent */}
+        {mobile && (
+          <Link to="/orion-admin" className="btn adb-go mo-btn">
+            Découvrir Orion Admin
+          </Link>
+        )}
       </div>
     </section>
   )

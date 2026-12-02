@@ -612,31 +612,44 @@
 }
 
 /* mobile */
+/* mobile : tout tient sur un écran — l'avis, les flèches juste dessous, puis la note et le lien Google.
+   La vidéo (encore à venir pour tous les clients) reste réservée à l'ordinateur. */
 .crv-m {
   padding: 56px 21px;
 }
 .crv-m .crv-head {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 .crv-m .crv-g {
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto 380px auto;
+  grid-template-rows: auto auto 104px;
   grid-template-areas:
     'q q'
-    'score nav'
-    'v v'
-    'go go';
+    'nav nav'
+    'score go';
   gap: 8px;
 }
+.crv-m .crv-v {
+  display: none;
+}
 .crv-m .crv-q {
+  min-height: 300px;
   padding: 20px;
 }
+.crv-m .crv-q .crv-kick {
+  margin-bottom: 12px;
+}
 .crv-m .crv-q blockquote {
-  margin-bottom: 22px;
-  font-size: 26px;
+  margin-bottom: 18px;
+  font-size: 24px;
 }
 .crv-m .crv-by {
   flex-wrap: wrap;
+  gap: 10px;
+}
+.crv-m .crv-logo {
+  width: 40px;
+  height: 40px;
 }
 .crv-m .crv-by > div {
   flex: 1;
@@ -644,33 +657,42 @@
 }
 .crv-m .crv-lnk {
   flex-basis: 100%;
-  margin: 4px 0 0 62px;
-}
-.crv-m .crv-score {
-  gap: 16px;
-  padding: 18px;
-}
-.crv-m .crv-score .crv-roll b {
-  font-size: 64px;
-}
-.crv-m .crv-stars svg {
-  width: 13px;
-  height: 13px;
+  margin: 2px 0 0 50px;
 }
 .crv-m .crv-nav {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 18px;
+  height: 64px;
+  padding: 0 10px 0 18px;
+}
+.crv-m .crv-n .crv-roll b {
+  font-size: 26px;
 }
 .crv-m .crv-ar {
   width: 44px;
   height: 44px;
 }
+.crv-m .crv-score {
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+.crv-m .crv-score .crv-roll b {
+  font-size: 40px;
+  line-height: 1;
+}
+.crv-m .crv-score-l {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+}
+.crv-m .crv-stars svg {
+  width: 11px;
+  height: 11px;
+}
 .crv-m .crv-go {
-  height: 64px;
-  padding: 0 20px;
-  font-size: 16px;
+  padding: 0 16px;
+  font-size: 15px;
+  line-height: 1.25;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1397,13 +1419,19 @@
 .adb-m .adb-go {
   display: flex;
   width: 100%;
+  margin-top: 18px;
+}
+.adb-m .adb-lead {
+  margin: 14px 0 18px;
+}
+.adb-m .adb-chips {
+  margin-bottom: 12px;
 }
 .adb-m .adb-win {
-  margin-top: 32px;
   transform: none;
 }
 .adb-m .adb-scr {
-  height: 470px;
+  height: 400px;
 }
 .adb-m .adb-ehint,
 .adb-m .adb-snav span {
@@ -2431,12 +2459,18 @@
   margin-top: 36px;
 }
 .si-m .si-r {
-  grid-template-columns: 30px 1fr;
+  grid-template-columns: 30px 1fr 18px;
   gap: 8px;
   padding: 16px 0;
 }
+/* sur mobile, chaque ligne mène à sa page : la flèche le montre */
 .si-m .si-r i {
-  display: none;
+  display: block;
+  align-self: center;
+  font-style: normal;
+  opacity: 1;
+  transform: none;
+  color: var(--acc);
 }
 .si-m .si-r b {
   font-size: 20px;
@@ -2527,4 +2561,102 @@
   height: 100%;
   object-fit: cover;
   image-rendering: pixelated;
+}
+
+/* « Pour qui ? » sur mobile : une carte par public, qui mène directement à sa page */
+.mo-whos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mo-whoc {
+  display: grid;
+  grid-template-columns: 76px 1fr 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+.mo-whoc-img {
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.mo-whoc-b {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.mo-whoc-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 11px/1 'Geist Mono';
+  color: var(--acc);
+}
+.mo-whoc b {
+  font: 600 15px/1.3 'Geist';
+  letter-spacing: -0.02em;
+}
+.mo-whoc > i {
+  font-style: normal;
+  font-size: 16px;
+  color: var(--acc);
+}
+
+/* « Cinq étapes » sur mobile : le titre, Orio et la barre restent à l'écran,
+   les étapes apparaissent une à une pendant le défilement */
+.s2-msec {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.s2-pin {
+  height: calc(var(--zvh, 100vh) * (1 + var(--n, 5) * 0.45));
+}
+.s2-pin-st {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: var(--zvh, 100vh);
+  padding: 76px 0 24px;
+  overflow: hidden;
+}
+.s2-pin .mo-shead {
+  margin-bottom: 4px;
+}
+.s2-pin .mo-lead {
+  font-size: 15px;
+}
+.s2-pin .s2-note {
+  display: none;
+}
+.s2-pin .s2-row {
+  gap: 12px;
+  margin-top: 20px;
+}
+.s2-pin .s2-st {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.s2-pin .s2-st.on {
+  opacity: 1;
+  transform: none;
+}
+.s2-pin .s2-st b {
+  font-size: 17px;
+}
+.s2-pin .s2-st p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
 }

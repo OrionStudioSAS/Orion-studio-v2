@@ -16,13 +16,16 @@ export function OrioSteps({
   mobile = false,
   steps = STEPS,
   note,
+  head,
 }: {
   mobile?: boolean
   steps?: readonly (readonly [string, string])[]
   note?: ReactNode
+  /** sur mobile : le titre de la section, gardé à l'écran avec Orio et la barre pendant le défilement */
+  head?: ReactNode
 }) {
   const cells = Array.from({ length: mobile ? 40 : 64 })
-  return (
+  const track = (
     <div className={mobile ? 's2-track s2-m s2-orio' : 's2-track s2-orio'}>
       <div className="s2-dog">
         <span className="dg" role="img" aria-label="Orio, la mascotte du studio, avec son ordinateur">
@@ -58,4 +61,15 @@ export function OrioSteps({
       </p>
     </div>
   )
+  // sur mobile : le titre, Orio et la barre restent fixes, les étapes apparaissent dessous au défilement
+  if (mobile && head)
+    return (
+      <div className="s2-pin" style={{ '--n': steps.length } as React.CSSProperties}>
+        <div className="s2-pin-st">
+          {head}
+          {track}
+        </div>
+      </div>
+    )
+  return track
 }
