@@ -233,8 +233,16 @@
 .hw-end.on {
   pointer-events: auto;
 }
-.hw.hw-dark {
-  background: var(--ink);
+/* sur téléphone, la barre du navigateur se cache en défilant et découvre une bande sous la scène :
+   la fin noire déborde d'autant vers le bas (dans une marge prévue sous la scène), le cercle la couvre aussi */
+.hw {
+  padding-bottom: var(--zext, 0px);
+}
+.hw-st {
+  overflow: clip visible;
+}
+.hw-end {
+  bottom: calc(-1 * var(--zext, 0px));
 }
 .hw-end-k {
   font: 400 12px/1 'Geist Mono';
@@ -395,6 +403,21 @@
 }
 .hw-m .hw-c em {
   display: none;
+}
+/* un nom long (Association des Entrepreneurs du Vexin) passe sur deux lignes au lieu de sortir de l'écran ;
+   le bouton garde sa taille */
+.hw-m .hw-c {
+  width: max-content;
+  max-width: 348px;
+  white-space: normal;
+}
+.hw-m .hw-c b {
+  min-width: 0;
+  line-height: 1.2;
+}
+.hw-m .hw-c strong {
+  flex: none;
+  white-space: nowrap;
 }
 .hw-m.static .hw-st {
   height: 620px;
@@ -615,34 +638,80 @@
 }
 
 /* mobile */
-/* mobile : tout tient sur un écran — l'avis en haut, puis la vidéo du client en format portrait
-   à gauche, et à droite la note, les flèches et le lien Google empilés. */
+/* mobile : une seule grande carte, comme une story — la vidéo du client en fond, son avis posé dessus,
+   la personne et son site. Dessous : la note, les flèches, puis le lien vers les avis Google. */
 .crv-m {
-  padding: 40px 21px;
+  padding: 36px 21px;
 }
 .crv-m .crv-head {
   margin-bottom: 16px;
 }
 .crv-m .crv-g {
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 76px 64px 76px;
+  grid-template-rows: 340px 64px 52px;
   grid-template-areas:
-    'q q'
-    'v score'
-    'v nav'
-    'v go';
+    'card card'
+    'score nav'
+    'go go';
   gap: 8px;
 }
+.crv-m .crv-v {
+  grid-area: card;
+}
+.crv-m .crv-v .avs-c {
+  aspect-ratio: auto;
+  height: 100%;
+  border-radius: 14px;
+  box-shadow: none;
+}
+.crv-m .crv-v .avs-c:hover {
+  transform: none;
+}
+.crv-m .crv-v .avs-veil {
+  background: linear-gradient(
+    rgba(14, 14, 12, 0.5),
+    rgba(14, 14, 12, 0) 22%,
+    rgba(14, 14, 12, 0.35) 42%,
+    rgba(14, 14, 12, 0.92) 78%
+  );
+}
+.crv-m .crv-v .avs-top {
+  display: none;
+}
+.crv-m .crv-v .avs-play {
+  left: auto;
+  right: 14px;
+  top: 24px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 12px;
+}
+.crv-m .crv-v .avs-bot {
+  left: 14px;
+  right: auto;
+  top: 36px;
+  bottom: auto;
+}
+.crv-m .crv-v .avs-soon {
+  padding-top: 0;
+  border-top: 0;
+}
+/* l'avis est posé sur la vidéo : on peut toujours toucher la vidéo, et le lien du projet */
 .crv-m .crv-q {
-  min-height: 212px;
+  z-index: 2;
+  grid-area: card;
+  align-content: end;
   padding: 18px;
+  background: none;
+  pointer-events: none;
 }
 .crv-m .crv-q .crv-kick {
-  margin-bottom: 10px;
+  display: none;
 }
 .crv-m .crv-q blockquote {
-  margin-bottom: 14px;
-  font-size: 20px;
+  margin-bottom: 16px;
+  font-size: 22px;
 }
 .crv-m .crv-by {
   gap: 10px;
@@ -655,17 +724,12 @@
   flex: 1;
   min-width: 0;
 }
+.crv-m .crv-by div span {
+  color: rgba(244, 244, 241, 0.75);
+}
 .crv-m .crv-lnk {
   font-size: 13px;
-}
-/* la vidéo : un cadre portrait, comme une story */
-.crv-m .crv-v .avs-top {
-  top: 10px;
-  left: 10px;
-  right: 10px;
-}
-.crv-m .crv-v .avs-who em {
-  display: none;
+  pointer-events: auto;
 }
 .crv-m .crv-nav {
   padding: 0 8px 0 14px;
@@ -685,11 +749,11 @@
 }
 .crv-m .crv-score {
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   padding: 0 14px;
 }
 .crv-m .crv-score .crv-roll b {
-  font-size: 34px;
+  font-size: 26px;
   line-height: 1;
 }
 .crv-m .crv-score-l {
@@ -703,9 +767,8 @@
   height: 10px;
 }
 .crv-m .crv-go {
-  padding: 0 14px;
-  font-size: 14px;
-  line-height: 1.25;
+  padding: 0 16px;
+  font-size: 15px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1416,16 +1479,23 @@
   }
 }
 
-/* mobile : tout tient dans un écran — l'étiquette et le lien, le titre, les pastilles, puis la fenêtre
-   en format paysage (le petit site garde ses textes modifiables, les vrais écrans s'y lisent en entier) */
+/* mobile : un menu et des cartes qu'on fait glisser (les vrais écrans, en entier), rien d'autre */
 .adb-m {
-  padding: 48px 21px;
+  padding: 48px 0 40px;
 }
 .adb-m::after {
-  background: linear-gradient(rgba(14, 14, 12, 0.85), rgba(14, 14, 12, 0.55));
+  background: linear-gradient(rgba(14, 14, 12, 0.85), rgba(14, 14, 12, 0.6));
 }
 .adb-m .adb-in {
   display: block;
+}
+.adb-m .adb-top,
+.adb-m h2,
+.adb-m .adb-lead,
+.adm-menu,
+.adm-ex {
+  margin-left: 21px;
+  margin-right: 21px;
 }
 .adb-top {
   display: flex;
@@ -1449,41 +1519,88 @@
   color: var(--acc);
 }
 .adb-m .adb-lead {
-  margin: 12px 0 16px;
+  margin-top: 12px;
+  margin-bottom: 18px;
   font-size: 15px;
 }
-.adb-m .adb-chips {
-  margin-bottom: 12px;
+.adm-menu {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(244, 244, 241, 0.08);
 }
-.adb-m .adb-win {
-  transform: none;
+.adm-menu button {
+  flex: 1;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font: 500 13px/1 'Geist';
+  color: rgba(244, 244, 241, 0.7);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
 }
-.adb-m .adb-scr {
-  height: 250px;
+.adm-menu button.on {
+  background: #f4f4f1;
+  color: var(--ink);
 }
-.adb-m .adb-ehint,
-.adb-m .adb-snav span,
-.adb-m .adb-dish {
+.adm-car {
+  display: flex;
+  gap: 12px;
+  padding: 0 21px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 21px;
+  scrollbar-width: none;
+}
+.adm-car::-webkit-scrollbar {
   display: none;
 }
-.adb-m .adb-ebar {
-  padding-top: 6px;
-  padding-bottom: 6px;
+.adm-card {
+  flex: 0 0 300px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f4f4f1;
+  scroll-snap-align: center;
 }
-.adb-m .adb-snav {
-  padding: 9px 16px;
+.adm-shot {
+  display: block;
+  height: 188px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(14, 14, 12, 0.08);
+  background: #fff;
 }
-.adb-m .adb-hero {
-  grid-template-columns: 1fr;
-  align-content: center;
-  padding: 0 16px;
+.adm-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
 }
-.adb-m .adb-htext b {
-  font-size: 30px;
+.adm-card figcaption {
+  padding: 14px 16px 16px;
 }
-.adb-m .adb-htext p {
-  margin: 8px 0 12px;
-  font-size: 13px;
+.adm-card b {
+  display: block;
+  font: 600 17px/1.2 'Geist';
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.adm-card figcaption span {
+  display: block;
+  margin-top: 5px;
+  font: 400 13px/1.45 'Geist';
+  color: var(--text);
+}
+.adm-ex {
+  margin-top: 14px;
+  font: 400 11px/1.4 'Geist Mono';
+  color: rgba(244, 244, 241, 0.6);
 }
 
 /* Page Orion Admin */
@@ -2445,9 +2562,69 @@
   margin: auto 6px 0;
   padding-top: 14px;
 }
+/* mobile : le paquet de cartes (titre, carte du dessus et barre restent à l'écran) */
+.si-m {
+  padding: 0 21px;
+}
+.si-deck {
+  height: calc(var(--zvh, 100vh) * (1 + (var(--n) - 1) * 0.3));
+}
+.si-deck-st {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: var(--zvh, 100vh);
+  padding: 76px 0 20px;
+}
+.si-deck-st .mo-shead {
+  margin-bottom: 18px;
+}
+.si-m .si-car {
+  position: relative;
+  flex: 1;
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.si-m .si-card {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  box-shadow: 0 18px 40px -18px rgba(14, 14, 12, 0.45);
+  will-change: transform;
+}
+.si-m .si-cv {
+  flex: 1;
+  min-height: 120px;
+  height: auto;
+}
+/* sans animation : les cartes l'une sous l'autre */
+.si-deck.static {
+  height: auto;
+}
+.si-deck.static .si-deck-st {
+  position: static;
+  height: auto;
+  padding: 64px 0;
+}
+.si-deck.static .si-car {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: none;
+}
+.si-deck.static .si-card {
+  position: relative;
+  height: 420px;
+}
+.si-deck.static .si-bar {
+  display: none;
+}
 .si-m .si-bar {
   position: static;
-  margin: 8px 0 0;
+  margin: 24px 0 0;
   gap: 3px;
 }
 /* chaque trait mène à sa carte : une zone de toucher plus haute que le trait */
@@ -2643,4 +2820,54 @@
 }
 .s2-pin .s2-st.on:not(.cur) b {
   color: var(--muted);
+}
+
+/* « Pour qui ? » sur mobile : des onglets (sur deux lignes, sans défilement) au-dessus d'un panneau fixe */
+.mo-wtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.mo-wtabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 11px 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font: 500 13px/1 'Geist';
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.mo-wtabs button.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #f4f4f1;
+}
+.mo-wtabs .picon {
+  width: 14px;
+  height: 14px;
+}
+.mo-wtabs button.on .picon {
+  filter: invert(1);
+}
+.mo-wpanel {
+  position: relative;
+  margin-bottom: 0;
+}
+.mo-wpanel .mo-who-b {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mo-wpanel .who-go {
+  margin-top: auto;
+  padding-top: 16px;
 }

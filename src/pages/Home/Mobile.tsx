@@ -96,9 +96,6 @@ function MoMedia() {
         <i className="betel" style={{ left: '193px', top: '136px' }} />
       </div>
       <MoAuditChat />
-      <div className="mo-capt">
-        22 h 40 — <b>Bételgeuse</b>, l’étoile rouge d’Orion
-      </div>
     </div>
   )
 }
@@ -235,6 +232,15 @@ function OrionStudioCEst() {
   )
 }
 
+// « Pour qui ? » sur mobile : un onglet par public
+const WHO_TABS = [
+  { k: 'pme', label: 'TPE & PME', icon: '/px/picon-4780f153.svg' },
+  { k: 'indep', label: 'Indépendants', icon: '/px/picon-91b8b92b.svg' },
+  { k: 'shop', label: 'E-commerce', icon: '/px/picon-8036a9f1.svg' },
+  { k: 'startup', label: 'Start-up', icon: '/px/picon-44243463.svg' },
+  { k: 'secteurs', label: 'Par secteur', icon: '/px/picon-44172bb4.svg' },
+]
+
 function PourQui() {
   return (
     <section className="mo-sec">
@@ -244,99 +250,34 @@ function PourQui() {
           Des entreprises très différentes, un point commun : leur site compte vraiment dans leur activité.
         </p>
       </div>
-      <div className="mo-accs">
-        <div className="mo-acc mo-acc-on" data-k="pme">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-4780f153.svg" alt="" width={20} height={20} />
-            <b>TPE & PME</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-          <div className="mo-who">
-            <img className="mo-who-img" src="/images/239e996b114e64.jpg" alt="" />
-            <div className="mo-who-b">
-              <h3>Un site qui fait venir des demandes, sans y passer vos soirées.</h3>
-              <p>
-                Artisans, cabinets, commerces, entreprises de services : un site professionnel, rapide et bien
-                référencé, que vous mettez à jour vous-même, sans y passer vos soirées.
-              </p>
-              <Link to="/pour-qui/tpe-pme" className="lnk who-go" data-who-go="tpe-pme">
-                Voir la page
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="mo-acc" data-k="indep">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-91b8b92b.svg" alt="" width={20} height={20} />
-            <b>Indépendants & micro-entrepreneurs</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-        </div>
-        <div className="mo-acc" data-k="shop">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-8036a9f1.svg" alt="" width={20} height={20} />
-            <b>Marques & e-commerçants</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-        </div>
-        <div className="mo-acc" data-k="startup">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-44243463.svg" alt="" width={20} height={20} />
-            <b>Start-up</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-        </div>
-        <div className="mo-acc" data-k="secteurs">
-          <div className="mo-acc-h">
-            <img className="pxsvg picon" src="/px/picon-44172bb4.svg" alt="" width={20} height={20} />
-            <b>Par secteur : golfs, boulangeries…</b>
-            <svg
-              className="plus"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
+      {/* des onglets au-dessus d'un panneau de hauteur fixe : rien ne s'ouvre ni ne se ferme,
+          la page ne bouge pas quand on change de public */}
+      <div className="mo-wtabs" role="tablist" aria-label="Pour qui ?">
+        {WHO_TABS.map((w, i) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={i === 0}
+            className={i === 0 ? 'on' : undefined}
+            data-k={w.k}
+            key={w.k}
+          >
+            <img className="pxsvg picon" src={w.icon} alt="" width={16} height={16} />
+            {w.label}
+          </button>
+        ))}
+      </div>
+      <div className="mo-who mo-wpanel" role="tabpanel">
+        <img className="mo-who-img" src="/images/bfc42a5774.jpg" alt="" />
+        <div className="mo-who-b">
+          <h3>Un site qui fait venir des demandes, sans y passer vos soirées.</h3>
+          <p>
+            Artisans, cabinets, commerces, entreprises de services : un site professionnel, rapide et bien
+            référencé, que vous mettez à jour vous-même, sans y passer vos soirées.
+          </p>
+          <Link to="/pour-qui/tpe-pme" className="lnk who-go" data-who-go="tpe-pme">
+            Voir la page
+          </Link>
         </div>
       </div>
     </section>

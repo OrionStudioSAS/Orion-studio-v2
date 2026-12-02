@@ -231,68 +231,58 @@ function whoDesk(R) {
   onView(p, () => pixelate(p, '#F4F4F1', 22, 1, 0.15, { h: im.offsetHeight }))
 }
 function whoMob(R) {
-  const accs = $$('.mo-acc', R),
-    keys = accs.map((a) => a.dataset.k),
-    panel = $('.mo-who', R)
+  const tabs = $$('.mo-wtabs button', R),
+    panel = $('.mo-wpanel', R)
   if (!panel) return
-  let open = accs[0]
+  const img = $('.mo-who-img', panel),
+    h3 = $('.mo-who-b h3', panel),
+    p = $('.mo-who-b p', panel),
+    g = $('.who-go', panel),
+    body = $('.mo-who-b', panel)
   const fill = (k) => {
     const d = WHO[k]
-    $('.mo-who-img', panel).src = d.mimg
-    $('.mo-who-b h3', panel).innerHTML = d.h3
-    $('.mo-who-b p', panel).innerHTML = d.lead
-    const g = $('.who-go', panel)
-    if (g) g.dataset.whoGo = d.view || ''
+    img.src = d.mimg
+    h3.innerHTML = d.h3
+    p.innerHTML = d.lead
+    g.dataset.whoGo = d.view || ''
   }
-  const toggle = (a) => {
-    // l'ancien panneau se ferme d'un coup : on garde le titre touché à la même place à l'écran
-    const h = $('.mo-acc-h', a),
-      before = h.getBoundingClientRect().top
-    const keep = () => {
-      const d = h.getBoundingClientRect().top - before
-      if (Math.abs(d) > 1) jumpTo(scrollY + d)
-    }
-    if (open) open.classList.remove('mo-acc-on', 'open')
-    if (a === open) {
-      panel.hidden = true
-      open = null
-      keep()
-      ST.refresh()
-      return
-    }
-    fill(a.dataset.k)
-    a.append(panel)
-    panel.hidden = false
-    a.classList.add('mo-acc-on', 'open')
-    open = a
-    keep()
-    if (anim)
-      G.from(panel, {
-        height: 0,
-        opacity: 0,
-        duration: 0.6,
-        ease: 'power3.out',
-        clearProps: 'height,opacity',
-        onComplete: () => ST.refresh(),
-      })
-    else ST.refresh()
-  }
-  accs.forEach((a, i) => {
-    a.dataset.k = keys[i]
-    const h = $('.mo-acc-h', a)
-    swapIcon(h)
-    h.tabIndex = 0
-    h.setAttribute('role', 'button')
-    h.addEventListener('click', () => toggle(a))
-    h.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        toggle(a)
-      }
+  // le panneau prend la hauteur du plus long texte : changer d'onglet ne fait jamais bouger la page
+  const lock = () => {
+    body.style.minHeight = ''
+    let m = 0
+    tabs.forEach((t) => {
+      fill(t.dataset.k)
+      m = Math.max(m, body.offsetHeight)
     })
-  })
-  open.classList.add('open')
-  up(accs, accs[0], { y: 24, s: 0.07 })
+    body.style.minHeight = m + 'px'
+    fill(cur.dataset.k)
+  }
+  let cur = tabs[0]
+  lock()
+  onWin('site:fit', lock)
+  const show = (t) => {
+    if (t === cur) return
+    cur.classList.remove('on')
+    cur.setAttribute('aria-selected', 'false')
+    t.classList.add('on')
+    t.setAttribute('aria-selected', 'true')
+    cur = t
+    if (!anim) return fill(t.dataset.k)
+    G.to(body, {
+      opacity: 0,
+      y: -8,
+      duration: 0.18,
+      ease: 'power2.in',
+      overwrite: true,
+      onComplete: () => {
+        fill(t.dataset.k)
+        pixelate(img.parentNode, '#F4F4F1', 18, 0.7, 0, { h: img.offsetHeight })
+        G.fromTo(body, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' })
+      },
+    })
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => show(t)))
+  up([$('.mo-wtabs', R), panel], panel, { y: 24, s: 0.08 })
 }
 
 function steps(R, mob) {

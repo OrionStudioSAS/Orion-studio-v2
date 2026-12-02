@@ -2019,3 +2019,30 @@ body.cur-label .cur-dot i {
     transition: none;
   }
 }
+
+/* « On regarde votre site ensemble ? » sur mobile : un bloc plus court, le formulaire posé en bas,
+   le lien « pas encore de site » centré (sans défilement) et la note lisible sur le fond sombre */
+.mo-media {
+  height: 570px;
+}
+.mo-media .mo-chat,
+.mg-media .mo-chat {
+  top: auto;
+  bottom: 32px;
+}
+.mo-media .mo-sug {
+  justify-content: center;
+  margin-right: 0;
+  padding-right: 0;
+  overflow: visible;
+}
+.mo-media .mo-note {
+  justify-content: center;
+  margin: 14px 6px 0;
+  font-size: 13px;
+  color: rgba(244, 244, 241, 0.85);
+}
+/* une légende sous le formulaire (pages secteurs) : le formulaire remonte pour lui laisser sa ligne */
+.mo-media:has(.mo-capt) .mo-chat {
+  bottom: 50px;
+}

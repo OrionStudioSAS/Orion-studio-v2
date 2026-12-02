@@ -54,12 +54,10 @@ export function ReviewsBlock({ mobile = false }: { mobile?: boolean }) {
                 <span className="crv-logo">
                   <img src={r.logo} alt="" />
                 </span>
+                {/* juste la personne et son site */}
                 <div>
-                  <b>{r.author || r.short}</b>
-                  <span>
-                    {r.author ? `${r.name} · ` : ''}
-                    {r.kind}
-                  </span>
+                  <b>{r.author || r.name}</b>
+                  {r.author && <span>{r.name}</span>}
                 </div>
                 <Link to={r.to} className="crv-lnk">
                   Voir le projet

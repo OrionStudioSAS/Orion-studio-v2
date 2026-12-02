@@ -56,19 +56,32 @@ const resetPageScope = () => {
 // Hauteur d'écran « stable » : elle ne suit que les vrais changements de taille (largeur, rotation),
 // pas la barre d'adresse mobile qui se montre et se cache pendant le défilement.
 let lastW = 0,
-  stableH = 0
+  stableH = 0,
+  largeH = 0
 const vh = () => stableH || innerHeight
+// la hauteur de l'écran quand la barre du navigateur est cachée (100lvh), mesurée une fois par largeur
+const measureLarge = () => {
+  const p = document.createElement('div')
+  p.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none'
+  document.body.append(p)
+  const h = p.offsetHeight
+  p.remove()
+  return h || innerHeight
+}
 function fit() {
   const w = document.body.clientWidth
   if (w !== lastW || !stableH) {
     lastW = w
     stableH = innerHeight
+    largeH = Math.max(stableH, measureLarge())
   }
   const apply = (el, base) => {
     const z = w / base
     el.style.zoom = z
     // hauteur de l'écran dans l'échelle de la maquette, pour les sections qui restent à l'écran
     el.style.setProperty('--zvh', stableH / z + 'px')
+    // ce que la barre du navigateur découvre en se cachant : les scènes collées le couvrent aussi
+    el.style.setProperty('--zext', (largeH - stableH) / z + 'px')
   }
   $$('.site-d').forEach((d) => apply(d, 1440))
   $$('.site-m').forEach((m) => apply(m, 390))

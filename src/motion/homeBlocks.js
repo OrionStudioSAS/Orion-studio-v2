@@ -253,9 +253,6 @@ function workTrack(R, mob) {
     end.style.clipPath = `circle(${grow * 120}% at 50% 54%)`
     end.style.setProperty('--t', t.toFixed(3))
     end.classList.toggle('on', grow > 0.95)
-    // sur téléphone, quand la barre du navigateur se cache, l'écran dépasse la scène : le fond de la
-    // section passe au noir avec la fin, pour qu'aucune bande blanche n'apparaisse dessous
-    sec.classList.toggle('hw-dark', grow > 0.95)
     dev.style.transform = `translate(-50%, -50%) scale(${1 - grow * 0.15})`
     const vw = st.offsetWidth,
       x = -p * (line.scrollWidth - vw * 0.4)
@@ -563,49 +560,54 @@ function servicesIndex(R, mob) {
   )
 }
 
-/* mobile : les services défilent en cartes, la barre dessous suit la carte et permet d'y sauter */
+/* mobile : un paquet de cartes. La scène reste à l'écran ; au défilement, chaque service est distribué
+   par-dessus le précédent (il monte en tournant), les cartes d'avant reculent et s'assombrissent.
+   La barre dessous suit la carte du dessus, et toucher un trait y mène. */
 function servicesCards(sec) {
-  const car = $('.si-car', sec),
+  const deck = $('.si-deck', sec),
     cards = $$('.si-card', sec),
-    bars = $$('.si-bar span', sec)
+    bars = $$('.si-bar span', sec),
+    n = cards.length
   let cur = 0
   const set = (i) => {
     if (i === cur) return
     cur = i
     bars.forEach((b, k) => (b.className = k < i ? 'on' : k === i ? 'cur' : ''))
-    cards.forEach((c, k) => c.classList.toggle('go', k === i))
-  }
-  const show = (i) =>
-    car.scrollTo({
-      left: cards[i].offsetLeft - (car.clientWidth - cards[i].offsetWidth) / 2,
-      behavior: anim ? 'smooth' : 'auto',
+    cards.forEach((c, k) => {
+      c.classList.toggle('go', k === i)
+      c.tabIndex = k === i ? 0 : -1
     })
-
-  // la carte la plus centrée devient la carte active
-  let raf = 0
-  car.addEventListener(
-    'scroll',
-    () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const c = car.scrollLeft + car.clientWidth / 2
-        let best = 0,
-          d = Infinity
-        cards.forEach((el, i) => {
-          const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c)
-          if (dd < d) {
-            d = dd
-            best = i
-          }
-        })
-        set(best)
-      })
+  }
+  cards.forEach((c, k) => (c.tabIndex = k === 0 ? 0 : -1))
+  if (!anim) {
+    deck.classList.add('static')
+    return
+  }
+  // une inclinaison différente pour chaque carte, comme posée à la main
+  const tilt = (i) => [-2.2, 1.6, -1.2, 2.4, -1.8, 1.1][i % 6]
+  G.set(cards.slice(1), { yPercent: 125, rotation: (i) => (i % 2 ? -14 : 14) })
+  G.set(cards[0], { rotation: tilt(0) })
+  const tl = G.timeline({
+    defaults: { ease: 'power2.out', duration: 1 },
+    scrollTrigger: {
+      trigger: deck,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.5,
+      onUpdate: (s) => set(Math.min(n - 1, Math.round(s.progress * (n - 1)))),
     },
-    { passive: true },
+  })
+  for (let i = 1; i < n; i++) {
+    tl.to(cards[i], { yPercent: 0, rotation: tilt(i) }, i - 1)
+    tl.to(cards[i - 1], { scale: 0.93, yPercent: -5, filter: 'brightness(0.55)' }, i - 1)
+    if (i > 1) tl.to(cards[i - 2], { scale: 0.86, yPercent: -10, opacity: 0 }, i - 1)
+  }
+  bars.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      const st = tl.scrollTrigger
+      smoothTo(st.start + (i / (n - 1)) * (st.end - st.start))
+    }),
   )
-  bars.forEach((b, i) => b.addEventListener('click', () => show(i)))
-
-  if (anim) up(cards.slice(0, 2), car, { y: 30, s: 0.1 })
 }
 
 export { clientsBlock, servicesIndex, workTrack, reviewsBlock }

@@ -28,9 +28,63 @@ function rewrite(el) {
       onComplete: () => G.delayedCall(0.6, () => el.classList.remove('ed')),
     })
 }
+/* mobile : on fait glisser les cartes, le menu suit ; toucher le menu amène la carte */
+function adminMobile(box) {
+  const car = $('.adm-car', box),
+    cards = $$('.adm-card', box),
+    tabs = $$('.adm-menu button', box)
+  let cur = 0
+  const set = (i) => {
+    if (i === cur) return
+    cur = i
+    tabs.forEach((b, k) => {
+      b.classList.toggle('on', k === i)
+      b.setAttribute('aria-selected', String(k === i))
+    })
+  }
+  let raf = 0
+  car.addEventListener(
+    'scroll',
+    () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const c = car.scrollLeft + car.clientWidth / 2
+        let best = 0,
+          d = Infinity
+        cards.forEach((el, i) => {
+          const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c)
+          if (dd < d) {
+            d = dd
+            best = i
+          }
+        })
+        set(best)
+      })
+    },
+    { passive: true },
+  )
+  tabs.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      const el = cards[i]
+      car.scrollTo({
+        left: el.offsetLeft - (car.clientWidth - el.offsetWidth) / 2,
+        behavior: anim ? 'smooth' : 'auto',
+      })
+      set(i)
+    }),
+  )
+  up([$('.adb-top', box), $('.adb-lead', box), $('.adm-menu', box)], box, {
+    y: 20,
+    s: 0.07,
+    start: 'top 75%',
+  })
+  up(cards.slice(0, 2), car, { y: 40, s: 0.1 })
+}
+
 function adminBlock(R) {
   const box = $('.adb', R)
   if (!box) return
+  if (box.classList.contains('adb-m')) return adminMobile(box)
   const scr = $('.adb-scr', box),
     chips = $$('.adb-chips button', box)
   chips.forEach((b, i) =>

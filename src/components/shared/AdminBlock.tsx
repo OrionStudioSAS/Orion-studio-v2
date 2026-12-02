@@ -17,11 +17,90 @@ const SCREENS = [
   },
 ]
 
+// Sur mobile : quatre vrais écrans d'Orion Admin au Château l'Arc, en cartes qu'on fait glisser
+const MO_SCREENS = [
+  {
+    k: 'Chiffres',
+    img: '/images/94f1f7140db692.jpg',
+    t: 'Le tableau de bord',
+    d: 'Visiteurs, demandes reçues, inscriptions et appels depuis le site, d’un coup d’œil.',
+  },
+  {
+    k: 'Parcours',
+    img: '/images/640db08a1fe9fc.jpg',
+    t: 'L’état du parcours',
+    d: 'Ouverture, voiturettes, restaurant : l’accueil met à jour, le site suit.',
+  },
+  {
+    k: 'Pop-up',
+    img: '/images/dd157dcd71774f.jpg',
+    t: 'Les pop-up du moment',
+    d: 'Stages, événements et offres, avec les affichages et les clics.',
+  },
+  {
+    k: 'Résultats',
+    img: '/images/5b81411ff7e76f.jpg',
+    t: 'Les compétitions',
+    d: 'Résultats importés, classement vérifié, publication en un clic.',
+  },
+]
+
+/** Mobile : simple et lisible. Un menu, des cartes qu'on fait glisser ; le menu suit la carte. */
+function AdminMobile() {
+  return (
+    <section className="adb adb-m">
+      <img className="adb-bg" src="/images/4b8094654fed91.png" alt="" />
+      <div className="adb-in">
+        <div className="adb-top">
+          <span className="adb-tag">En option</span>
+          <Link to="/orion-admin" className="adb-more">
+            Découvrir <i aria-hidden="true">→</i>
+          </Link>
+        </div>
+        <h2 className="mo-h2">
+          Orion Admin<span className="serif">Votre site, vous le pilotez.</span>
+        </h2>
+        <p className="adb-lead">
+          Une interface faite sur mesure : vous changez votre site vous-même, sans nous appeler.
+        </p>
+        <div className="adm-menu" role="tablist" aria-label="Les écrans d’Orion Admin">
+          {MO_SCREENS.map((s, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0}
+              className={i === 0 ? 'on' : undefined}
+              key={s.k}
+            >
+              {s.k}
+            </button>
+          ))}
+        </div>
+        <div className="adm-car">
+          {MO_SCREENS.map((s) => (
+            <figure className="adm-card" key={s.k}>
+              <span className="adm-shot">
+                <img src={s.img} alt={`Orion Admin au Château l’Arc : ${s.t.toLowerCase()}`} loading="lazy" />
+              </span>
+              <figcaption>
+                <b>{s.t}</b>
+                <span>{s.d}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="adm-ex">Exemple : Orion Admin au Château l’Arc Golf Club</p>
+      </div>
+    </section>
+  )
+}
+
 /**
  * Orion Admin dans la scène de nuit : la fenêtre est l'éditeur, on modifie le petit site dedans
  * en cliquant sur ses textes ; les pastilles passent aux vrais écrans. Présenté comme une option.
  */
 export function AdminBlock({ mobile = false }: { mobile?: boolean }) {
+  if (mobile) return <AdminMobile />
   return (
     <section className={mobile ? 'adb adb-m' : 'adb'}>
       <img className="adb-bg" src="/images/4b8094654fed91.png" alt="" />
