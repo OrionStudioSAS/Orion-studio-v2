@@ -1,4 +1,6 @@
-import { G, ST, anim, $, $$, split, onWin, onView } from './core'
+import { G, ST, anim, $, $$, split, onWin, onView, goTo, smoothTo } from './core'
+import { videoStories } from './localPages'
+import { blocks, blocksUI } from './laboPages'
 
 /* ---------- Labo : l'accueil raconté comme une nuit ----------
    Une seule histoire au défilement. Le fond de la page est calculé en continu : chaque chapitre
@@ -90,6 +92,22 @@ function laboRecit(R, mob) {
   const resize = () => pix.forEach((p) => (p.size(), p.draw()))
   onWin('site:fit', resize)
 
+  // le menu et les boutons marchent aussi sans animation
+  const mn = menu(root, mob)
+  $$('[data-go]', root).forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault()
+      mn.close(true)
+      goTo(a.dataset.go)
+    }),
+  )
+  // la vidéo de l'avis : le même lecteur que sur l'accueil
+  videoStories(root)
+  const top = $('.lr-top', root)
+  if (top) top.addEventListener('click', () => smoothTo(0))
+
+  blocksUI(root, anim)
+
   if (!anim) {
     root.classList.add('static')
     pix.forEach((p) => p.draw(0))
@@ -147,14 +165,17 @@ function laboRecit(R, mob) {
   }
   ST.create({ trigger: root, start: 'top top', end: 'bottom bottom', onUpdate: paint, onRefresh: paint })
 
-  ciel(root, mob, colorAt)
-  studio(root)
-  croquis(root, pix)
-  projets(root, mob, colorAt, pix)
-  metiers(root, mob)
-  etapes(root, mob, colorAt)
-  avis(root)
-  fin(root)
+  // chaque page du labo n'a que certains chapitres : on n'anime que ceux qui sont là
+  const has = (c) => !!$(c, root)
+  if (has('.lr-ciel')) ciel(root, mob, colorAt)
+  if (has('.lr-studio')) studio(root)
+  if (has('.lr-offre')) offre(root, mob)
+  if (has('.lr-projets')) projets(root, mob, colorAt, pix)
+  if (has('.lr-metiers')) metiers(root, mob)
+  if (has('.lr-etapes')) etapes(root, mob, colorAt)
+  if (has('.lr-avis')) avis(root)
+  if (has('.lr-fin')) fin(root)
+  blocks(root, mob, colorAt, pix)
   paint()
 }
 
@@ -314,64 +335,67 @@ function studio(root) {
   })
 }
 
-/* ---------- 3. du croquis au code ---------- */
-function croquis(root, pix) {
-  const sec = $('.lr-croquis', root),
-    win = $('.lr-win', sec),
-    lines = $$('.lr-sk-l > *', sec),
-    notes = $$('.lr-sk-n path', sec),
-    texts = $$('.lr-sk-n text', sec),
-    canvas = $('canvas.lr-px', sec),
-    px = pix[$$('canvas.lr-px', root).indexOf(canvas)],
-    steps = $$('.lr-cq-s', sec),
-    url = $('.lr-url-s', sec)
-  const URLS = [
-    'croquis · page d’accueil',
-    'maquette · page d’accueil',
-    'préprod · page d’accueil',
-    'Swing Call · en ligne',
-  ]
-  let step = 0
-  const setStep = (i) => {
-    if (i === step) return
-    step = i
-    steps.forEach((s, k) => s.classList.toggle('on', k === i))
-    url.textContent = URLS[i]
-    win.classList.toggle('live', i === 3)
-    G.fromTo(url, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4 })
+/* ---------- 3. ce qu'on fait : le site se couche, puis on soulève ses couches une à une ---------- */
+function offre(root, mob) {
+  const sec = $('.lr-offre', root),
+    stk = $('.lr-of-stk', sec),
+    lys = $$('.lr-ly', sec),
+    items = $$('.lr-of-i', sec),
+    idx = $$('.lr-of-idx li', sec),
+    n = lys.length,
+    S = mob ? 0.52 : 1
+  let cur = -1
+  const setCur = (i) => {
+    if (i === cur) return
+    cur = i
+    items.forEach((x, k) => x.classList.toggle('on', k === i))
+    idx.forEach((x, k) => x.classList.toggle('on', k === i))
+    lys.forEach((x, k) => x.classList.toggle('cur', k === i))
   }
-  G.set([...lines, ...notes], { strokeDashoffset: 1 })
-  G.set(texts, { opacity: 0 })
-  const lvl = { v: 1 }
-  G.timeline({
-    defaults: { ease: 'none' },
+  const update = (p) => {
+    // 1. le site, vu de face, se couche en vue éclatée
+    const tilt = ease(seg(p, 0.03, 0.17)),
+      gap = 4 + 36 * tilt
+    G.set(stk, {
+      rotationX: 56 * tilt,
+      rotationZ: -36 * tilt,
+      scale: S * (1 - (mob ? 0.34 : 0.24) * tilt),
+      y: (mob ? -34 : -10) * tilt,
+    })
+    // 2. on soulève les couches une à une, avec une pause sur chacune
+    const raw = seg(p, 0.2, 0.95) * (n - 1),
+      i0 = Math.min(n - 2, Math.floor(raw)),
+      k = i0 + ease(seg(raw - i0, 0.28, 0.72))
+    lys.forEach((ly, i) => {
+      const d = i - k
+      if (d < 0) {
+        const a = -d
+        G.set(ly, { z: a * 460, x: a * 90, y: a * -40, rotationZ: a * 6, opacity: clamp(1 - a * 1.6) })
+      } else
+        G.set(ly, {
+          z: -d * gap,
+          x: 0,
+          y: 0,
+          rotationZ: 0,
+          opacity: tilt ? clamp(1 - Math.max(0, d - 3) * 0.3) : 1,
+        })
+    })
+    setCur(Math.min(n - 1, Math.round(k)))
+  }
+  const prog = { p: 0 }
+  G.to(prog, {
+    p: 1,
+    ease: 'none',
+    onUpdate: () => update(prog.p),
     scrollTrigger: {
       trigger: sec,
       start: 'top top',
       end: 'bottom bottom',
       scrub: 0.6,
-      onUpdate: (s) => setStep(s.progress < 0.3 ? 0 : s.progress < 0.48 ? 1 : s.progress < 0.84 ? 2 : 3),
+      onRefresh: () => update(prog.p),
     },
   })
-    .fromTo(
-      win,
-      { y: 80, rotation: -2, scale: 0.94 },
-      { y: 0, rotation: 0, scale: 1, duration: 0.12, ease: 'power2.out' },
-      0,
-    )
-    .to(lines, { strokeDashoffset: 0, duration: 0.05, stagger: 0.011 }, 0.03)
-    .to(notes, { strokeDashoffset: 0, duration: 0.05, stagger: 0.03 }, 0.2)
-    .to(texts, { opacity: 1, duration: 0.03, stagger: 0.03 }, 0.22)
-    // la maquette : couleurs et ton
-    .to('.lr-mock', { opacity: 1, duration: 0.1 }, 0.32)
-    .to('.lr-grid', { opacity: 0, duration: 0.1 }, 0.32)
-    .to('.lr-sk-l', { opacity: 0.35, duration: 0.1 }, 0.34)
-    .to('.lr-sk-n', { opacity: 0, duration: 0.06 }, 0.44)
-    // le code : la vraie page arrive en gros pixels, puis se précise
-    .to(canvas, { opacity: 1, duration: 0.04 }, 0.5)
-    .to('.lr-sk', { opacity: 0, duration: 0.08 }, 0.52)
-    .to(lvl, { v: 0, duration: 0.32, ease: 'power1.inOut', onUpdate: () => px.draw(lvl.v) }, 0.52)
-    .to(win, { scale: 1.04, duration: 0.12, ease: 'power2.out' }, 0.86)
+  update(0)
 }
 
 /* ---------- 4. les réalisations : de côté, chaque projet donne sa couleur au fond ---------- */
@@ -380,11 +404,12 @@ function projets(root, mob, colorAt, pix) {
     st = $('.lr-st', sec),
     track = $('.lr-track', sec),
     panels = $$('.lr-pj', sec),
-    devs = $$('.lr-pj-dev', sec),
+    devs = panels.map((p) => $('.lr-pj-dev, .lr-pj-fan', p)),
     names = $('.lr-pj-names', sec),
     count = $('.lr-pj-c b', sec),
     all = $$('canvas.lr-px', root),
     px = panels.map((p) => pix[all.indexOf($('canvas', p))]),
+    nWork = +count.parentNode.dataset.n || panels.length,
     n = panels.length
   const bgs = panels.map((p) => p.dataset.bg),
     fgs = panels.map((p) => p.dataset.fg)
@@ -402,13 +427,14 @@ function projets(root, mob, colorAt, pix) {
     panels.forEach((pl, i) => {
       const d = k - i,
         a = Math.abs(d)
-      px[i].draw(clamp(a * 1.25))
+      if (px[i]) px[i].draw(clamp(a * 1.25))
       G.set(devs[i], { rotation: d * -7, scale: 1 - Math.min(a, 1) * 0.14, y: Math.min(a, 1) * 40 })
     })
     const c = Math.round(k)
     if (c !== shown) {
       shown = c
-      count.textContent = pad(c + 1)
+      if (c < nWork) count.textContent = pad(c + 1)
+      count.parentNode.classList.toggle('all', c >= nWork)
     }
   }
   const prog = { p: 0 }
@@ -530,7 +556,14 @@ function etapes(root, mob, colorAt) {
     cards = $$('.lr-et-c', sec),
     [vw, vhh] = svg.getAttribute('viewBox').split(' ').slice(2).map(Number),
     L = walk.getTotalLength(),
-    AT = [0.1, 0.3, 0.5, 0.7, 0.9]
+    // un drapeau par étape, répartis sur le chemin
+    AT = flags.map((_, i) => (i + 0.5) / flags.length),
+    // le jour se lève, ou le soleil se couche (pages du labo qui racontent une journée)
+    dusk = sec.dataset.sky === 'dusk',
+    SKY = ['#070a18', '#231a45', '#6c3561', '#e0805c', '#f6c79a', '#fbf3e6'],
+    HILL = dusk
+      ? ['#e8d6b8', '#c98a62', '#5b3045', '#1d1430', '#05070f']
+      : ['#05070f', '#1d1430', '#5b3045', '#c98a62', '#e8d6b8']
   walk.style.strokeDasharray = L
   // les drapeaux se plantent le long du chemin
   // la colline est collée en bas de la scène, sur toute sa largeur (un SVG n'a pas d'offsetLeft)
@@ -566,8 +599,9 @@ function etapes(root, mob, colorAt) {
       curS = s
       cards.forEach((c, i) => c.classList.toggle('on', i === s))
     }
-    G.set(sun, { yPercent: -150 * ease(seg(p, 0.05, 0.85)) })
-    fill.style.fill = along(['#05070f', '#1d1430', '#5b3045', '#c98a62', '#e8d6b8'], p)
+    const rise = ease(seg(p, 0.05, 0.85))
+    G.set(sun, { yPercent: -150 * (dusk ? 1 - rise : rise) })
+    fill.style.fill = along(HILL, p)
   }
   ST.create({
     trigger: sec,
@@ -576,10 +610,10 @@ function etapes(root, mob, colorAt) {
     onUpdate: (s) => update(s.progress),
     onRefresh: (s) => (placeFlags(), update(s.progress)),
   })
-  colorAt.etapes = (p) => [
-    along(['#070a18', '#231a45', '#6c3561', '#e0805c', '#f6c79a', '#fbf3e6'], p),
-    mix('#f4f4f1', '#0e0e0c', ease(seg(p, 0.66, 0.8))),
-  ]
+  colorAt.etapes = (p) =>
+    dusk
+      ? [along([...SKY].reverse(), p), mix('#0e0e0c', '#f4f4f1', ease(seg(p, 0.2, 0.34)))]
+      : [along(SKY, p), mix('#f4f4f1', '#0e0e0c', ease(seg(p, 0.66, 0.8)))]
   void mob
 }
 
@@ -620,3 +654,204 @@ function fin(root) {
 }
 
 export { laboRecit }
+
+/* ---------- le menu : un ciel qui s'ouvre depuis le bouton ---------- */
+function starfield(canvas) {
+  const ctx = canvas.getContext('2d')
+  let stars = [],
+    on = false
+  const size = () => {
+    const r = canvas.getBoundingClientRect(),
+      dpr = Math.min(2, devicePixelRatio || 1)
+    canvas.width = Math.max(2, r.width * dpr)
+    canvas.height = Math.max(2, r.height * dpr)
+    const N = Math.round((r.width * r.height) / 2600)
+    stars = Array.from({ length: N }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      s: (Math.random() < 0.08 ? 2.4 : 1.2) * dpr,
+      p: Math.random() * Math.PI * 2,
+      v: 0.6 + Math.random() * 1.6,
+    }))
+  }
+  const draw = (t) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    stars.forEach((s) => {
+      ctx.globalAlpha = 0.25 + 0.75 * Math.abs(Math.sin(s.p + t * s.v))
+      ctx.fillStyle = '#f4f4f1'
+      ctx.fillRect(s.x, s.y - ((t * 6 * s.v) % canvas.height), s.s, s.s)
+      ctx.fillRect(s.x, s.y - ((t * 6 * s.v) % canvas.height) + canvas.height, s.s, s.s)
+    })
+  }
+  const tick = (t) => draw(t)
+  return {
+    start() {
+      if (on) return
+      on = true
+      size()
+      draw(0)
+      if (anim) G.ticker.add(tick)
+    },
+    stop() {
+      on = false
+      G.ticker.remove(tick)
+    },
+  }
+}
+
+function menu(root, mob) {
+  const btn = $('.lr-mbtn', root),
+    mn = $('.lr-menu', root)
+  if (!btn || !mn) return { close() {} }
+  const links = $$('.lr-mn-a', mn),
+    subs = $$('.lr-mn-sub', mn),
+    foot = $('.lr-mn-foot', mn),
+    orio = $('.lr-mn-orio', mn),
+    sky = starfield($('.lr-mn-stars', mn))
+  // chaque lettre des grandes entrées : elle monte à l'ouverture, elle roule au survol
+  links.forEach((a) => {
+    const w = $('.lr-mn-w', a),
+      txt = w.textContent
+    a.setAttribute('aria-label', txt)
+    w.textContent = ''
+    ;[...txt].forEach((c, i) => {
+      const s = document.createElement('span')
+      s.className = 'mc'
+      s.setAttribute('aria-hidden', 'true')
+      s.textContent = c === ' ' ? '\u00a0' : c
+      s.style.setProperty('--c', i)
+      w.append(s)
+    })
+  })
+  const chars = $$('.mc', mn)
+  let open = false,
+    active = 0,
+    at = '100% 0%'
+  const subIn = (i) => {
+    const el = subs[i]
+    if (!anim || !el) return
+    G.fromTo(
+      $$('.lr-k, .lr-mn-gk, .lr-mn-g a, .lr-link', el),
+      { y: 22, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.018, overwrite: true },
+    )
+  }
+  const setActive = (i) => {
+    if (i === active) return
+    active = i
+    links.forEach((a, k) => a.classList.toggle('on', k === i))
+    subs.forEach((s, k) => s.classList.toggle('on', k === i))
+    subIn(i)
+  }
+  links.forEach((a, i) => {
+    // au doigt, un appui simule aussi le survol : on ne s'en sert qu'à la souris
+    if (!mob) {
+      a.addEventListener('mouseenter', () => setActive(i))
+      a.addEventListener('focus', () => setActive(i))
+    }
+    // au doigt : un premier appui montre le détail, le second ouvre la page
+    a.addEventListener('click', (e) => {
+      if (mob && active !== i) {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        setActive(i)
+      }
+    })
+  })
+  // la page ne défile plus sous le menu ; on ne touche pas à l'overflow, qui casserait la barre collante
+  const stop = (e) => {
+    if (e.target.closest && e.target.closest('.lr-mn-sub')) return
+    e.preventDefault()
+    e.stopPropagation()
+  }
+  const lock = (v) => {
+    const f = v ? addEventListener : removeEventListener
+    f('wheel', stop, { capture: true, passive: false })
+    f('touchmove', stop, { capture: true, passive: false })
+  }
+  const show = () => {
+    open = true
+    mn.hidden = false
+    root.classList.add('mn-open')
+    btn.setAttribute('aria-expanded', 'true')
+    lock(true)
+    sky.start()
+    const r = btn.getBoundingClientRect(),
+      m = mn.getBoundingClientRect()
+    at = `${(((r.left + r.width / 2 - m.left) / m.width) * 100).toFixed(1)}% ${(((r.top + r.height / 2 - m.top) / m.height) * 100).toFixed(1)}%`
+    mn.classList.remove('ready')
+    if (!anim) {
+      mn.classList.add('ready')
+      return
+    }
+    // tout le contenu attend le cercle : rien ne se montre avant que le menu soit ouvert
+    G.set($$('.lr-k, .lr-mn-gk, .lr-mn-g a, .lr-link', subs[active]), { opacity: 0 })
+    G.set([...chars, foot, orio], { opacity: 0 })
+    G.timeline({ onComplete: () => mn.classList.add('ready') })
+      .fromTo(
+        mn,
+        { clipPath: `circle(0% at ${at})` },
+        { clipPath: `circle(150% at ${at})`, duration: 1.05, ease: 'expo.inOut' },
+      )
+      .fromTo(
+        chars,
+        { yPercent: 120, rotationX: -80, opacity: 0 },
+        {
+          yPercent: 0,
+          rotationX: 0,
+          opacity: 1,
+          duration: 1,
+          ease: 'expo.out',
+          stagger: 0.012,
+          clearProps: 'transform',
+        },
+        0.62,
+      )
+      .fromTo(
+        $$('.lr-mn-a em, .lr-mn-star', mn),
+        { opacity: 0, scale: 0.3 },
+        { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2.4)', stagger: 0.05 },
+        0.8,
+      )
+      .add(() => subIn(active), 0.8)
+      .fromTo(foot, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.9)
+      .fromTo(
+        orio,
+        { x: -160, rotation: -30, opacity: 0 },
+        { x: 0, rotation: 0, opacity: 1, duration: 1.1, ease: 'back.out(1.5)' },
+        0.95,
+      )
+    links[active].focus({ preventScroll: true })
+  }
+  const close = (instant) => {
+    if (!open) return
+    open = false
+    root.classList.remove('mn-open')
+    btn.setAttribute('aria-expanded', 'false')
+    lock(false)
+    const done = () => {
+      mn.hidden = true
+      sky.stop()
+      G.set([...chars, foot, orio, ...subs], { clearProps: 'opacity,transform' })
+      G.set(mn, { clearProps: 'clipPath' })
+    }
+    if (instant || !anim) return done()
+    mn.classList.remove('ready')
+    G.timeline({ onComplete: done })
+      .to(
+        [...$$('.lr-mn-a', mn), ...subs, foot],
+        { y: -30, opacity: 0, duration: 0.35, ease: 'power2.in' },
+        0,
+      )
+      .to(mn, { clipPath: `circle(0% at ${at})`, duration: 0.75, ease: 'expo.inOut' }, 0.12)
+      .set($$('.lr-mn-a', mn), { clearProps: 'opacity,transform' })
+    btn.focus({ preventScroll: true })
+  }
+  btn.addEventListener('click', () => (open ? close() : show()))
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) close()
+  })
+  // un lien du menu : on change de page, le menu disparaît tout de suite
+  $$('a[href]', mn).forEach((a) => a.addEventListener('click', () => close(true)))
+  return { close }
+}

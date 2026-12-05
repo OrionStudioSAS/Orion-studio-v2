@@ -12,6 +12,10 @@ export type SiteRoute = {
 export const ROUTES: SiteRoute[] = [
   // labo : l'accueil raconté comme une nuit (page de test, hors sitemap)
   { view: "labo-recit", path: "/labo-recit", wrap: "view v-pg", Desktop: () => import('./pages/LaboRecit/Desktop').then((m) => m.Desktop), Mobile: () => import('./pages/LaboRecit/Mobile').then((m) => m.Mobile) },
+  // labo : trois pages refaites dans la même écriture (pages de test, hors sitemap)
+  { view: "labo-site-vitrine", path: "/labo-site-vitrine", wrap: "view v-pg", Desktop: () => import('./pages/LaboPages/Desktop').then((m) => m.page("vitrine")), Mobile: () => import('./pages/LaboPages/Mobile').then((m) => m.page("vitrine")) },
+  { view: "labo-le-studio", path: "/labo-le-studio", wrap: "view v-pg", Desktop: () => import('./pages/LaboPages/Desktop').then((m) => m.page("studio")), Mobile: () => import('./pages/LaboPages/Mobile').then((m) => m.page("studio")) },
+  { view: "labo-tpe-pme", path: "/labo-tpe-pme", wrap: "view v-pg", Desktop: () => import('./pages/LaboPages/Desktop').then((m) => m.page("tpe-pme")), Mobile: () => import('./pages/LaboPages/Mobile').then((m) => m.page("tpe-pme")) },
   { view: "accueil", path: "/", wrap: "view v-home", Desktop: () => import('./pages/Home/Desktop').then((m) => m.Desktop), Mobile: () => import('./pages/Home/Mobile').then((m) => m.Mobile) },
   { view: "realisations", path: "/realisations", wrap: "view v-pg", Desktop: () => import('./pages/Realisations/Desktop').then((m) => m.Desktop), Mobile: () => import('./pages/Realisations/Mobile').then((m) => m.Mobile) },
   { view: "chateau-larc", path: "/realisations/chateau-larc", wrap: "view v-pg", Desktop: () => import('./pages/ChateauLarc/Desktop').then((m) => m.Desktop), Mobile: () => import('./pages/ChateauLarc/Mobile').then((m) => m.Mobile) },
