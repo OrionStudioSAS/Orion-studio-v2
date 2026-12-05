@@ -10,6 +10,8 @@ export type SiteRoute = {
 
 /** Toutes les pages du site. Chaque version (desktop, mobile) est un fichier chargé à la demande. */
 export const ROUTES: SiteRoute[] = [
+  // labo : l'accueil raconté comme une nuit (page de test, hors sitemap)
+  { view: "labo-recit", path: "/labo-recit", wrap: "view v-pg", Desktop: () => import('./pages/LaboRecit/Desktop').then((m) => m.Desktop), Mobile: () => import('./pages/LaboRecit/Mobile').then((m) => m.Mobile) },
   { view: "accueil", path: "/", wrap: "view v-home", Desktop: () => import('./pages/Home/Desktop').then((m) => m.Desktop), Mobile: () => import('./pages/Home/Mobile').then((m) => m.Mobile) },
   { view: "realisations", path: "/realisations", wrap: "view v-pg", Desktop: () => import('./pages/Realisations/Desktop').then((m) => m.Desktop), Mobile: () => import('./pages/Realisations/Mobile').then((m) => m.Mobile) },
   { view: "chateau-larc", path: "/realisations/chateau-larc", wrap: "view v-pg", Desktop: () => import('./pages/ChateauLarc/Desktop').then((m) => m.Desktop), Mobile: () => import('./pages/ChateauLarc/Mobile').then((m) => m.Mobile) },

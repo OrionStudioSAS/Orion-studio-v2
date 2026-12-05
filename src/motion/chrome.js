@@ -21,6 +21,7 @@ function header(nav) {
 
 /* ---------- méga-menus (desktop) ---------- */
 function megaFor(nav) {
+  if (!nav) return
   const veil = nav.parentNode.querySelector('.mm-veil-live')
   if (!nav || !veil) return
   const links = $$('[data-mm]', nav),

@@ -1,3 +1,4 @@
+import { laboRecit } from './laboRecit'
 import { adminBlock } from './adminPage'
 import { clientsBlock, servicesIndex, workTrack, reviewsBlock } from './homeBlocks'
 import { stepWalk } from './studio'
@@ -156,6 +157,7 @@ function mountPage(view, R, mob) {
   footerUI(R)
   menuLinks(R)
   if (view === 'accueil') initHome(R, mob)
+  else if (view === 'labo-recit') laboRecit(R, mob)
   else initPage(R, mob)
   firstLoad = false
 
