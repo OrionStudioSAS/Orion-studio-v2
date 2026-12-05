@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PROJECTS } from '../../components/services/servicesData'
 import type { Work } from './shell'
-import { Arrow, Avis, Etapes, Fin, Hud, Menu, Pied, Projets, STEPS, css, pad } from './shell'
+import { Arrow, Avis, Etapes, Fin, Hud, Menu, Pied, Projets, STEPS, css } from './shell'
 
 /**
  * Labo : l'accueil raconté comme une nuit. On ne lit pas des sections, on suit une histoire :
@@ -232,10 +232,9 @@ function Studio() {
 }
 
 // ce qu'il y a sous un site : on soulève les couches une à une (de la surface vers le fond)
-const LAYERS: { id: string; k: string; t: string; d: string; tag?: string; to?: string; l?: string }[] = [
+const LAYERS: { id: string; t: string; d: string; to?: string; l?: string }[] = [
   {
     id: 'site',
-    k: 'La surface',
     t: 'Le site que vos clients voient',
     d: 'Rapide, simple à mettre à jour et pensé pour faire venir des demandes. Dessous, six couches de travail.',
     to: '/realisations',
@@ -243,13 +242,11 @@ const LAYERS: { id: string; k: string; t: string; d: string; tag?: string; to?: 
   },
   {
     id: 'design',
-    k: 'Couche 01',
     t: 'Le design',
     d: 'Direction artistique, maquettes Figma et prototype cliquable, validés écran par écran.',
   },
   {
     id: 'code',
-    k: 'Couche 02',
     t: 'Le développement',
     d: 'Codé sur-mesure, ou sur Shopify pour une boutique en ligne. Un site rapide, simple à mettre à jour, qui grandit avec vous : une page, une réservation, une boutique en plus quand il le faut.',
     to: '/expertises/site-internet',
@@ -257,37 +254,29 @@ const LAYERS: { id: string; k: string; t: string; d: string; tag?: string; to?: 
   },
   {
     id: 'seo',
-    k: 'Couche 03',
     t: 'Trouvé sur Google',
     d: 'SEO complet : technique, vitesse, contenus, fiche Google et suivi des positions.',
-    tag: 'Inclus dans le devis',
     to: '/expertises/seo',
     l: 'Le SEO',
   },
   {
     id: 'geo',
-    k: 'Couche 04',
     t: 'Cité par les IA',
     d: 'GEO complet : réponses claires, données structurées, sources citées et suivi dans ChatGPT ou Perplexity.',
-    tag: 'Inclus dans le devis',
     to: '/expertises/geo',
     l: 'Le GEO',
   },
   {
     id: 'admin',
-    k: 'Couche 05',
     t: 'Vous le pilotez',
     d: 'Vous changez vos textes, vos images et vos pages vous-même. Avec Orion Admin, une interface faite pour votre site.',
-    tag: 'Orion Admin en option',
     to: '/orion-admin',
     l: 'Orion Admin',
   },
   {
     id: 'suivi',
-    k: 'Couche 06',
     t: 'Et après',
     d: 'Mises à jour, sauvegardes, surveillance, petites évolutions. Le nom de domaine, les contenus et les accès restent à votre nom.',
-    tag: 'Maintenance proposée dans le devis',
   },
 ]
 
@@ -461,10 +450,8 @@ function Offre() {
         <div className="lr-of-txt">
           {LAYERS.map((x, i) => (
             <div className={i === 0 ? 'lr-of-i on' : 'lr-of-i'} key={x.id}>
-              <span className="lr-of-k">{x.k}</span>
               <b>{x.t}</b>
               <p>{x.d}</p>
-              {x.tag && <span className="lr-of-tag">{x.tag}</span>}
               {x.to && (
                 <Link to={x.to} className="lr-link">
                   {x.l} <Arrow />
@@ -476,7 +463,6 @@ function Offre() {
         <ol className="lr-of-idx" aria-hidden="true">
           {LAYERS.map((x, i) => (
             <li className={i === 0 ? 'on' : undefined} key={x.id}>
-              <em>{pad(i)}</em>
               {x.t}
             </li>
           ))}
@@ -486,9 +472,7 @@ function Offre() {
             {LAYERS.map((x, i) => (
               <div className={`lr-ly lr-ly--${x.id}`} style={css({ '--z': LAYERS.length - i })} key={x.id}>
                 <LayerArt id={x.id} />
-                <span className="lr-ly-k">
-                  {pad(i)} · {x.t}
-                </span>
+                <span className="lr-ly-k">{x.t}</span>
               </div>
             ))}
             <span className="lr-of-shadow" />
@@ -512,7 +496,6 @@ function Metiers() {
             <span className="serif">une seule équipe.</span>
           </h2>
           <div className="lr-mt-cur">
-            <span className="lr-mt-n">01 / 12</span>
             <div className="lr-mt-names">
               {SERVICES.map((s, i) => (
                 <div className={i === 0 ? 'lr-mt-i on' : 'lr-mt-i'} key={s.id}>

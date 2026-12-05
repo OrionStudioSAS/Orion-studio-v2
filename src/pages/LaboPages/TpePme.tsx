@@ -1,6 +1,6 @@
 import { PROJECTS } from '../../components/services/servicesData'
 import type { Chapter } from '../LaboRecit/shell'
-import { Avis, Fin, Hud, Menu, Pied, css, pad } from '../LaboRecit/shell'
+import { Avis, Fin, Hud, Menu, Pied, css } from '../LaboRecit/shell'
 import { Browser, Cas, Ouverture, Pile, Questions } from './blocks'
 
 /**
@@ -9,7 +9,7 @@ import { Browser, Cas, Ouverture, Pile, Questions } from './blocks'
  */
 
 const CHAPTERS: Chapter[] = [
-  { id: 'ov', name: 'L’atelier ouvre', time: '08:00', bg: '#1c130b', fg: '#f4ede2' },
+  { id: 'ov', name: 'L’atelier ouvre', time: '08:00', bg: '#08102a', fg: '#f4f4f1' },
   { id: 'pile', name: 'Ce qu’il doit apporter', time: '09:00', bg: '#f1ede4', fg: '#0e0e0c' },
   { id: 'hz', name: 'Ce qu’on livre', time: '10:30', bg: '#0f1d3a', fg: '#f4f4f1' },
   { id: 'cas', name: 'Housses Taxi', time: '14:00', bg: '#f2c230', fg: '#0e0e0c' },
@@ -166,10 +166,9 @@ function Briques({ ch }: { ch: number }) {
           </p>
         </div>
         <div className="lr-hz-track">
-          {B.map((b, i) => (
+          {B.map((b) => (
             <article className="lr-hz-c" key={b.t}>
               <div className="lr-hz-ui">{b.ui}</div>
-              <em>{pad(i + 1)}</em>
               <b>{b.t}</b>
               <p>{b.d}</p>
             </article>

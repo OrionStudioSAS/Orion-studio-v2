@@ -12,18 +12,35 @@
   inset: 0;
   overflow: hidden;
   clip-path: inset(17% 5% 12% 52% round 26px);
+  container-type: size;
 }
-.lr-ov-media img {
+.lr-ov-sc {
+  position: absolute;
+  inset: 0;
+  transform-origin: 60% 50%;
+}
+.lr-ov-sc > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   image-rendering: pixelated;
-  transform-origin: 60% 50%;
 }
+/* une scène avec des personnages : la boîte garde le ratio de l'image et couvre l'écran */
+.lr-ov-sc.fit {
+  --w: max(100cqw, calc(100cqh * var(--r)));
+  inset: auto;
+  left: calc(50cqw - var(--w) / 2);
+  top: calc(50cqh - var(--w) / var(--r) / 2);
+  width: var(--w);
+  height: calc(var(--w) / var(--r));
+  transform-origin: 50% 50%;
+  container-type: size;
+}
+/* la nuit d'Orion, pas un voile brun */
 .lr-ov-veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 8, 6, 0.1), rgba(10, 8, 6, 0.85));
+  background: linear-gradient(180deg, rgba(8, 16, 42, 0.15), rgba(8, 16, 42, 0.88));
   opacity: 0;
 }
 .lr-ov-in {
@@ -68,8 +85,7 @@
 }
 .lr-ov-h .serif {
   margin-top: 6px;
-  font-size: 58px;
-  line-height: 1;
+  font-size: 46px;
   color: var(--acc);
 }
 .lr-ov-lead {
@@ -110,8 +126,8 @@
 .lr-ov-capt .serif {
   display: block;
   margin-top: 8px;
-  font-size: 72px;
-  color: #ffc9a0;
+  font-size: 52px;
+  color: var(--acc);
 }
 
 /* ---------- une phrase qui s'allume ---------- */
@@ -717,8 +733,6 @@
 }
 .lr-cas .lr-h2 .serif {
   margin-top: 10px;
-  font-size: 34px;
-  line-height: 1.1;
 }
 .lr-cas-d {
   margin-top: 18px;
@@ -875,7 +889,7 @@
 }
 .lr-fq-a p {
   max-width: 640px;
-  padding: 0 56px 30px 46px;
+  padding: 0 56px 30px 0;
   font: 400 17px/1.6 'Geist';
   opacity: 0.78;
 }
@@ -1060,7 +1074,7 @@
   font-size: 40px;
 }
 .lr-m .lr-ov-h .serif {
-  font-size: 32px;
+  font-size: 26px;
 }
 .lr-m .lr-ov-lead {
   margin-top: 16px;
@@ -1078,7 +1092,7 @@
   font-size: 44px;
 }
 .lr-m .lr-ov-capt .serif {
-  font-size: 36px;
+  font-size: 26px;
 }
 .lr-m .lr-al-in {
   padding: 120px 21px 110px;
@@ -1198,9 +1212,7 @@
   right: 21px;
   bottom: 34px;
 }
-.lr-m .lr-cas .lr-h2 .serif {
-  font-size: 22px;
-}
+
 .lr-m .lr-cas-d {
   font-size: 14px;
 }
@@ -1291,4 +1303,146 @@
 }
 .lr.static .lr-vl-pin i {
   transform: none;
+}
+
+/* ---------- le menu sur mobile : l'essentiel, « Tout voir » toujours à l'écran ---------- */
+.lr-m .lr-mn-x {
+  display: none;
+}
+
+/* ---------- toutes les réalisations, en éventail ---------- */
+.lr-tt-in {
+  display: grid;
+  grid-template-columns: 470px 1fr;
+  align-items: center;
+  gap: 40px;
+  min-height: var(--zvh, 100vh);
+  padding: 120px 72px 100px 120px;
+}
+.lr-tt-t .lr-h2 {
+  margin-top: 20px;
+  font-size: 76px;
+}
+.lr-tt-t p {
+  max-width: 400px;
+  margin: 26px 0 34px;
+  font: 400 18px/1.5 'Geist';
+  opacity: 0.8;
+}
+.lr-tt-fan {
+  position: relative;
+  display: block;
+  height: 520px;
+}
+.lr-tt-c {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 400px;
+  margin: -125px 0 0 -200px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;
+  box-shadow: 0 40px 80px -30px rgba(14, 14, 12, 0.55);
+  aspect-ratio: 1280 / 800;
+  transform: translate(calc(var(--i) * 84px), calc(var(--i) * var(--i) * 4px)) rotate(calc(var(--i) * 7deg));
+}
+.lr-tt-c img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.lr-tt-c b {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(14, 14, 12, 0.82);
+  font: 400 11px/1 'Geist Mono';
+  color: #fff;
+}
+.lr-m .lr-tt-in {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 110px 21px 80px;
+}
+.lr-m .lr-tt-t .lr-h2 {
+  font-size: 44px;
+}
+.lr-m .lr-tt-t p {
+  margin: 16px 0 22px;
+  font-size: 15px;
+}
+.lr-m .lr-tt-fan {
+  order: -1;
+  height: 250px;
+}
+.lr-m .lr-tt-c {
+  width: 200px;
+  margin: -62px 0 0 -100px;
+  transform: translate(calc(var(--i) * 30px), calc(var(--i) * var(--i) * 3px)) rotate(calc(var(--i) * 6deg));
+}
+
+/* ---------- l'équipe du studio, sur la scène de l'ouverture ---------- */
+/* repère : la hauteur de l'image (cqh) ; mêmes proportions que sur la page Le studio */
+.lr-crew.crew {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 2;
+}
+.lr-crew::before {
+  display: none;
+}
+.lr-crew .cm {
+  position: absolute;
+  bottom: 19cqh;
+  gap: 1.6cqh;
+  transform: translateX(-50%);
+}
+.lr-crew .cm-j {
+  left: 43%;
+}
+.lr-crew .cm-t {
+  left: 52%;
+}
+.lr-crew .cm-dog {
+  left: 61%;
+}
+.lr-crew .pp .dg-f {
+  width: 21cqh;
+  height: 37.8cqh;
+}
+.lr-crew .cm-dog .dg-f {
+  width: 21.3cqh;
+  height: 20.5cqh;
+}
+.lr-crew .cm figcaption {
+  font-size: 1.9cqh;
+}
+.lr-m .lr-crew .cm {
+  bottom: 13cqh;
+}
+.lr-m .lr-crew .cm-j {
+  left: 44%;
+}
+.lr-m .lr-crew .cm-t {
+  left: 50%;
+}
+.lr-m .lr-crew .cm-dog {
+  left: 56%;
+}
+.lr-m .lr-crew .pp .dg-f {
+  width: 11.1cqh;
+  height: 20cqh;
+}
+.lr-m .lr-crew .cm-dog .dg-f {
+  width: 11.2cqh;
+  height: 10.8cqh;
+}
+.lr-m .lr-crew .cm figcaption {
+  font-size: 10px;
 }

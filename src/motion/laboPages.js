@@ -1,4 +1,5 @@
 import { G, ST, $, $$, split, onView } from './core'
+import { crewAnim, doggyInit } from './studio'
 
 /* ---------- Labo : les blocs des pages refaites (site vitrine, studio, TPE & PME) ----------
    Chaque bloc se raconte au défilement, avec les mêmes gestes que l'accueil du labo :
@@ -7,7 +8,6 @@ import { G, ST, $, $$, split, onView } from './core'
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const seg = (p, a, b) => clamp((p - a) / (b - a))
 const ease = (t) => t * t * (3 - 2 * t)
-const pad = (n) => String(n).padStart(2, '0')
 
 // un bloc qui reste à l'écran : p va de 0 (il arrive en haut) à 1 (il s'en va)
 const scrub = (sec, update) => {
@@ -63,13 +63,78 @@ export function blocks(root, mob, colorAt, pix) {
   $$('.lr-faq', root).forEach(questions)
   $$('.lr-mur', root).forEach(mur)
   $$('.lr-villes', root).forEach(villes)
+  $$('.lr-tt', root).forEach((s) => toutes(s, mob))
+  // l'équipe du studio marche sur la scène de l'ouverture, comme sur la page Le studio
+  const crew = $('.lr-ov .crew', root)
+  if (crew) {
+    doggyInit(crew)
+    crewAnim(crew.parentNode)
+  }
   void colorAt
+}
+
+/* ---------- toutes les réalisations : les captures arrivent en éventail ---------- */
+function toutes(sec, mob) {
+  const cards = $$('.lr-tt-c', sec),
+    fan = $('.lr-tt-fan', sec),
+    words = split($('.lr-tt-t .lr-h2', sec)),
+    rest = [$('.lr-tt-t .lr-k', sec), $('.lr-tt-t p', sec), $('.lr-tt-t .lr-btn', sec)]
+  // la place de chaque carte dans l'éventail (serré au repos, ouvert au survol)
+  const at = (c, open) => {
+    const d = +c.style.getPropertyValue('--i'),
+      sx = mob ? (open ? 36 : 30) : open ? 120 : 84
+    return {
+      x: d * sx,
+      y: Math.abs(d) * (mob ? 8 : 18) - (open ? 14 : 0),
+      rotation: d * (open ? 9 : mob ? 6 : 7),
+    }
+  }
+  G.set(words, { yPercent: 110, opacity: 0 })
+  G.set(rest, { y: 30, opacity: 0 })
+  cards.forEach((c) => G.set(c, { x: 0, y: mob ? 320 : 520, rotation: 0, opacity: 0 }))
+  let ready = false
+  onView(
+    sec,
+    () => {
+      const tl = G.timeline({ onComplete: () => (ready = true) })
+      tl.to(words, { yPercent: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.05 }, 0).to(
+        rest,
+        { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08 },
+        0.25,
+      )
+      // les cartes montent en pile, puis s'ouvrent en éventail
+      cards.forEach((c, i) => {
+        tl.to(c, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, 0.15 + i * 0.09)
+      })
+      tl.to(
+        cards,
+        {
+          x: (i, c) => at(c).x,
+          y: (i, c) => at(c).y,
+          rotation: (i, c) => at(c).rotation,
+          duration: 0.9,
+          ease: 'back.out(1.6)',
+          stagger: 0.04,
+        },
+        0.85,
+      )
+    },
+    'top 62%',
+  )
+  const move = (open) => {
+    if (!ready) return
+    cards.forEach((c) => G.to(c, { ...at(c, open), duration: 0.6, ease: 'expo.out', overwrite: true }))
+  }
+  fan.addEventListener('mouseenter', () => move(true))
+  fan.addEventListener('mouseleave', () => move(false))
 }
 
 /* ---------- l'ouverture : la scène sort de sa fenêtre et remplit l'écran ---------- */
 function ouverture(sec, mob) {
   const media = $('.lr-ov-media', sec),
-    img = $('img', media),
+    img = $('.lr-ov-sc', media),
+    // la scène peut glisser pour que son cœur (l'équipe du studio) soit dans la fenêtre de départ
+    pan = mob ? 0 : +(media.dataset.pan || 0),
     veil = $('.lr-ov-veil', media),
     inner = $('.lr-ov-in', sec),
     capt = $('.lr-ov-capt', sec),
@@ -93,7 +158,7 @@ function ouverture(sec, mob) {
     const t = ease(seg(p, 0.04, 0.55)),
       [a, b, c, d] = from.map((v) => (v * (1 - t)).toFixed(2))
     media.style.clipPath = `inset(${a}% ${b}% ${c}% ${d}% round ${((mob ? 18 : 26) * (1 - t)).toFixed(1)}px)`
-    G.set(img, { scale: 1.16 - 0.16 * t })
+    G.set(img, { scale: 1.16 - 0.16 * t, x: pan * innerWidth * (1 - t) })
     const out = seg(p, 0.02, 0.3)
     G.set(inner, { y: -90 * out, opacity: 1 - out })
     G.set(hint, { opacity: 1 - seg(p, 0, 0.08) })
@@ -130,10 +195,8 @@ function allume(sec) {
 /* ---------- des cartes qui s'empilent ---------- */
 function pile(sec, mob) {
   const cards = $$('.lr-pc', sec),
-    num = $('.lr-pile-n b', sec),
     n = cards.length,
     rest = [-2.5, 2, -1.2, 2.6, -1.8]
-  let shown = 0
   scrub(sec, (p) => {
     const H = sec.firstElementChild.offsetHeight,
       k = 1 + seg(p, 0.04, 0.86) * (n - 1)
@@ -147,11 +210,6 @@ function pile(sec, mob) {
         filter: `brightness(${1 - Math.min(depth, 3) * 0.12})`,
       })
     })
-    const c = Math.min(n - 1, Math.floor(k - 0.35))
-    if (c !== shown) {
-      shown = c
-      num.textContent = pad(c + 1)
-    }
   })
 }
 

@@ -9,7 +9,6 @@ import { blocks, blocksUI } from './laboPages'
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const seg = (p, a, b) => clamp((p - a) / (b - a))
 const ease = (t) => t * t * (3 - 2 * t)
-const pad = (n) => String(n).padStart(2, '0')
 const mix = (a, b, t) => G.utils.interpolate(a, b, t)
 const along = (cols, p) => {
   const k = clamp(p) * (cols.length - 1),
@@ -116,9 +115,7 @@ function laboRecit(R, mob) {
 
   /* ---------- le fond, la barre du haut et le fil ---------- */
   const hud = {
-    n: $('.lr-chap-n', root),
     t: $('.lr-chap-t', root),
-    time: $('.lr-time', root),
     fill: $('.lr-rail-f', root),
     orio: $('.lr-rail-o', root),
     rail: $('.lr-rail', root),
@@ -128,11 +125,9 @@ function laboRecit(R, mob) {
   const setChapter = (i) => {
     if (i === cur) return
     cur = i
-    hud.n.textContent = pad(i + 1)
     hud.t.textContent = CH[i].name
-    hud.time.textContent = CH[i].time
     G.fromTo(
-      [hud.t, hud.time],
+      hud.t,
       { yPercent: 70, opacity: 0 },
       { yPercent: 0, opacity: 1, duration: 0.55, ease: 'power3.out', stagger: 0.05, overwrite: true },
     )
@@ -223,7 +218,7 @@ function ciel(root, mob, colorAt) {
   layout()
   onWin('site:fit', layout)
 
-  const zoom = mob ? 2.4 : 2.6
+  const zoom = mob ? 2 : 2.6
   // ce que fait le zoom : le centre d'Orion vient au milieu de l'écran
   const target = () => ({
     x: box.W / 2 - (box.l + (ORION_C[0] / IMG[0]) * box.w),
@@ -236,6 +231,13 @@ function ciel(root, mob, colorAt) {
       bx = (BETEL[0] / IMG[0]) * box.w,
       by = (BETEL[1] / IMG[1]) * box.h
     return [box.l + ox + (bx - ox) * s + tx, box.t + oy + (by - oy) * s + ty]
+  }
+
+  // le soleil part de Bételgeuse une fois le zoom fait, et grandit sur place
+  const sunAt = () => {
+    const t = target(),
+      [bx, by] = betelAt(zoom, t.x, t.y)
+    return [bx - parseFloat(sun.style.left), by - parseFloat(sun.style.top)]
   }
 
   G.set(lines, { strokeDashoffset: 1 })
@@ -271,19 +273,11 @@ function ciel(root, mob, colorAt) {
     // Bételgeuse grandit jusqu'à remplir l'écran : on est chez le studio
     .fromTo(
       sun,
-      { scale: 0, x: 0, y: 0 },
+      { scale: 0, x: () => sunAt()[0], y: () => sunAt()[1] },
       {
         scale: () => Math.hypot(box.W, box.H) / 18,
-        x: () => {
-          const t = target(),
-            [bx] = betelAt(zoom, t.x, t.y)
-          return bx - parseFloat(sun.style.left)
-        },
-        y: () => {
-          const t = target(),
-            [, by] = betelAt(zoom, t.x, t.y)
-          return by - parseFloat(sun.style.top)
-        },
+        x: () => sunAt()[0],
+        y: () => sunAt()[1],
         duration: 0.24,
         ease: 'power2.in',
       },
@@ -406,14 +400,11 @@ function projets(root, mob, colorAt, pix) {
     panels = $$('.lr-pj', sec),
     devs = panels.map((p) => $('.lr-pj-dev, .lr-pj-fan', p)),
     names = $('.lr-pj-names', sec),
-    count = $('.lr-pj-c b', sec),
     all = $$('canvas.lr-px', root),
     px = panels.map((p) => pix[all.indexOf($('canvas', p))]),
-    nWork = +count.parentNode.dataset.n || panels.length,
     n = panels.length
   const bgs = panels.map((p) => p.dataset.bg),
     fgs = panels.map((p) => p.dataset.fg)
-  let shown = 0
   // chaque projet marque une pause au centre : on glisse d'un projet au suivant entre 30 % et 70 % du trajet
   const stepOf = (p) => {
     const raw = clamp(p) * (n - 1),
@@ -430,12 +421,6 @@ function projets(root, mob, colorAt, pix) {
       if (px[i]) px[i].draw(clamp(a * 1.25))
       G.set(devs[i], { rotation: d * -7, scale: 1 - Math.min(a, 1) * 0.14, y: Math.min(a, 1) * 40 })
     })
-    const c = Math.round(k)
-    if (c !== shown) {
-      shown = c
-      if (c < nWork) count.textContent = pad(c + 1)
-      count.parentNode.classList.toggle('all', c >= nWork)
-    }
   }
   const prog = { p: 0 }
   G.to(prog, {
@@ -471,7 +456,6 @@ function metiers(root, mob) {
     lines = $$('.lr-mt-sky line', sec),
     stars = $$('.lr-mt-star', sec),
     items = $$('.lr-mt-i', sec),
-    num = $('.lr-mt-n', sec),
     n = stars.length
   // un ciel de petites étoiles qui scintillent et glissent avec la lecture
   const ctx = canvas.getContext('2d'),
@@ -519,7 +503,6 @@ function metiers(root, mob) {
     })
     if (c !== curI) {
       curI = c
-      num.textContent = `${pad(c + 1)} / ${pad(n)}`
       items.forEach((it, i) => it.classList.toggle('on', i === c))
     }
   }

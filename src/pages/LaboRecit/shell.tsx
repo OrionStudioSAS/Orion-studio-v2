@@ -2,7 +2,7 @@ import type React from 'react'
 import { Link } from 'react-router-dom'
 import type { PROJECTS } from '../../components/services/servicesData'
 import { REVIEWS } from '../../components/shared/reviewsData'
-import { EXPERTISES, MENU, PROFILS, REALISATIONS, RESSOURCES, SECTEURS, STUDIO, VILLES } from './siteMap'
+import { EXPERTISES, MENU, PROFILS, REALISATIONS, STUDIO, VILLES } from './siteMap'
 import type { L } from './siteMap'
 
 /**
@@ -30,7 +30,7 @@ export const STEPS = [
   ['Faire grandir', 'Mesure, tests et évolutions au fil de l’eau, quand vous en avez besoin.'],
 ] as const
 
-/** En haut de l'écran pendant toute la lecture : le logo, le chapitre, l'heure de la nuit, et Orio sur le fil. */
+/** En haut de l'écran pendant toute la lecture : le logo, le chapitre, et Orio sur le fil. */
 export function Hud({ chapters }: { chapters: readonly Chapter[] }) {
   return (
     <div className="lr-hud" aria-hidden="false">
@@ -40,12 +40,7 @@ export function Hud({ chapters }: { chapters: readonly Chapter[] }) {
           Orion Studio
         </Link>
         <div className="lr-chap" aria-live="polite">
-          <span className="lr-chap-n">01</span>
           <span className="lr-chap-t">{chapters[0].name}</span>
-        </div>
-        <div className="lr-clock">
-          <span className="lr-dot" />
-          <span className="lr-time">{chapters[0].time}</span>
         </div>
         <a className="lr-cta" data-go="cta">
           Démarrer un projet
@@ -92,15 +87,11 @@ export function Projets({
       <div className="lr-st">
         <div className="lr-pj-k">
           <span className="lr-k">{k}</span>
-          <span className="lr-pj-c" data-n={work.length}>
-            <b>01</b> / {pad(work.length)}
-          </span>
         </div>
         <div className="lr-track">
-          {work.map(({ p, bg, fg, acc }, i) => (
+          {work.map(({ p, bg, fg, acc }) => (
             <article className="lr-pj" data-bg={bg} data-fg={fg} style={css({ '--acc2': acc })} key={p.to}>
               <div className="lr-pj-t">
-                <em>{pad(i + 1)}</em>
                 <h3>{p.name}</h3>
                 <span className="lr-pj-tag">{p.tag}</span>
                 <p>{p.desc}</p>
@@ -151,6 +142,35 @@ export function Projets({
   )
 }
 
+/** Toutes les réalisations, en une seule scène : les captures arrivent en éventail quand on arrive dessus. */
+export function Toutes({ ch, fan, k = 'Nos réalisations' }: { ch: number; fan: Project[]; k?: string }) {
+  return (
+    <section className="lr-ch lr-tt" data-ch={ch} style={css({ '--n': fan.length })}>
+      <div className="lr-tt-in">
+        <div className="lr-tt-t">
+          <span className="lr-k">{k}</span>
+          <h2 className="lr-h2">
+            Voir tous
+            <span className="serif">nos projets.</span>
+          </h2>
+          <p>{REALISATIONS.length} projets en ligne : golf, e-commerce, start-up, associations, artisans…</p>
+          <Link to="/realisations" className="lr-btn lr-btn-ink">
+            Toutes les réalisations <Arrow />
+          </Link>
+        </div>
+        <Link to="/realisations" className="lr-tt-fan" aria-label="Voir toutes nos réalisations">
+          {fan.map((p, i) => (
+            <span className="lr-tt-c" style={css({ '--i': i - (fan.length - 1) / 2 })} key={p.to}>
+              <img src={p.real} alt="" loading="lazy" />
+              <b>{p.name}</b>
+            </span>
+          ))}
+        </Link>
+      </div>
+    </section>
+  )
+}
+
 /** 6. Le lever du jour : Orio marche sur la colline, une étape à chaque drapeau. */
 export function Etapes({
   ch,
@@ -188,7 +208,6 @@ export function Etapes({
         <div className="lr-et-cards">
           {steps.map(([t, txt], i) => (
             <div className={i === 0 ? 'lr-et-c on' : 'lr-et-c'} key={t}>
-              <em>Étape {pad(i + 1)}</em>
               <b>{t}</b>
               <p>{txt}</p>
             </div>
@@ -336,7 +355,6 @@ export function Menu() {
         <nav className="lr-mn-main" aria-label="Pages principales">
           {MENU.map((m, i) => (
             <Link to={m.to} className={i === 0 ? 'lr-mn-a on' : 'lr-mn-a'} data-i={i} key={m.t}>
-              <em>{pad(i + 1)}</em>
               <span className="lr-mn-w">{m.t}</span>
               <span className="lr-mn-star" aria-hidden="true" />
             </Link>
@@ -348,11 +366,11 @@ export function Menu() {
               <span className="lr-k">{m.k}</span>
               <div className="lr-mn-groups">
                 {m.groups.map((g, k) => (
-                  <div className="lr-mn-g" key={k}>
+                  <div className={g.m === 0 ? 'lr-mn-g lr-mn-x' : 'lr-mn-g'} key={k}>
                     {g.k && <span className="lr-mn-gk">{g.k}</span>}
                     <div className="lr-mn-gl">
-                      {g.links.map((l) => (
-                        <Link to={l.to} key={l.to}>
+                      {g.links.map((l, j) => (
+                        <Link to={l.to} className={g.m && j >= g.m ? 'lr-mn-x' : undefined} key={l.to}>
                           {l.t}
                         </Link>
                       ))}
@@ -381,6 +399,9 @@ export function Menu() {
   )
 }
 
+// le studio, sans les réalisations ni les ressources
+const FT_STUDIO = STUDIO.filter((l) => l.to !== '/realisations' && l.to !== '/ressources')
+
 const Col = ({ k, links }: { k: string; links: L[] }) => (
   <div className="lr-ft-c">
     <span className="lr-ft-k">{k}</span>
@@ -392,7 +413,7 @@ const Col = ({ k, links }: { k: string; links: L[] }) => (
   </div>
 )
 
-/** Le pied de page : nos coordonnées, toutes les pages du site, et le ciel d'Orio pour finir. */
+/** Le pied de page : nos coordonnées, les pages principales, et le ciel d'Orio pour finir. */
 export function Pied({ mobile }: { mobile: boolean }) {
   return (
     <footer className="lr-ft">
@@ -438,16 +459,9 @@ export function Pied({ mobile }: { mobile: boolean }) {
       </div>
       <nav className="lr-ft-grid" aria-label="Plan du site">
         <Col k="Expertises" links={EXPERTISES} />
-        <div className="lr-ft-stack">
-          <Col k="Pour qui ?" links={PROFILS} />
-          <Col k="Près de chez vous" links={VILLES} />
-        </div>
-        <Col k="Secteurs" links={SECTEURS} />
-        <Col k="Réalisations" links={REALISATIONS} />
-        <div className="lr-ft-stack">
-          <Col k="Ressources" links={RESSOURCES} />
-          <Col k="Studio" links={STUDIO} />
-        </div>
+        <Col k="Pour qui ?" links={PROFILS} />
+        <Col k="Près de chez vous" links={VILLES} />
+        <Col k="Le studio" links={FT_STUDIO} />
       </nav>
       {/* le ciel du site, avec Orio et Bételgeuse : la nuit se referme */}
       <div className="lr-ft-sky">

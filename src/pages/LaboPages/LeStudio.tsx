@@ -19,6 +19,77 @@ const CHAPTERS: Chapter[] = [
   { id: 'fin', name: 'Passez nous voir', time: '22:40', bg: '#08102a', fg: '#f4f4f1' },
 ]
 
+// Julien, Théo et Doggy sur la scène de l'ouverture (mêmes dessins et mêmes allées et venues que la page Le studio)
+const CREW: [string, string, string, string, string][] = [
+  ['cm-j', 'pp-julien', 'Julien', '/px/art-2fb1f1ca.svg', 'Salut, moi c’est Julien.'],
+  ['cm-t', 'pp-theo', 'Théo', '/px/art-cd9804be.svg', 'Salut, moi c’est Théo.'],
+]
+const PP: Record<string, [string, string]> = {
+  'pp-julien': ['/px/pp-blink-839f6700.svg', '/px/pp-walk-058adaa0.svg'],
+  'pp-theo': ['/px/pp-blink-f3d664dc.svg', '/px/pp-walk-d0b828f3.svg'],
+}
+function Equipage({ mobile }: { mobile: boolean }) {
+  // l'équipe fait ses allées et venues sans sortir de la fenêtre de départ
+  const pos = mobile
+    ? { rest: [44, 50, 56], desk: [42, 58], dog: [45, 55] }
+    : { rest: [43, 52, 61], desk: [40, 64], dog: [44, 60] }
+  return (
+    <div className="crew lr-crew" data-pos={JSON.stringify(pos)}>
+      {CREW.map(([cm, pp, n, src, hi]) => (
+        <figure className={`cm ${cm}`} key={n}>
+          <span className={`dg pp ${pp}`} role="button" tabIndex={0} aria-label={n} data-cur={n}>
+            <span className="dg-bub">{hi}</span>
+            <span className="dg-in">
+              <img className="pxsvg dg-f" src={src} alt="" width={180} height={324} />
+              <img className="pxsvg dg-f pp-blink" src={PP[pp][0]} alt="" width={180} height={324} />
+              <img className="pxsvg dg-f pp-walk" src={PP[pp][1]} alt="" width={180} height={324} />
+            </span>
+          </span>
+          <figcaption>{n}</figcaption>
+        </figure>
+      ))}
+      <figure className="cm cm-dog">
+        <span className="cm-th cm-th-d">Ouaf !</span>
+        <span
+          className="dg"
+          role="button"
+          tabIndex={0}
+          aria-label="Doggy, le chien du studio"
+          data-cur="Ouaf"
+        >
+          <span className="dg-bub" aria-live="polite">
+            Ouaf ! Bienvenue au studio.
+          </span>
+          <span className="dg-in">
+            <img
+              className="pxsvg dg-f dg-base"
+              src="/px/dg-base-a9f5ac2c.svg"
+              alt=""
+              width={182}
+              height={175}
+            />
+            <img
+              className="pxsvg dg-f dg-blink"
+              src="/px/dg-blink-e531291a.svg"
+              alt=""
+              width={182}
+              height={175}
+            />
+            <img
+              className="pxsvg dg-f dg-mouth"
+              src="/px/dg-mouth-247de8d2.svg"
+              alt=""
+              width={182}
+              height={175}
+            />
+          </span>
+        </span>
+        <figcaption>Doggy</figcaption>
+      </figure>
+    </div>
+  )
+}
+
 /** L'équipe : le texte s'allume, les trois polaroids sortent des pixels. */
 function Equipe({ ch }: { ch: number }) {
   return (
@@ -215,6 +286,7 @@ export function LeStudio({ mobile = false }: { mobile?: boolean }) {
         alt="Le studio Orion en pixel art : bureaux, écrans, étagères, fenêtre sur Paris"
         capt="Le studio, en pixel."
         sub="Paris 8e, la tour Eiffel à la fenêtre."
+        scene={{ ratio: 2688 / 1360, pan: 0.22, children: <Equipage mobile={mobile} /> }}
       />
       <Equipe ch={1} />
       <Coulisses ch={2} mobile={mobile} />

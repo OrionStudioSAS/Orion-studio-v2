@@ -1,6 +1,6 @@
 import type React from 'react'
 import { Link } from 'react-router-dom'
-import { Arrow, css, pad } from '../LaboRecit/shell'
+import { Arrow, css } from '../LaboRecit/shell'
 
 /**
  * Les blocs des pages du labo (expertise, studio, profil) : chacun se raconte au défilement,
@@ -27,6 +27,7 @@ export function Ouverture({
   alt,
   capt,
   sub,
+  scene,
 }: {
   ch: number
   crumb: Crumb[]
@@ -37,12 +38,20 @@ export function Ouverture({
   alt: string
   capt: string
   sub?: string
+  /** une scène posée sur l'image : ratio de l'image, décalage de la fenêtre de départ (en part d'écran) et contenu */
+  scene?: { ratio: number; pan?: number; children: React.ReactNode }
 }) {
   return (
     <section className="lr-ch lr-ov" data-ch={ch}>
       <div className="lr-st">
-        <div className="lr-ov-media">
-          <img src={img} alt={alt} />
+        <div className="lr-ov-media" data-pan={scene?.pan}>
+          <div
+            className={scene ? 'lr-ov-sc fit' : 'lr-ov-sc'}
+            style={scene ? css({ '--r': scene.ratio }) : undefined}
+          >
+            <img src={img} alt={alt} />
+            {scene?.children}
+          </div>
           <span className="lr-ov-veil" />
         </div>
         <div className="lr-ov-in">
@@ -103,9 +112,8 @@ export function Allume({
         <p className="lr-al-t">{children}</p>
         {pts && (
           <div className="lr-al-pts">
-            {pts.map((x, i) => (
+            {pts.map((x) => (
               <div className="lr-al-p" key={x.t}>
-                <em>{pad(i + 1)}</em>
                 <b>{x.t}</b>
                 <p>{x.d}</p>
               </div>
@@ -143,14 +151,10 @@ export function Pile({
             <span className="serif">{serif}</span>
           </h2>
           {intro && <p className="lr-pile-i">{intro}</p>}
-          <span className="lr-pile-n">
-            <b>01</b> / {pad(items.length)}
-          </span>
         </div>
         <div className="lr-pile-cards">
           {items.map((x, i) => (
             <article className="lr-pc" style={css({ '--i': i })} key={x.t}>
-              <em>{pad(i + 1)}</em>
               <b>{x.t}</b>
               <p>{x.d}</p>
               {x.to && (
@@ -182,10 +186,9 @@ export function Questions({ ch, items }: { ch: number; items: { q: string; a: st
           </Link>
         </div>
         <div className="lr-faq-l">
-          {items.map((x, i) => (
+          {items.map((x) => (
             <div className="lr-fq" key={x.q}>
               <button type="button" className="lr-fq-q" aria-expanded="false">
-                <em>{pad(i + 1)}</em>
                 <span>{x.q}</span>
                 <i aria-hidden="true" />
               </button>

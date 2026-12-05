@@ -80,26 +80,33 @@ export const STUDIO: L[] = [
 ]
 
 /** Le menu : une entrée principale, et ce qu'on montre à côté quand on la survole. */
-export const MENU: { t: string; to: string; k: string; groups: { k?: string; links: L[] }[] }[] = [
-  { t: 'Expertises', to: '/expertises/site-internet', k: 'Douze métiers', groups: [{ links: EXPERTISES }] },
-  {
-    t: 'Pour qui ?',
-    to: '/pour-qui',
-    k: 'Par profil et par secteur',
-    groups: [
-      { k: 'Profils', links: PROFILS },
-      { k: 'Secteurs', links: SECTEURS },
-    ],
-  },
-  { t: 'Réalisations', to: '/realisations', k: 'Dix projets à voir', groups: [{ links: REALISATIONS }] },
-  {
-    t: 'Le studio',
-    to: '/le-studio',
-    k: 'Paris · partout en France',
-    groups: [
-      { k: 'Le studio', links: STUDIO.slice(0, 2) },
-      { k: 'Près de chez vous', links: VILLES },
-    ],
-  },
-  { t: 'Ressources', to: '/ressources', k: 'Guides et articles', groups: [{ links: RESSOURCES }] },
-]
+// m : sur mobile, le nombre de liens montrés (0 : le groupe est masqué), pour que « Tout voir » tienne à l'écran
+export const MENU: { t: string; to: string; k: string; groups: { k?: string; links: L[]; m?: number }[] }[] =
+  [
+    { t: 'Expertises', to: '/expertises/site-internet', k: 'Douze métiers', groups: [{ links: EXPERTISES }] },
+    {
+      t: 'Pour qui ?',
+      to: '/pour-qui',
+      k: 'Par profil et par secteur',
+      groups: [
+        { k: 'Profils', links: PROFILS },
+        { k: 'Secteurs', links: SECTEURS, m: 3 },
+      ],
+    },
+    {
+      t: 'Réalisations',
+      to: '/realisations',
+      k: 'Dix projets à voir',
+      groups: [{ links: REALISATIONS, m: 0 }],
+    },
+    {
+      t: 'Le studio',
+      to: '/le-studio',
+      k: 'Paris · partout en France',
+      groups: [
+        { k: 'Le studio', links: STUDIO.slice(0, 2) },
+        { k: 'Près de chez vous', links: VILLES, m: 0 },
+      ],
+    },
+    { t: 'Ressources', to: '/ressources', k: 'Guides et articles', groups: [{ links: RESSOURCES, m: 1 }] },
+  ]
