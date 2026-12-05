@@ -212,8 +212,7 @@ const quiet = (html) =>
 
 const today = new Date().toISOString().slice(0, 10)
 const urls = []
-// les pages de test (labo) ne sont ni pré-rendues ni dans le sitemap
-const pages = ROUTES.filter((r) => r.path !== '*' && !r.path.startsWith('/labo'))
+const pages = ROUTES.filter((r) => r.path !== '*')
 
 for (const route of pages) {
   const html = await render(route.path)
