@@ -13,6 +13,7 @@
 @import './12-home-blocks.css';
 @import './13-labo-recit.css';
 @import './14-labo-pages.css';
+@import './15-v2-pages.css';
 
 /* Les pixel arts sont des fichiers SVG : ni rétrécis ni déplaçables comme des photos */
 img.pxsvg {

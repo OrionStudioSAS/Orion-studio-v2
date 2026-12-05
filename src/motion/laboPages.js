@@ -1,4 +1,4 @@
-import { G, ST, $, $$, split, onView } from './core'
+import { G, ST, $, $$, split, onView, smoothTo } from './core'
 import { crewAnim, doggyInit } from './studio'
 
 /* ---------- Labo : les blocs des pages refaites (site vitrine, studio, TPE & PME) ----------
@@ -64,6 +64,17 @@ export function blocks(root, mob, colorAt, pix) {
   $$('.lr-mur', root).forEach(mur)
   $$('.lr-villes', root).forEach(villes)
   $$('.lr-tt', root).forEach((s) => toutes(s, mob))
+  $$('.lr-rv', root).forEach(revele)
+  $$('.lr-art', root).forEach(lecture)
+  // les ancres de l'en-tête (FAQ) défilent en douceur
+  $$('.lr-hd-nav a', root).forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const t = $(a.getAttribute('href'), root)
+      if (!t) return
+      e.preventDefault()
+      smoothTo(t.getBoundingClientRect().top + scrollY - 40)
+    }),
+  )
   // l'équipe du studio marche sur la scène de l'ouverture, comme sur la page Le studio
   const crew = $('.lr-ov .crew', root)
   if (crew) {
@@ -288,6 +299,35 @@ function cas(sec, pixOf) {
     const lit = seg(p, 0.05, 0.75) * does.length
     does.forEach((li, i) => li.classList.toggle('on', lit > i))
   })
+}
+
+/* ---------- un article : le sommaire suit la lecture ---------- */
+function lecture(sec) {
+  const links = $$('.lr-art-toc a', sec),
+    hs = links.map((a) => $(a.getAttribute('href'), sec))
+  const on = (i) => links.forEach((a, j) => a.classList.toggle('on', j === i))
+  hs.forEach((h, i) => {
+    if (!h) return
+    ST.create({
+      trigger: h,
+      start: 'top 40%',
+      onEnter: () => on(i),
+      onLeaveBack: () => on(Math.max(0, i - 1)),
+    })
+  })
+  links.forEach((a, i) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault()
+      if (hs[i]) smoothTo(hs[i].getBoundingClientRect().top + scrollY - 100)
+    }),
+  )
+}
+
+/* ---------- une grille qui arrive : les éléments montent l'un après l'autre ---------- */
+function revele(box) {
+  const els = box.children.length ? [...box.children] : [box]
+  G.set(els, { y: 60, opacity: 0 })
+  onView(box, () => G.to(els, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.08 }), 'top 85%')
 }
 
 /* ---------- les questions arrivent l'une après l'autre ---------- */

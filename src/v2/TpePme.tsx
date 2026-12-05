@@ -1,6 +1,6 @@
-import { PROJECTS } from '../../components/services/servicesData'
-import type { Chapter } from '../LaboRecit/shell'
-import { Avis, Fin, Hud, Menu, Pied, css } from '../LaboRecit/shell'
+import { PROJECTS } from '../components/services/servicesData'
+import type { Chapter } from './shell'
+import { Avis, Fin, Hud, Menu, Pied, css } from './shell'
 import { Browser, Cas, Ouverture, Pile, Questions } from './blocks'
 
 /**
@@ -261,3 +261,8 @@ export function TpePme({ mobile = false }: { mobile?: boolean }) {
     </div>
   )
 }
+
+export const page = (mobile: boolean) =>
+  function Page() {
+    return <TpePme mobile={mobile} />
+  }

@@ -18,10 +18,6 @@ const S = ' — Orion Studio'
 
 export const TITLES: Record<string, string> = {
   accueil: 'Orion Studio — Agence web à Paris, partout en France',
-  'labo-recit': 'Labo · l’accueil raconté' + S,
-  'labo-site-vitrine': 'Labo · le site vitrine raconté' + S,
-  'labo-le-studio': 'Labo · le studio raconté' + S,
-  'labo-tpe-pme': 'Labo · TPE & PME racontées' + S,
   studio: 'Le studio, agence web à Paris' + S,
   realisations: 'Réalisations : sites et applications web' + S,
   ressources: 'Ressources : guides web, SEO et IA' + S,

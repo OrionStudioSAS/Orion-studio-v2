@@ -156,8 +156,9 @@ function mountPage(view, R, mob) {
   else megaFor(nav)
   footerUI(R)
   menuLinks(R)
-  if (view === 'accueil') initHome(R, mob)
-  else if (view.startsWith('labo-')) laboRecit(R, mob)
+  // les pages de la DA v2 se racontent au défilement
+  if ($('.lr', R)) laboRecit(R, mob)
+  else if (view === 'accueil') initHome(R, mob)
   else initPage(R, mob)
   firstLoad = false
 

@@ -1,6 +1,6 @@
 import type React from 'react'
 import { Link } from 'react-router-dom'
-import { Arrow, css } from '../LaboRecit/shell'
+import { Arrow, css } from './shell'
 
 /**
  * Les blocs des pages du labo (expertise, studio, profil) : chacun se raconte au défilement,
@@ -116,6 +116,11 @@ export function Allume({
               <div className="lr-al-p" key={x.t}>
                 <b>{x.t}</b>
                 <p>{x.d}</p>
+                {x.to && (
+                  <Link to={x.to} className="lr-link">
+                    {x.l} <Arrow />
+                  </Link>
+                )}
               </div>
             ))}
           </div>
@@ -239,8 +244,10 @@ export function Cas({
   shots,
   does,
   results,
+  k,
 }: {
   ch: number
+  k?: string
   name: string
   tag: string
   desc: string
@@ -250,13 +257,13 @@ export function Cas({
   href: string
   shots: { src: string; c: string }[]
   does: string[]
-  results: string
+  results?: string
 }) {
   return (
     <section className="lr-ch lr-cas" data-ch={ch} style={css({ '--n': shots.length })}>
       <div className="lr-st">
         <div className="lr-cas-t">
-          <span className="lr-k">Cas client · {tag}</span>
+          <span className="lr-k">{k ?? `Cas client · ${tag}`}</span>
           <h2 className="lr-h2">
             {name}
             <span className="serif">{quote}</span>
@@ -267,16 +274,22 @@ export function Cas({
               <li key={d}>{d}</li>
             ))}
           </ul>
-          <p className="lr-cas-r">
-            <b>Résultats</b> {results}
-          </p>
+          {results && (
+            <p className="lr-cas-r">
+              <b>Résultats</b> {results}
+            </p>
+          )}
           <div className="lr-cas-b">
-            <Link to={to} className="lr-link">
-              Voir le projet <Arrow />
-            </Link>
-            <a href={href} className="lr-link" target="_blank" rel="noopener noreferrer">
-              Voir le site <Arrow />
-            </a>
+            {to && (
+              <Link to={to} className="lr-link">
+                Voir le projet <Arrow />
+              </Link>
+            )}
+            {href && (
+              <a href={href} className="lr-link" target="_blank" rel="noopener noreferrer">
+                Voir le site <Arrow />
+              </a>
+            )}
           </div>
         </div>
         <div className="lr-cas-v">
@@ -287,11 +300,70 @@ export function Cas({
           </Browser>
           <div className="lr-cas-c">
             {shots.map((s, i) => (
-              <span className={i === 0 ? 'on' : undefined} key={s.c}>
+              <span className={i === 0 ? 'on' : undefined} key={s.src}>
                 {s.c}
               </span>
             ))}
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Une galerie : des écrans (ou des téléphones, ou une vidéo) qui arrivent quand on arrive dessus. */
+export function Galerie({
+  ch,
+  k,
+  a,
+  b,
+  lead,
+  url,
+  tiles,
+  phones,
+}: {
+  ch: number
+  k?: string
+  a: string
+  b: string
+  lead?: string
+  url: string
+  tiles: { src: string; t: string; d: string; video?: string }[]
+  phones?: boolean
+}) {
+  const n = tiles.length
+  const cols = phones ? Math.min(n, 3) : n === 4 || n > 5 ? 2 : Math.min(n, 3)
+  return (
+    <section className={phones ? 'lr-ch lr-gal lr-gal-ph' : 'lr-ch lr-gal'} data-ch={ch}>
+      <div className="lr-gal-in">
+        <div className="lr-gal-t">
+          {k && <span className="lr-k">{k}</span>}
+          <h2 className="lr-h2">
+            {a}
+            <span className="serif">{b}</span>
+          </h2>
+          {lead && <p>{lead}</p>}
+        </div>
+        <div className="lr-gal-g lr-rv" style={css({ '--c': cols })}>
+          {tiles.map((x, i) => (
+            <figure key={(x.src || x.video || '') + i}>
+              {x.video ? (
+                <video className="lr-gal-v" src={x.video} autoPlay muted loop playsInline />
+              ) : phones ? (
+                <img className="lr-gal-p" src={x.src} alt="" loading="lazy" />
+              ) : (
+                <Browser url={url} className="lr-gal-bw">
+                  <img src={x.src} alt={x.t} loading="lazy" />
+                </Browser>
+              )}
+              {x.t && (
+                <figcaption>
+                  <b>{x.t}</b>
+                  {x.d && <span>{x.d}</span>}
+                </figcaption>
+              )}
+            </figure>
+          ))}
         </div>
       </div>
     </section>

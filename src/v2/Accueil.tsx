@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { PROJECTS } from '../../components/services/servicesData'
+import { PROJECTS } from '../components/services/servicesData'
 import type { Work } from './shell'
 import { Arrow, Avis, Etapes, Fin, Hud, Menu, Pied, Projets, STEPS, css } from './shell'
 
@@ -543,3 +543,8 @@ export function Recit({ mobile = false }: { mobile?: boolean }) {
     </div>
   )
 }
+
+export const page = (mobile: boolean) =>
+  function Page() {
+    return <Recit mobile={mobile} />
+  }

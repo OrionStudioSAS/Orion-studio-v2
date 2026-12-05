@@ -1,7 +1,7 @@
 import type React from 'react'
 import { Link } from 'react-router-dom'
-import type { PROJECTS } from '../../components/services/servicesData'
-import { REVIEWS } from '../../components/shared/reviewsData'
+import type { PROJECTS } from '../components/services/servicesData'
+import { REVIEWS } from '../components/shared/reviewsData'
 import { EXPERTISES, MENU, PROFILS, REALISATIONS, STUDIO, VILLES } from './siteMap'
 import type { L } from './siteMap'
 

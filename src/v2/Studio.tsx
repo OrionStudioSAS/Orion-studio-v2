@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { VILLES } from '../LaboRecit/siteMap'
-import type { Chapter } from '../LaboRecit/shell'
-import { Arrow, Avis, Etapes, Fin, Hud, Menu, Pied, STEPS, css } from '../LaboRecit/shell'
+import { VILLES } from './siteMap'
+import type { Chapter } from './shell'
+import { Arrow, Avis, Etapes, Fin, Hud, Menu, Pied, STEPS, css } from './shell'
 import { Ouverture } from './blocks'
 
 /**
@@ -312,3 +312,8 @@ export function LeStudio({ mobile = false }: { mobile?: boolean }) {
     </div>
   )
 }
+
+export const page = (mobile: boolean) =>
+  function Page() {
+    return <LeStudio mobile={mobile} />
+  }

@@ -1,6 +1,6 @@
-import { PROJECTS, SERVICES } from '../../components/services/servicesData'
-import type { Chapter } from '../LaboRecit/shell'
-import { Fin, Hud, Menu, Pied, Toutes, css } from '../LaboRecit/shell'
+import { PROJECTS, SERVICES } from '../components/services/servicesData'
+import type { Chapter } from './shell'
+import { Fin, Hud, Menu, Pied, Toutes, css } from './shell'
 import { Allume, Browser, Ouverture, Questions } from './blocks'
 
 /**
@@ -152,3 +152,8 @@ export function Vitrine({ mobile = false }: { mobile?: boolean }) {
     </div>
   )
 }
+
+export const page = (mobile: boolean) =>
+  function Page() {
+    return <Vitrine mobile={mobile} />
+  }
