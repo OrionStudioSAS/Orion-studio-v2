@@ -207,14 +207,13 @@ function Studio() {
         </p>
         <div className="lr-team">
           {[
-            ['Julien', 'Cofondateur', '/images/team-julien-px.png', '/images/team-julien.jpg'],
-            ['Théo', 'Cofondateur', '/images/team-theo-px.png', '/images/team-theo.jpg'],
-            ['Doggy', 'Chien du studio', '/images/team-doggy-px.png', '/images/team-doggy.jpg'],
-          ].map(([n, r, px, ph]) => (
+            ['Julien', 'Cofondateur', '/images/team-julien.jpg'],
+            ['Théo', 'Cofondateur', '/images/team-theo.jpg'],
+            ['Doggy', 'Chien du studio', '/images/team-doggy.jpg'],
+          ].map(([n, r, ph]) => (
             <figure className="lr-pol" key={n}>
               <span className="lr-pol-ph">
-                <img className="lr-pol-px" src={px} alt={`${n}, en pixel`} />
-                <img className="lr-pol-o" src={ph} alt="" loading="lazy" />
+                <img src={ph} alt={`Portrait de ${n}`} loading="lazy" />
               </span>
               <figcaption>
                 <b>{n}</b>

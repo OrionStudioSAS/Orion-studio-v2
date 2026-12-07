@@ -320,13 +320,6 @@ function studio(root) {
       scrollTrigger: { trigger: team, start: 'top bottom', end: 'center 60%', scrub: 1 },
     },
   )
-  // les avatars en pixels deviennent des photos
-  G.to($$('.lr-pol-o', sec), {
-    opacity: 1,
-    stagger: 0.25,
-    ease: 'none',
-    scrollTrigger: { trigger: team, start: 'center 62%', end: 'bottom 35%', scrub: true },
-  })
 }
 
 /* ---------- 3. ce qu'on fait : le site se couche, puis on soulève ses couches une à une ---------- */

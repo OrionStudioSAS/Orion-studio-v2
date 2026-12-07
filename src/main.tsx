@@ -7,7 +7,7 @@ import './styles/index.css'
 // Ancienne adresse de la page Orion Admin
 if (location.pathname === '/realisations/orion-admin') history.replaceState(null, '', '/orion-admin')
 
-// La position de défilement est gérée par PageTransition (derrière le rideau de pixels).
+// La position de défilement est gérée par PageTransition (derrière le rideau de nuit).
 history.scrollRestoration = 'manual'
 
 // On attend le fichier de la page demandée pour afficher directement son contenu.

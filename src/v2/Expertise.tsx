@@ -40,7 +40,8 @@ function Page({ id, mobile }: { id: ServiceId; mobile: boolean }) {
         lead={h.lead}
         img={h.img}
         alt={h.alt}
-        capt={h.capt.replace(/\.?$/, '.')}
+        capt={h.capt}
+        sub={h.sub}
       />
       <Allume
         ch={1}

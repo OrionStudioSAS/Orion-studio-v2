@@ -341,11 +341,10 @@ function questions(sec) {
   )
 }
 
-/* ---------- les coulisses : les photos tombent sur le mur, puis sortent des pixels ---------- */
+/* ---------- les coulisses : les photos tombent sur le mur ---------- */
 function mur(sec) {
   const figs = $$('.lr-mp', sec),
     rs = figs.map((f) => parseFloat(f.style.getPropertyValue('--r')) || 0),
-    photos = figs.map((f) => $('.lr-mp-o', f)),
     n = figs.length
   scrub(sec, (p) => {
     const H = sec.firstElementChild.offsetHeight
@@ -357,7 +356,6 @@ function mur(sec) {
         scale: 1 + (1 - a) * 0.25,
         opacity: a > 0 ? 1 : 0,
       })
-      if (photos[i]) photos[i].style.opacity = String(seg(p, 0.7 + i * 0.03, 0.85 + i * 0.03))
     })
   })
 }

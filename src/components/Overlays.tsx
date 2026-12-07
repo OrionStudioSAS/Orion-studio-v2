@@ -936,18 +936,24 @@ export function ProjectModal() {
   )
 }
 
-export function CursorDot() {
-  return (
-    <div className="cur-dot" aria-hidden="true">
-      <i />
-    </div>
-  )
-}
+// l'étoile du curseur, en pixels : quatre branches en escalier
+/** Une étoile à cinq branches, centrée sur la pointe de la souris. */
+const ETOILE = 'M0-9.1L2.41-2.42L9.51-2.19L3.9 2.17L5.88 8.99L0 5L-5.88 8.99L-3.9 2.17L-9.51-2.19L-2.41-2.42Z'
 
-export function CursorRing() {
+/** Le curseur : le ciel (canvas), l'étoile, l'étiquette. Animé par motion/curseur.js. */
+export function Curseur() {
   return (
-    <div className="cur-ring" aria-hidden="true">
-      <i />
+    <div className="curs" aria-hidden="true">
+      <canvas className="cur-cv" />
+      <div className="cur-st">
+        <svg className="cur-star" viewBox="-10 -10 20 20">
+          <path d={ETOILE} />
+        </svg>
+        <span className="cur-car" />
+      </div>
+      <div className="cur-lab">
+        <span />
+      </div>
     </div>
   )
 }
@@ -961,8 +967,7 @@ export function Overlays() {
       <VideoStoriesViewer />
       <StoriesViewer />
       <ProjectModal />
-      <CursorDot />
-      <CursorRing />
+      <Curseur />
     </>
   )
 }

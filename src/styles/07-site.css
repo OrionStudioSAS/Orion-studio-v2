@@ -32,14 +32,73 @@ body {
     display: block;
   }
 }
-.px-wipe {
+/* le passage de nuit, entre deux pages : colonnes, ciel, Orion et le nom de la page d'arrivée */
+.pg-nuit {
   position: fixed;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   z-index: 950;
+  overflow: hidden;
   pointer-events: none;
+}
+.pg-col {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #0e0e0c;
+  transform: translateY(-101%);
+  will-change: transform;
+}
+.pg-col.pg-or {
+  background: #ff4d1a;
+}
+.pg-ciel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.pg-t {
+  position: absolute;
+  left: 120px;
+  bottom: 110px;
+  max-width: min(62vw, 980px);
+  color: #f4f4f1;
+}
+.pg-u {
+  display: block;
+  margin-bottom: 22px;
+  font:
+    400 13px/1 'Geist Mono',
+    monospace;
+  letter-spacing: 0.02em;
+  color: #ff4d1a;
+  opacity: 0;
+}
+.pg-h {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.pg-h > span {
+  display: block;
+  font:
+    600 clamp(44px, 6.4vw, 100px) / 0.98 'Geist',
+    sans-serif;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  transform: translateY(105%);
+}
+@media (max-width: 819px) {
+  .pg-t {
+    left: 21px;
+    right: 21px;
+    bottom: 90px;
+    max-width: none;
+  }
+  .pg-h > span {
+    font-size: 40px;
+  }
 }
 .rz-grid > [hidden],
 .mo-projs > [hidden] {

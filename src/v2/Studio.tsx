@@ -90,7 +90,7 @@ function Equipage({ mobile }: { mobile: boolean }) {
   )
 }
 
-/** L'équipe : le texte s'allume, les trois polaroids sortent des pixels. */
+/** L'équipe : le texte s'allume, les trois polaroids se posent. */
 function Equipe({ ch }: { ch: number }) {
   return (
     <section className="lr-ch lr-studio" data-ch={ch}>
@@ -104,14 +104,13 @@ function Equipe({ ch }: { ch: number }) {
         </p>
         <div className="lr-team">
           {[
-            ['Julien', 'Cofondateur', '/images/team-julien-px.png', '/images/team-julien.jpg'],
-            ['Théo', 'Cofondateur', '/images/team-theo-px.png', '/images/team-theo.jpg'],
-            ['Doggy', 'Chien du studio', '/images/team-doggy-px.png', '/images/team-doggy.jpg'],
-          ].map(([n, r, px, ph]) => (
+            ['Julien', 'Cofondateur', '/images/team-julien.jpg'],
+            ['Théo', 'Cofondateur', '/images/team-theo.jpg'],
+            ['Doggy', 'Chien du studio', '/images/team-doggy.jpg'],
+          ].map(([n, r, ph]) => (
             <figure className="lr-pol" key={n}>
               <span className="lr-pol-ph">
-                <img className="lr-pol-px" src={px} alt={`${n}, en pixel`} />
-                <img className="lr-pol-o" src={ph} alt="" loading="lazy" />
+                <img src={ph} alt={`Portrait de ${n}`} loading="lazy" />
               </span>
               <figcaption>
                 <b>{n}</b>
@@ -127,24 +126,21 @@ function Equipe({ ch }: { ch: number }) {
 
 // les coulisses : chaque photo tombe sur le mur à sa place
 // d / m : gauche, haut, inclinaison et largeur, sur ordinateur (1440 × 900) et sur mobile (390 × 664)
-const MUR: { src: string; px?: string; c: string; d: number[]; m: number[] }[] = [
+const MUR: { src: string; c: string; d: number[]; m: number[] }[] = [
   { src: '/images/a608f4afa30e86.png', c: 'Julien & Théo', d: [600, 140, -5, 300], m: [14, 250, -5, 170] },
   {
-    px: '/images/team-doggy-sq-px.png',
     src: '/images/team-doggy-sq.jpg',
     c: 'Doggy, à l’accueil',
     d: [930, 110, 5, 270],
     m: [204, 236, 6, 160],
   },
   {
-    px: '/images/team-julien-sq-px.png',
     src: '/images/team-julien-sq.jpg',
     c: 'Julien',
     d: [1170, 300, -3, 240],
     m: [10, 436, -4, 140],
   },
   {
-    px: '/images/team-theo-sq-px.png',
     src: '/images/team-theo-sq.jpg',
     c: 'Théo',
     d: [150, 470, 4, 260],
@@ -184,10 +180,8 @@ function Coulisses({ ch, mobile }: { ch: number; mobile: boolean }) {
               key={m.c}
             >
               <span className="lr-mp-ph">
-                {m.px && <img className="lr-mp-px" src={m.px} alt="" />}
-                <img className={m.px ? 'lr-mp-o' : undefined} src={m.src} alt="" loading="lazy" />
+                <img src={m.src} alt={m.c} loading="lazy" />
               </span>
-              <figcaption>{m.c}</figcaption>
             </figure>
           )
         })}

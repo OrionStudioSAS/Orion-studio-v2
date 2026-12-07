@@ -4,69 +4,196 @@ import { useLocation, useNavigationType, type Location } from 'react-router-dom'
 import { jumpTo, smoothTo } from '../motion/core'
 import { runPendingAfter } from '../motion/nav'
 import { findRoute, isMobileViewport, loadPage, pageId } from '../pageLoader'
+import { TITLES } from '../seo'
 
-const COVER_MS = 420
-const HOLD_MS = 60
-const REVEAL_MS = 650
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
+const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)'
+const COL_MS = 400
+const ECART = 20 // décalage d'une colonne à l'autre
+const SUIT = 50 // la nuit suit l'orange
+const LU_MS = 150 // le temps minimum pour lire le nom de la page
+
+// Orion, à peu près comme dans le ciel : Bételgeuse, Bellatrix, la ceinture (Alnitak, Alnilam, Mintaka), Saïph, Rigel
+const ORION: [number, number][] = [
+  [0.22, 0.12],
+  [0.7, 0.2],
+  [0.4, 0.52],
+  [0.48, 0.48],
+  [0.56, 0.44],
+  [0.28, 0.9],
+  [0.8, 0.84],
+]
+const TRAITS: [number, number][] = [
+  [0, 1],
+  [0, 2],
+  [1, 4],
+  [2, 3],
+  [3, 4],
+  [2, 5],
+  [4, 6],
+]
+
+/** Le nom court de la page d'arrivée, tiré du titre de l'onglet. */
+const nomDe = (view: string) =>
+  view === 'accueil' ? 'Orion Studio' : (TITLES[view] || 'Orion Studio').replace(/ — Orion Studio$/, '')
+
 /**
- * Rideau de pixels : des carrés noirs (quelques-uns orange) couvrent l'écran,
- * la nouvelle page prend la place de l'ancienne à l'abri, puis les carrés s'effacent.
- * Si le fichier de la page n'est pas encore arrivé (`ready`), l'écran reste couvert en l'attendant.
+ * Le passage de nuit : des colonnes orange, puis de nuit, tombent l'une après l'autre ;
+ * sur la nuit, le ciel s'allume, Orion se trace et le nom de la page d'arrivée monte.
+ * La nouvelle page prend la place de l'ancienne à l'abri, puis les colonnes continuent leur chute et la découvrent.
+ * Si le fichier de la page n'est pas encore arrivé (`ready`), le ciel reste affiché en l'attendant.
  */
-function pixelWipe(ready: Promise<unknown>, onCovered: () => void, onDone: () => void) {
-  const canvas = document.createElement('canvas')
-  canvas.className = 'px-wipe'
-  document.body.append(canvas)
+function passage(
+  nom: string,
+  adresse: string,
+  ready: Promise<unknown>,
+  onCovered: () => void,
+  onDone: () => void,
+) {
   const w = innerWidth
   const h = innerHeight
+  const n = w < 820 ? 4 : 6
+  const box = document.createElement('div')
+  box.className = 'pg-nuit'
+  const cols = (cls: string) =>
+    Array.from({ length: n }, (_, i) => {
+      const c = document.createElement('i')
+      c.className = cls
+      c.style.left = `${(i * 100) / n}%`
+      c.style.width = `${100 / n + 0.2}%`
+      box.append(c)
+      return c
+    })
+  const oranges = cols('pg-col pg-or')
+  const nuits = cols('pg-col')
+  const ciel = document.createElement('canvas')
+  ciel.className = 'pg-ciel'
+  const titre = document.createElement('div')
+  titre.className = 'pg-t'
+  const u = document.createElement('span')
+  u.className = 'pg-u'
+  u.textContent = adresse
+  const hm = document.createElement('span')
+  hm.className = 'pg-h'
+  const hi = document.createElement('span')
+  hi.textContent = nom
+  hm.append(hi)
+  titre.append(u, hm)
+  box.append(ciel, titre)
+  document.body.append(box)
+
+  // le ciel : des étoiles qui scintillent et Orion qui se trace, à droite de l'écran
   const dpr = Math.min(2, devicePixelRatio || 1)
-  canvas.width = w * dpr
-  canvas.height = h * dpr
-  const ctx = canvas.getContext('2d')!
+  ciel.width = w * dpr
+  ciel.height = h * dpr
+  const ctx = ciel.getContext('2d')!
   ctx.scale(dpr, dpr)
-
-  const cell = Math.ceil(Math.max(w, h) / 24)
-  const cells: [number, number, number, boolean][] = []
-  for (let j = 0; j < Math.ceil(h / cell); j++)
-    for (let i = 0; i < Math.ceil(w / cell); i++) cells.push([i, j, Math.random(), Math.random() < 0.06])
-
-  const draw = (p: number) => {
+  const astres = Array.from({ length: Math.round((w * h) / 9000) }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    s: Math.random() < 0.25 ? 2 : 1,
+    a: 0.4 + Math.random() * 0.55,
+    f: 0.6 + Math.random() * 2.4,
+    o: Math.random() * 6.3,
+  }))
+  const S = Math.min(w * (n === 4 ? 0.9 : 0.46), h * 0.78)
+  const ox = n === 4 ? (w - S) / 2 : w - S - w * 0.07
+  const oy = n === 4 ? h * 0.1 : (h - S) / 2
+  const pts = ORION.map(([x, y]) => [ox + x * S, oy + y * S])
+  const t0 = performance.now() + COL_MS * 0.7
+  let vivant = true
+  const ciel1 = (now: number) => {
+    if (!vivant) return
+    const t = (now - t0) / 1000
     ctx.clearRect(0, 0, w, h)
-    for (const [i, j, t, orange] of cells) {
-      if (t >= p) continue
-      ctx.fillStyle = orange ? '#FF4D1A' : '#0E0E0C'
-      ctx.fillRect(i * cell, j * cell, cell + 0.5, cell + 0.5)
+    for (const a of astres) {
+      ctx.globalAlpha = a.a * (0.55 + 0.45 * Math.sin(t * a.f + a.o))
+      ctx.fillStyle = '#fff'
+      ctx.fillRect(a.x, a.y, a.s, a.s)
     }
+    // les traits d'Orion, l'un après l'autre
+    const p = Math.max(0, Math.min(1, t / 0.4)) * TRAITS.length
+    ctx.strokeStyle = '#fff'
+    ctx.lineWidth = 1
+    ctx.globalAlpha = 0.45
+    ctx.beginPath()
+    TRAITS.forEach(([i, j], k) => {
+      const q = Math.max(0, Math.min(1, p - k))
+      if (!q) return
+      const [x1, y1] = pts[i]
+      const [x2, y2] = pts[j]
+      ctx.moveTo(x1, y1)
+      ctx.lineTo(x1 + (x2 - x1) * q, y1 + (y2 - y1) * q)
+    })
+    ctx.stroke()
+    pts.forEach(([x, y], i) => {
+      const on = Math.max(0, Math.min(1, t * 14 - i * 0.9))
+      if (!on) return
+      ctx.globalAlpha = on
+      ctx.fillStyle = i === 0 ? '#FF4D1A' : '#fff' // Bételgeuse, la géante rouge
+      const s = i === 0 || i === 6 ? 4 : 3
+      ctx.fillRect(x - s / 2, y - s / 2, s, s)
+    })
+    ctx.globalAlpha = 1
+    requestAnimationFrame(ciel1)
   }
+  requestAnimationFrame(ciel1)
 
-  const start = performance.now()
-  const cover = (now: number) => {
-    const k = (now - start) / COVER_MS
-    if (k < 1) {
-      draw(k * k)
-      requestAnimationFrame(cover)
-      return
-    }
-    draw(1)
+  const tomber = (els: HTMLElement[], de: string, a: string, retard: number, sens: 1 | -1) =>
+    Promise.all(
+      els.map(
+        (c, i) =>
+          c.animate([{ transform: de }, { transform: a }], {
+            duration: COL_MS,
+            delay: retard + (sens > 0 ? i : n - 1 - i) * ECART,
+            easing: EASE,
+            fill: 'forwards',
+          }).finished,
+      ),
+    )
+
+  const debut = performance.now()
+  tomber(oranges, 'translateY(-101%)', 'translateY(0)', 0, 1)
+  const couvert = tomber(nuits, 'translateY(-101%)', 'translateY(0)', SUIT, 1)
+  const apparait = { duration: 260, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'forwards' as const }
+  ciel.animate([{ opacity: 0 }, { opacity: 1 }], { ...apparait, delay: COL_MS * 0.7 })
+  u.animate(
+    [
+      { opacity: 0, transform: 'translateY(12px)' },
+      { opacity: 1, transform: 'none' },
+    ],
+    {
+      ...apparait,
+      delay: COL_MS * 0.8,
+    },
+  )
+  hi.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], {
+    duration: 360,
+    delay: COL_MS * 0.6,
+    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    fill: 'forwards',
+  })
+
+  couvert.then(() => {
     ready.finally(() => {
       onCovered()
-      const revealFrom = performance.now() + HOLD_MS
-      const reveal = (t: number) => {
-        const r = Math.min(1, (t - revealFrom) / REVEAL_MS)
-        if (r >= 1) {
-          canvas.remove()
+      const reste = Math.max(0, debut + COL_MS + SUIT + ECART * n + LU_MS - performance.now())
+      setTimeout(() => {
+        const sort = { duration: 200, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' as const }
+        hi.animate([{ transform: 'none' }, { transform: 'translateY(-105%)' }], sort)
+        u.animate([{ opacity: 1 }, { opacity: 0 }], sort)
+        ciel.animate([{ opacity: 1 }, { opacity: 0 }], sort)
+        // les colonnes continuent leur chute : la nuit d'abord, l'orange derrière
+        tomber(nuits, 'translateY(0)', 'translateY(101%)', 0, 1)
+        tomber(oranges, 'translateY(0)', 'translateY(101%)', SUIT, 1).then(() => {
+          vivant = false
+          box.remove()
           onDone()
-          return
-        }
-        if (r > 0) draw((1 - r) * (1 - r))
-        requestAnimationFrame(reveal)
-      }
-      requestAnimationFrame(reveal)
+        })
+      }, reste)
     })
-  }
-  requestAnimationFrame(cover)
+  })
 }
 
 /** Affiche la page courante et orchestre le changement de page (l'adresse change aussitôt, l'affichage sous le rideau). */
@@ -97,13 +224,14 @@ export function PageTransition({ children }: { children: (location: Location) =>
     const run = () => {
       if (busyRef.current) return
       if (pageId(latestRef.current) === pageId(shownRef.current)) return
-      const ready = loadPage(findRoute(latestRef.current.pathname), isMobileViewport())
+      const route = findRoute(latestRef.current.pathname)
+      const ready = loadPage(route, isMobileViewport())
       if (reducedMotion()) {
         ready.finally(swap)
         return
       }
       busyRef.current = true
-      pixelWipe(ready, swap, () => {
+      passage(nomDe(route.view), 'orion-studio.io' + latestRef.current.pathname, ready, swap, () => {
         busyRef.current = false
         run() // une autre page a été demandée pendant le rideau
       })

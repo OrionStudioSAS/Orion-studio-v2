@@ -357,12 +357,6 @@
   height: 100%;
   object-fit: cover;
 }
-.lr-pol-px {
-  image-rendering: pixelated;
-}
-.lr-pol-o {
-  opacity: 0;
-}
 .lr-pol figcaption {
   display: flex;
   justify-content: space-between;
@@ -2283,7 +2277,6 @@
 .lr.static .lr-mt-sky line {
   stroke-dashoffset: 0;
 }
-.lr.static .lr-pol-o,
 .lr.static .lr-mt-i:first-child,
 .lr.static .lr-et-c:first-child,
 .lr.static .lr-fin-img {

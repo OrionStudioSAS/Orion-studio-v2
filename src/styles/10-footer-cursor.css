@@ -213,80 +213,142 @@
 .ft-sky:hover .bigword {
   opacity: 0.24 !important;
 }
-/* curseur pixel */
-.cur-dot,
-.cur-ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 1000;
-  pointer-events: none;
+/* ---------- le curseur : une étoile qui trace des constellations (motion/curseur.js) ----------
+   L'étoile prend la couleur inverse du fond (voir .cur-st). Les constellations et l'étiquette suivent
+   le fond sous la souris : blanc sur les fonds sombres et les images, encre sur les fonds clairs
+   ou orange (.is-clair), avec un halo de la couleur opposée. */
+.curs {
+  --ink: #ffffff;
+  --halo: rgba(14, 14, 12, 0.55);
   display: none;
 }
-body.has-cur .cur-dot,
-body.has-cur .cur-ring {
+.curs.is-clair {
+  --ink: #0e0e0c;
+  --halo: rgba(255, 255, 255, 0.6);
+}
+body.has-cur .curs {
   display: block;
 }
 body.has-cur .site-d,
 body.has-cur .site-d * {
   cursor: none !important;
 }
-body.has-cur .site-d input {
-  cursor: text !important;
+.cur-cv,
+.cur-st,
+.cur-lab {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  transition: opacity 0.3s;
 }
-.cur-dot i {
-  display: block;
-  width: 8px;
-  height: 8px;
-  background: var(--acc);
-  transform: translate(-50%, -50%);
-  transition: opacity 0.2s;
+.curs.is-out > * {
+  opacity: 0 !important;
 }
-.cur-ring {
+
+/* l'étoile : blanche en « différence », elle prend exactement la couleur inverse du fond
+   (noire sur le clair, bleue sur l'orange, blanche sur la nuit, inversée pixel par pixel sur les images) */
+.cur-st {
+  width: 0;
+  height: 0;
+  will-change: transform;
   mix-blend-mode: difference;
 }
-.cur-ring i {
+.cur-star {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  overflow: visible;
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  transition:
+    scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1),
+    rotate 0.45s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.2s;
+}
+/* au repos, elle scintille : un pivot et un éclat, de temps en temps */
+.curs.is-idle .cur-star {
+  animation: cur-scint 2.6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes cur-scint {
+  0%,
+  62% {
+    transform: none;
+  }
+  78% {
+    transform: rotate(36deg) scale(1.3);
+  }
+  100% {
+    transform: rotate(72deg);
+  }
+}
+/* sur un lien : elle se fait petite et pivote, pour laisser lire le bouton (qui, lui, vient vers la souris) */
+.curs.is-link .cur-star {
+  scale: 0.75;
+  rotate: 36deg;
+}
+.curs.is-down .cur-star {
+  scale: 0.85;
+}
+.curs.is-link.is-down .cur-star {
+  scale: 0.6;
+}
+.curs.is-label .cur-star,
+.curs.is-text .cur-star {
+  scale: 0;
+  opacity: 0;
+}
+
+/* dans un champ de texte : un curseur de saisie qui clignote */
+.cur-car {
+  position: absolute;
+  left: -1px;
+  top: -12px;
+  width: 2px;
+  height: 24px;
+  background: #fff;
+  opacity: 0;
+  scale: 1 0;
+  transition: scale 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.curs.is-text .cur-car {
+  opacity: 1;
+  scale: 1;
+  animation: cur-blink 1s steps(1) infinite;
+}
+@keyframes cur-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* sur une grande carte : une étiquette collée à la souris, sans animation */
+.cur-lab span {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 1.5px solid #ffffff;
-  border-radius: 6px;
-  transform: translate(-50%, -50%);
-  transition:
-    width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    background 0.3s,
-    border-color 0.3s,
-    border-radius 0.3s;
-  font: 500 13px/1 'Geist';
-  color: var(--ink);
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #0e0e0c;
+  font:
+    500 14px/1 'Geist',
+    sans-serif;
   white-space: nowrap;
-  font-style: normal;
+  box-shadow: 0 4px 18px var(--halo);
+  transform: translate(-50%, -50%);
+  visibility: hidden;
 }
-.cur-ring.is-link i {
-  width: 62px;
-  height: 62px;
-  border-radius: 10px;
+.curs.is-clair .cur-lab span {
+  color: #ffffff;
 }
-.cur-ring.is-label {
-  mix-blend-mode: normal;
-}
-.cur-ring.is-label i {
-  width: auto;
-  height: 40px;
-  padding: 0 16px;
-  background: var(--acc);
-  border-color: var(--acc);
-  border-radius: 4px;
-}
-.cur-ring.is-down i {
-  width: 30px;
-  height: 30px;
-}
-body.cur-label .cur-dot i {
-  opacity: 0;
+.curs.is-label .cur-lab span {
+  visibility: visible;
 }
 
 /* mobile */

@@ -1,4 +1,4 @@
-import { RM, FINE, $, $$, onWin } from './core'
+import { FINE, $, $$, onWin } from './core'
 
 /* ---------- header collant ---------- */
 function header(nav) {
@@ -106,45 +106,4 @@ function burgers(R) {
   )
 }
 
-/* ---------- curseur pixel ---------- */
-function cursor() {
-  if (!FINE || RM) return
-  document.body.classList.add('has-cur')
-  const dot = $('.cur-dot'),
-    ring = $('.cur-ring'),
-    lab = $('.cur-ring i')
-  let mx = -100,
-    my = -100,
-    rx = -100,
-    ry = -100
-  addEventListener(
-    'mousemove',
-    (e) => {
-      mx = e.clientX
-      my = e.clientY
-      dot.style.transform = `translate(${mx}px,${my}px)`
-    },
-    { passive: true },
-  )
-  ;(function loop() {
-    rx += (mx - rx) * 0.2
-    ry += (my - ry) * 0.2
-    ring.style.transform = `translate(${rx}px,${ry}px)`
-    requestAnimationFrame(loop)
-  })()
-  document.addEventListener('mouseover', (e) => {
-    const t = e.target.closest('[data-cur], a, button, [role=button], .btn, .sg, .send, .cf-i')
-    const label = t && t.dataset.cur
-    ring.classList.toggle('is-link', !!t && !label)
-    ring.classList.toggle('is-label', !!label)
-    document.body.classList.toggle('cur-label', !!label)
-    lab.textContent = label || ''
-  })
-  addEventListener('mousedown', () => ring.classList.add('is-down'))
-  addEventListener('mouseup', () => ring.classList.remove('is-down'))
-  document.addEventListener('mouseleave', () => {
-    mx = my = -100
-  })
-}
-
-export { header, megaFor, mobileMenu, burgers, cursor, menuSet }
+export { header, megaFor, mobileMenu, burgers, menuSet }

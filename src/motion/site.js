@@ -2,7 +2,8 @@ import { laboRecit } from './laboRecit'
 import { adminBlock } from './adminPage'
 import { clientsBlock, servicesIndex, workTrack, reviewsBlock } from './homeBlocks'
 import { stepWalk } from './studio'
-import { header, megaFor, mobileMenu, burgers, cursor, menuSet } from './chrome'
+import { header, megaFor, mobileMenu, burgers, menuSet } from './chrome'
+import { curseur } from './curseur'
 import { G, ST, $, $$, esc, resetPageScope, fit, goTo, initSmooth } from './core'
 import { sizeSparks, magnetic } from './effects'
 import { CL_LOGOS, CL_LOGOS_M, logoCycle, footerUI } from './footerUi'
@@ -39,7 +40,7 @@ function initSite() {
   booted = true
   initSmooth()
   mobileMenu()
-  cursor()
+  curseur()
   initProjectModal()
   initLightbox()
   initStories()
