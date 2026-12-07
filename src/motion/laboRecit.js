@@ -122,6 +122,7 @@ function laboRecit(R, mob) {
   }
   const colorAt = {} // chapitre → (p) => [fond, texte]
   let cur = -1
+  const foot = $('.lr-ft', root)
   const setChapter = (i) => {
     if (i === cur) return
     cur = i
@@ -147,6 +148,14 @@ function laboRecit(R, mob) {
         const [b2, f2] = at(i + 1, 0)
         bg = mix(bg, b2, t)
         fg = mix(fg, f2, t)
+      }
+    }
+    // le pied de page est clair : quand il passe sous la barre du haut, la barre prend ses couleurs
+    if (foot) {
+      const t = ease(clamp((120 - foot.getBoundingClientRect().top) / 120))
+      if (t > 0) {
+        bg = mix(bg, '#f1ede4', t)
+        fg = mix(fg, '#0e0e0c', t)
       }
     }
     root.style.setProperty('--bg', bg)
@@ -593,19 +602,9 @@ function etapes(root, mob, colorAt) {
   void mob
 }
 
-/* ---------- 7. l'avis : la phrase s'allume ---------- */
+/* ---------- 7. les avis : la note arrive, le texte reste lisible d'un coup ---------- */
 function avis(root) {
-  const sec = $('.lr-avis', root),
-    q = $('.lr-q', sec)
-  const words = split(q)
-  G.set(words, { opacity: 0.14 })
-  G.to(words, {
-    opacity: 1,
-    ease: 'none',
-    stagger: 0.1,
-    scrollTrigger: { trigger: q, start: 'top 75%', end: 'bottom 45%', scrub: true },
-  })
-  const score = $('.lr-score', sec)
+  const score = $('.lr-score', $('.lr-avis', root))
   G.set(score, { opacity: 0, scale: 0.6 })
   onView(score, () => G.to(score, { opacity: 1, scale: 1, duration: 0.9, ease: 'back.out(2)' }), 'top 80%')
 }

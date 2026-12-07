@@ -68,7 +68,8 @@ function lire(el) {
     return { mode: 'label', t, txt }
   }
   // seuls les boutons (pas les liens dans le texte) sont attirés par la souris
-  const aimant = getComputedStyle(t).display !== 'inline' && r.width < 420 && r.height < 120
+  const aimant =
+    !t.matches('.lr-link') && getComputedStyle(t).display !== 'inline' && r.width < 420 && r.height < 120
   return { mode: 'link', t, aimant }
 }
 

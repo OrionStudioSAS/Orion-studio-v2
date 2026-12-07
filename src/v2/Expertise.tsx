@@ -23,7 +23,7 @@ function Page({ id, mobile }: { id: ServiceId; mobile: boolean }) {
   const CH: Chapter[] = [
     { id: 'ov', name, time: '', bg: '#08102a', fg: '#f4f4f1' },
     { id: 'al', name: `${name} ?`, time: '', bg: '#f1ede4', fg: '#0e0e0c' },
-    { id: 'tt', name: 'Réalisations', time: '', bg: '#f2c230', fg: '#0e0e0c' },
+    { id: 'tt', name: 'Réalisations', time: '', bg: '#08102a', fg: '#f4f4f1' },
     { id: 'faq', name: 'Questions', time: '', bg: '#f1ede4', fg: '#0e0e0c' },
     { id: 'fin', name: 'À vous', time: '', bg: '#08102a', fg: '#f4f4f1' },
   ]

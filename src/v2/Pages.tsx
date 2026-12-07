@@ -146,7 +146,6 @@ function RealisationsPage({ mobile }: { mobile: boolean }) {
             return (
               <Link to={p.to} className="lr-card lr-card-p" key={k}>
                 <span className="lr-card-m">
-                  <img src={p.pixel} alt="" loading="lazy" />
                   <img className="lr-card-s" src={p.real} alt="" loading="lazy" />
                 </span>
                 <span className="lr-card-k">{p.tag}</span>

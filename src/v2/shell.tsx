@@ -105,7 +105,7 @@ export function Projets({
                   <i />
                   <i />
                 </span>
-                <canvas className="lr-px" data-src={p.real} />
+                <img className="lr-pj-img" src={p.real} alt="" loading="lazy" />
               </Link>
             </article>
           ))}
@@ -154,7 +154,7 @@ export function Toutes({ ch, fan, k = 'Nos réalisations' }: { ch: number; fan: 
             <span className="serif">nos projets.</span>
           </h2>
           <p>{REALISATIONS.length} projets en ligne : golf, e-commerce, start-up, associations, artisans…</p>
-          <Link to="/realisations" className="lr-btn lr-btn-ink">
+          <Link to="/realisations" className="lr-btn">
             Toutes les réalisations <Arrow />
           </Link>
         </div>
@@ -236,63 +236,77 @@ export function Etapes({
   )
 }
 
-/** 7. L'avis : la phrase s'allume au fil du défilement. */
+/** 7. Les avis : un à la fois, des flèches pour passer de l'un à l'autre. */
 export function Avis({ ch }: { ch: number }) {
-  const r = REVIEWS.find((x) => x.quote)!
+  const list = REVIEWS.filter((x) => x.quote)
+  const n = list.length
   return (
     <section className="lr-ch lr-avis" data-ch={ch}>
       <div className="lr-avis-in">
-        <div className="lr-avis-txt">
+        <div className="lr-avis-head">
           <div className="lr-score">
             <b>5,0</b>
             <span className="lr-score-s">★★★★★</span>
             <span>Note Google</span>
           </div>
-          <blockquote className="lr-q">« {r.quote} »</blockquote>
-          <div className="lr-by">
-            <span className="lr-by-l">
-              <img src={r.logo} alt="" />
+          <div className="lr-av-nav">
+            <span className="lr-av-count" aria-live="polite">
+              <b>01</b> / {String(n).padStart(2, '0')}
             </span>
-            <div>
-              <b>{r.author}</b>
-              <span>{r.name}</span>
-            </div>
-            <Link to={r.to} className="lr-link">
-              Voir le projet <Arrow />
-            </Link>
+            <button type="button" className="lr-av-btn" data-dir="-1" aria-label="Avis précédent" disabled={n < 2}>
+              <i aria-hidden="true">←</i>
+            </button>
+            <button type="button" className="lr-av-btn" data-dir="1" aria-label="Avis suivant" disabled={n < 2}>
+              <i aria-hidden="true">→</i>
+            </button>
           </div>
         </div>
-        {/* la vidéo de l'avis, comme sur l'accueil : elle se lance au clic (ou annonce qu'elle arrive) */}
-        <div className="lr-avis-v avs-row">
-          <button
-            type="button"
-            className="avs-c"
-            data-src={r.video}
-            data-name={r.name}
-            data-logo={r.logo}
-            aria-label={`Témoignage vidéo de ${r.name}`}
-          >
-            <img className="avs-poster" src={r.poster} alt="" />
-            <span className="avs-veil" />
-            <span className="avs-bars">
-              <i />
-            </span>
-            <span className="avs-top">
-              <span className="avs-av">
-                <img src={r.logo} alt="" />
-              </span>
-              <span className="avs-who">
-                <b>{r.author}</b>
-                <em>{r.short}</em>
-              </span>
-            </span>
-            <span className="avs-play">
-              <svg viewBox="0 0 7 8" width="14" height="16" shapeRendering="crispEdges" aria-hidden="true">
-                <path fill="currentColor" d="M0 0h2v1h2v1h2v1h1v2H6v1H4v1H2v1H0z" />
-              </svg>
-            </span>
-            <span className="avs-bot">{!r.video && <span className="avs-soon">Vidéo à venir</span>}</span>
-          </button>
+        <div className="lr-av-track">
+          {list.map((r, i) => (
+            <article
+              className={i === 0 ? 'lr-av-slide on' : 'lr-av-slide'}
+              aria-hidden={i === 0 ? undefined : true}
+              aria-label={`Avis ${i + 1} sur ${n}`}
+              key={r.name}
+            >
+              <blockquote className="lr-q">« {r.quote} »</blockquote>
+              <div className="lr-av-foot">
+                {/* la vidéo de l'avis, comme sur l'accueil : elle se lance au clic (ou annonce qu'elle arrive) */}
+                <div className="lr-avis-v avs-row">
+                  <button
+                    type="button"
+                    className="avs-c"
+                    data-src={r.video}
+                    data-name={r.name}
+                    data-logo={r.logo}
+                    aria-label={`Témoignage vidéo de ${r.name}`}
+                    tabIndex={i === 0 ? undefined : -1}
+                  >
+                    <img className="avs-poster" src={r.poster} alt="" />
+                    <span className="avs-veil" />
+                    <span className="avs-play">
+                      <svg viewBox="0 0 7 8" width="14" height="16" shapeRendering="crispEdges" aria-hidden="true">
+                        <path fill="currentColor" d="M0 0h2v1h2v1h2v1h1v2H6v1H4v1H2v1H0z" />
+                      </svg>
+                    </span>
+                    <span className="avs-bot">{!r.video && <span className="avs-soon">Vidéo à venir</span>}</span>
+                  </button>
+                </div>
+                <div className="lr-by">
+                  <span className="lr-by-l">
+                    <img src={r.logo} alt="" />
+                  </span>
+                  <div>
+                    <b>{r.author}</b>
+                    <span>{r.name}</span>
+                  </div>
+                  <Link to={r.to} className="lr-link" tabIndex={i === 0 ? undefined : -1}>
+                    Voir le projet <Arrow />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -402,117 +416,73 @@ export function Menu() {
 // le studio, sans les réalisations ni les ressources
 const FT_STUDIO = STUDIO.filter((l) => l.to !== '/realisations' && l.to !== '/ressources')
 
-const Col = ({ k, links }: { k: string; links: L[] }) => (
-  <div className="lr-ft-c">
+const Col = ({ k, links, wide }: { k: string; links: L[]; wide?: boolean }) => (
+  <div className={wide ? 'lr-ft-c wide' : 'lr-ft-c'}>
     <span className="lr-ft-k">{k}</span>
-    {links.map((l) => (
-      <Link to={l.to} key={l.to + l.t}>
-        {l.t}
-      </Link>
-    ))}
+    <div className="lr-ft-ls">
+      {links.map((l) => (
+        <Link to={l.to} key={l.to + l.t}>
+          {l.t}
+        </Link>
+      ))}
+    </div>
   </div>
 )
 
-/** Le pied de page : nos coordonnées, les pages principales, et le ciel d'Orio pour finir. */
-export function Pied({ mobile }: { mobile: boolean }) {
+/** Le pied de page : le studio et ses coordonnées, toutes les pages, et la signature en grand. */
+export function Pied(_: { mobile: boolean }) {
   return (
     <footer className="lr-ft">
-      <div className="lr-ft-top">
-        <div className="lr-ft-hi">
-          <span className="lr-k">Une question, un projet ?</span>
-          <a href="mailto:hello@orion-studio.io" className="lr-ft-mail">
-            hello@orion-studio.io
-          </a>
-          <p>
-            Studio de design et de développement web basé à Paris. Sites sur-mesure, e-commerce, applications
-            et visibilité, partout en France en visio.
-          </p>
-        </div>
-        <div className="lr-ft-cards">
-          <a
-            className="lr-ft-card"
-            href="https://www.google.com/maps/search/?api=1&query=60%20rue%20Fran%C3%A7ois%20Ier%2075008%20Paris"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <b>Paris</b>
-            <span>60 rue François Ier, 75008</span>
-            <i>
-              Itinéraire <Arrow />
-            </i>
-          </a>
-          <a className="lr-ft-card" data-go="cta">
-            <b>Un appel ?</b>
-            <span>30 minutes avec Julien ou Théo</span>
-            <i>
-              Réserver un créneau <Arrow />
-            </i>
-          </a>
-          <a className="lr-ft-card" data-go="cta">
-            <b>Un projet ?</b>
-            <span>Analyse et maquette offertes</span>
-            <i>
-              Démarrer un projet <Arrow />
-            </i>
+      <div className="lr-ft-main">
+        <div className="lr-ft-id">
+          <Link to="/" className="lr-ft-logo">
+            <img className="pxsvg" src="/px/omark-214dbacb.svg" alt="" width={22} height={22} />
+            Orion Studio
+          </Link>
+          <p>Studio de design et de développement web à Paris. Sites, e-commerce, applications et visibilité.</p>
+          <ul className="lr-ft-ct">
+            <li>
+              <span>Écrire</span>
+              <a href="mailto:hello@orion-studio.io">hello@orion-studio.io</a>
+            </li>
+            <li>
+              <span>Passer</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=60%20rue%20Fran%C3%A7ois%20Ier%2075008%20Paris"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                60 rue François Ier, 75008 Paris
+              </a>
+            </li>
+            <li>
+              <span>Appeler</span>
+              <a data-go="cta">30 minutes avec Julien ou Théo</a>
+            </li>
+          </ul>
+          <a className="lr-btn" data-go="cta">
+            Démarrer un projet <Arrow />
           </a>
         </div>
+        <nav className="lr-ft-grid" aria-label="Plan du site">
+          <Col k="Expertises" links={EXPERTISES} wide />
+          <Col k="Pour qui ?" links={PROFILS} />
+          <Col k="Près de chez vous" links={VILLES} />
+          <Col k="Le studio" links={FT_STUDIO} />
+        </nav>
       </div>
-      <nav className="lr-ft-grid" aria-label="Plan du site">
-        <Col k="Expertises" links={EXPERTISES} />
-        <Col k="Pour qui ?" links={PROFILS} />
-        <Col k="Près de chez vous" links={VILLES} />
-        <Col k="Le studio" links={FT_STUDIO} />
-      </nav>
-      {/* le ciel du site, avec Orio et Bételgeuse : la nuit se referme */}
-      <div className="lr-ft-sky">
-        {mobile ? (
-          <div className="hm-layer">
-            <img src="/images/bf5a322d7f4ded.png" alt="Le ciel et la constellation d’Orion, en pixels" />
-            <img
-              className="pxsvg bigword"
-              src="/px/bigword-a5329b0d.svg"
-              alt=""
-              width={416}
-              height={40}
-              style={{ left: '-13px', top: '132px', opacity: '0.16' }}
-            />
-            <i className="betel" style={{ left: '193px', top: '88px' }} />
-            <span className="orio" style={{ left: '91px', top: '34px' }} title="Orio et Bételgeuse">
-              <span className="orio-in">
-                <img className="pxsvg" src="/px/art-c8610941.svg" alt="" width={88} height={92} />
-              </span>
-            </span>
-          </div>
-        ) : (
-          <div className="hm-layer">
-            <img src="/images/926133384353c5.png" alt="Le ciel et la constellation d’Orion, en pixels" />
-            <img
-              className="pxsvg bigword"
-              src="/px/bigword-b79decb3.svg"
-              alt=""
-              width={1530}
-              height={147}
-              style={{ left: '-45px', top: '158px', opacity: '0.16' }}
-            />
-            <i className="betel" style={{ left: '746px', top: '78px' }} />
-            <span className="orio" style={{ left: '588px', top: '62px' }} title="Orio et Bételgeuse">
-              <span className="orio-in">
-                <img className="pxsvg" src="/px/art-7159fa31.svg" alt="" width={132} height={138} />
-              </span>
-            </span>
-          </div>
-        )}
-        <div className="lr-ft-legal">
-          <span>© 2026 Orion Studio SAS — RCS 938 775 368</span>
-          <div>
-            <Link to="/mentions-legales">Mentions légales</Link>
-            <Link to="/confidentialite">Confidentialité</Link>
-            <Link to="/">L’accueil classique</Link>
-            <button type="button" className="lr-top">
-              Remonter au ciel <i aria-hidden="true">↑</i>
-            </button>
-          </div>
+      <div className="lr-ft-word" aria-hidden="true">
+        Orion Studio
+      </div>
+      <div className="lr-ft-legal">
+        <span>© 2026 Orion Studio SAS · RCS 938 775 368</span>
+        <div>
+          <Link to="/mentions-legales">Mentions légales</Link>
+          <Link to="/confidentialite">Confidentialité</Link>
         </div>
+        <button type="button" className="lr-top">
+          Haut de page <i aria-hidden="true">↑</i>
+        </button>
       </div>
     </footer>
   )

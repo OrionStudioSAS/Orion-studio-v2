@@ -14,7 +14,7 @@ const CHAPTERS: Chapter[] = [
   { id: 'ov', name: 'L’atelier ouvre', time: '08:00', bg: '#08102a', fg: '#f4f4f1' },
   { id: 'al', name: 'Un site vitrine ?', time: '09:30', bg: '#f1ede4', fg: '#0e0e0c' },
   { id: 'bd', name: 'Ce qu’il y a dedans', time: '11:00', bg: '#ff4d1a', fg: '#0e0e0c' },
-  { id: 'tt', name: 'Réalisations', time: '21:00', bg: '#f2c230', fg: '#0e0e0c' },
+  { id: 'tt', name: 'Réalisations', time: '21:00', bg: '#08102a', fg: '#f4f4f1' },
   { id: 'faq', name: 'Questions', time: '22:00', bg: '#f1ede4', fg: '#0e0e0c' },
   { id: 'fin', name: 'À vous', time: '22:40', bg: '#08102a', fg: '#f4f4f1' },
 ]

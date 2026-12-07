@@ -507,15 +507,9 @@
   border-radius: 0;
 }
 .lr-card-m .lr-card-s {
-  position: absolute;
-  inset: 0;
+  display: block;
   object-position: top;
   image-rendering: auto;
-  opacity: 0;
-  transition: opacity 0.5s;
-}
-.lr-card-p:hover .lr-card-s {
-  opacity: 1;
 }
 .lr-card-p b {
   font-size: 28px;
@@ -589,3 +583,9 @@
   padding: 20px 20px 96px;
   font-size: 16px;
 }
+
+/* mobile : dans l'ouverture des pages, l'image passe sous le texte, l'invite à défiler la couvrirait */
+.lr-m .lr-ov .lr-scroll {
+  display: none;
+}
+.lr-tt-t .lr-btn { gap: 10px; }

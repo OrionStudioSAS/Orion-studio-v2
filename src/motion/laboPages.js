@@ -23,6 +23,7 @@ const scrub = (sec, update) => {
 
 /** Ce qui doit marcher même sans animation : les questions s'ouvrent et se ferment. */
 export function blocksUI(root, animated) {
+  $$('.lr-avis', root).forEach((sec) => carrousel(sec, animated))
   $$('.lr-fq', root).forEach((q) => {
     const btn = $('.lr-fq-q', q),
       a = $('.lr-fq-a', q)
@@ -50,6 +51,55 @@ export function blocksUI(root, animated) {
       setTimeout(() => ST.refresh(), open ? 600 : 450)
     })
   })
+}
+
+/** Les avis : les flèches (et le glissé du doigt) passent d'un avis à l'autre, en boucle. */
+function carrousel(sec, animated) {
+  const slides = $$('.lr-av-slide', sec),
+    btns = $$('.lr-av-btn', sec),
+    num = $('.lr-av-count b', sec),
+    n = slides.length
+  if (n < 2) return
+  let cur = 0
+  const go = (to, dir) => {
+    const next = (to + n) % n
+    if (next === cur) return
+    const a = slides[cur],
+      b = slides[next]
+    a.classList.remove('on')
+    a.setAttribute('aria-hidden', 'true')
+    b.classList.add('on')
+    b.removeAttribute('aria-hidden')
+    $$('a, button', a).forEach((el) => (el.tabIndex = -1))
+    $$('a, button', b).forEach((el) => el.removeAttribute('tabindex'))
+    if (animated) {
+      G.fromTo(b, { x: dir * 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out', overwrite: true })
+      G.to(a, { x: dir * -40, opacity: 0, duration: 0.3, ease: 'power2.in', overwrite: true })
+    }
+    cur = next
+    num.textContent = String(cur + 1).padStart(2, '0')
+  }
+  btns.forEach((b) => b.addEventListener('click', () => go(cur + +b.dataset.dir, +b.dataset.dir)))
+  sec.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') go(cur - 1, -1)
+    if (e.key === 'ArrowRight') go(cur + 1, 1)
+  })
+  // sur mobile : un glissé horizontal franc change d'avis
+  const track = $('.lr-av-track', sec)
+  let x0 = null,
+    y0 = 0
+  track.addEventListener('touchstart', (e) => ((x0 = e.touches[0].clientX), (y0 = e.touches[0].clientY)), { passive: true })
+  track.addEventListener(
+    'touchend',
+    (e) => {
+      if (x0 === null) return
+      const dx = e.changedTouches[0].clientX - x0,
+        dy = e.changedTouches[0].clientY - y0
+      x0 = null
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1)
+    },
+    { passive: true },
+  )
 }
 
 export function blocks(root, mob, colorAt, pix) {

@@ -46,10 +46,6 @@
 }
 .lr-link i {
   font-style: normal;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.lr-link:hover i {
-  transform: translateX(4px);
 }
 
 /* ---------- la barre du haut et le fil ---------- */
@@ -921,10 +917,13 @@
   border-radius: 50%;
   background: #3a3a36;
 }
-.lr-pj-dev canvas {
+.lr-pj-dev canvas,
+.lr-pj-img {
   display: block;
   width: 100%;
   aspect-ratio: 1280 / 800;
+  object-fit: cover;
+  object-position: top;
 }
 .lr-pj-names {
   position: absolute;
@@ -1179,9 +1178,20 @@
   image-rendering: pixelated;
 }
 
-/* ---------- 7. l'avis ---------- */
+/* ---------- 7. les avis : un à la fois, des flèches ---------- */
 .lr-avis-in {
-  padding: 220px 120px 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 56px;
+  min-height: var(--zvh, 100vh);
+  padding: 140px 120px 120px;
+}
+.lr-avis-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
 }
 .lr-score {
   display: flex;
@@ -1200,18 +1210,101 @@
   letter-spacing: 2px;
   color: var(--acc);
 }
+.lr-av-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lr-av-count {
+  margin-right: 12px;
+  font: 400 13px/1 'Geist Mono';
+  opacity: 0.6;
+}
+.lr-av-count b {
+  font-weight: 400;
+  opacity: 1;
+}
+.lr-av-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: 400 20px/1 'Geist';
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.lr-av-btn i {
+  font-style: normal;
+}
+.lr-av-btn:hover:not(:disabled) {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: #fff;
+}
+.lr-av-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+/* les avis se superposent : le bloc prend la hauteur du plus long, rien ne saute */
+.lr-av-track {
+  display: grid;
+}
+.lr-av-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  align-items: center;
+  gap: 90px;
+  visibility: hidden;
+  opacity: 0;
+}
+.lr-av-slide.on {
+  visibility: visible;
+  opacity: 1;
+}
+.lr-av-slide > .lr-av-foot > .lr-by {
+  align-self: start;
+}
+.lr-av-slide {
+  row-gap: 48px;
+}
+.lr-av-slide > .lr-q {
+  align-self: end;
+}
 .lr-q {
-  margin: 56px 0 64px;
-  font: 500 58px/1.12 'Geist';
-  letter-spacing: -0.035em;
+  margin: 0;
+  font: 500 46px/1.15 'Geist';
+  letter-spacing: -0.03em;
+}
+.lr-av-foot {
+  display: contents;
+}
+.lr-avis-v.avs-row {
+  display: block;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.lr-avis-v .avs-c {
+  width: 260px;
 }
 .lr-by {
   display: flex;
   align-items: center;
   gap: 16px;
+  grid-column: 1;
 }
 .lr-by-l {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 56px;
@@ -1235,6 +1328,89 @@
 }
 .lr-by .lr-link {
   margin-left: auto;
+}
+
+/* mobile : tout l'avis tient dans l'écran, la vidéo en vignette à côté de l'auteur */
+.lr-m .lr-avis-in {
+  gap: 28px;
+  padding: 110px 21px 48px;
+  min-height: 100svh;
+}
+.lr-m .lr-avis-head {
+  align-items: center;
+}
+.lr-m .lr-score {
+  gap: 8px;
+  font-size: 10px;
+}
+.lr-m .lr-score b {
+  font-size: 52px;
+}
+.lr-m .lr-score-s {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.lr-m .lr-score span:last-child {
+  display: none;
+}
+.lr-m .lr-av-nav {
+  gap: 8px;
+}
+.lr-m .lr-av-count {
+  margin-right: 4px;
+  font-size: 11px;
+}
+.lr-m .lr-av-btn {
+  width: 44px;
+  height: 44px;
+  font-size: 17px;
+}
+.lr-m .lr-av-slide {
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+.lr-m .lr-q {
+  font-size: 23px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+.lr-m .lr-av-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.lr-m .lr-avis-v.avs-row {
+  flex: none;
+}
+.lr-m .lr-avis-v .avs-c {
+  width: 104px;
+  border-radius: 12px;
+}
+.lr-m .lr-avis-v .avs-play {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 10px;
+}
+.lr-m .lr-avis-v .avs-soon {
+  font-size: 9px;
+}
+.lr-m .lr-by {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.lr-m .lr-by-l {
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+}
+.lr-m .lr-by b {
+  font-size: 16px;
+}
+.lr-m .lr-by .lr-link {
+  margin: 4px 0 0;
+  font-size: 14px;
 }
 
 /* ---------- 8. la nuit revient ---------- */
@@ -1478,22 +1654,6 @@
 .lr-m .lr-flag {
   height: 36px;
   margin-top: -36px;
-}
-.lr-m .lr-avis-in {
-  padding: 130px 21px 120px;
-}
-.lr-m .lr-score b {
-  font-size: 72px;
-}
-.lr-m .lr-q {
-  margin: 36px 0 40px;
-  font-size: 28px;
-}
-.lr-m .lr-by {
-  flex-wrap: wrap;
-}
-.lr-m .lr-by .lr-link {
-  margin: 8px 0 0 72px;
 }
 .lr-m .lr-fin-in {
   padding: 120px 21px;
@@ -1793,43 +1953,7 @@
   image-rendering: pixelated;
 }
 
-/* ---------- le pied de page ---------- */
-.lr-ft {
-  --fg: #f4f4f1;
-  position: relative;
-  background: #0e0e0c;
-  color: var(--fg);
-}
-.lr-ft-top {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  align-items: end;
-  gap: 80px;
-  padding: 110px 120px 72px;
-}
-.lr-ft-mail {
-  display: inline-block;
-  margin-top: 20px;
-  padding-bottom: 8px;
-  background: linear-gradient(var(--acc), var(--acc)) 0 100% / 0% 3px no-repeat;
-  font: 600 50px/1 'Geist';
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-  color: inherit;
-  transition:
-    background-size 0.6s cubic-bezier(0.7, 0, 0.2, 1),
-    color 0.3s;
-}
-.lr-ft-mail:hover {
-  background-size: 100% 3px;
-  color: var(--acc);
-}
-.lr-ft-hi p {
-  max-width: 470px;
-  margin-top: 26px;
-  font: 400 16px/1.55 'Geist';
-  opacity: 0.7;
-}
+/* les cartes de coordonnées (pages villes) */
 .lr-ft-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1867,108 +1991,176 @@
   font-style: normal;
   color: var(--acc);
 }
-/* le plan du site : cinq colonnes, tout est lisible d'un coup d'œil */
-.lr-ft-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr;
-  gap: 40px;
-  padding: 64px 120px 84px;
-  border-top: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
-}
-.lr-ft-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-.lr-ft-c {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.lr-ft-k {
-  margin-bottom: 14px;
-  font: 400 11px/1 'Geist Mono';
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--acc);
-}
-.lr-ft-c a {
-  padding: 5px 0;
-  font: 400 15px/1.3 'Geist';
-  color: inherit;
-  opacity: 0.72;
-  transition:
-    opacity 0.25s,
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.lr-ft-c a:hover {
-  opacity: 1;
-  transform: translateX(5px);
-}
-/* le ciel d'Orio, comme sur le reste du site */
-.lr-ft-sky {
+
+/* ---------- le pied de page : clair, net, la signature en grand ---------- */
+.lr-ft {
+  --fg: #0e0e0c;
   position: relative;
-  height: 400px;
   overflow: hidden;
+  background: #f1ede4;
+  color: var(--fg);
 }
-.lr-ft-sky::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  z-index: 1;
-  height: 90px;
-  background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 0%, transparent));
-  pointer-events: none;
+.lr-ft-main {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 90px;
+  padding: 120px 120px 90px;
 }
-.lr-ft-sky .hm-layer img:where(:not(.pxsvg)) {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: block;
-  width: 1440px;
-  height: 400px;
-}
-.lr-ft-sky:hover .bigword {
-  opacity: 0.24 !important;
-}
-.lr-ft-legal {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 24px;
-  z-index: 4;
-  display: flex;
+.lr-ft-logo {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 14px 18px;
-  border: 1px solid rgba(244, 244, 241, 0.12);
-  border-radius: 10px;
-  background: rgba(14, 14, 12, 0.78);
-  font: 400 12px/1 'Geist Mono';
-  letter-spacing: 0.02em;
-  color: rgba(244, 244, 241, 0.6);
+  gap: 12px;
+  font: 600 15px/1 'Geist';
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
 }
-.lr-ft-legal div {
-  display: flex;
-  gap: 24px;
+.lr-ft-id p {
+  margin: 26px 0 36px;
+  font: 400 18px/1.5 'Geist';
+  opacity: 0.75;
 }
-.lr-ft-legal a,
-.lr-top {
+.lr-ft-ct {
+  margin: 0 0 40px;
   padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
+  list-style: none;
+  border-top: 1px solid rgba(14, 14, 12, 0.14);
+}
+.lr-ft-ct li {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(14, 14, 12, 0.14);
+}
+.lr-ft-ct span {
+  font: 400 12px/1 'Geist Mono';
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.5;
+}
+.lr-ft-ct a {
+  font: 500 16px/1.35 'Geist';
   color: inherit;
   cursor: pointer;
   transition: color 0.25s;
 }
+.lr-ft-ct a:hover {
+  color: var(--acc);
+}
+.lr-ft-id .lr-btn {
+  gap: 10px;
+}
+.lr-ft-grid {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: space-between;
+  gap: 32px;
+}
+.lr-ft-k {
+  display: block;
+  white-space: nowrap;
+  margin-bottom: 22px;
+  font: 400 12px/1 'Geist Mono';
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--acc);
+}
+.lr-ft-ls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lr-ft-ls a {
+  font: 400 16px/1.3 'Geist';
+  color: inherit;
+  transition: color 0.25s;
+}
+.lr-ft-ls a:hover {
+  color: var(--acc);
+}
+/* la signature : le nom du studio sur toute la largeur, coupé par le bas de la page */
+.lr-ft-word {
+  padding: 0 52px;
+  font: 600 17.8vw/0.78 'Geist';
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  color: var(--acc);
+  user-select: none;
+}
+.lr-ft-legal {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 26px 120px 30px;
+  border-top: 1px solid rgba(14, 14, 12, 0.14);
+  font: 400 12px/1.4 'Geist Mono';
+}
+.lr-ft-legal div {
+  display: flex;
+  gap: 28px;
+  margin-right: auto;
+}
+.lr-ft-legal a,
+.lr-ft-legal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
 .lr-ft-legal a:hover,
-.lr-top:hover {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.lr-ft-legal button:hover {
+  opacity: 1;
+}
+.lr-m .lr-ft-main {
+  grid-template-columns: 1fr;
+  gap: 56px;
+  padding: 80px 21px 60px;
+}
+.lr-m .lr-ft-id p {
+  margin: 20px 0 28px;
+  font-size: 16px;
+}
+.lr-m .lr-ft-ct li {
+  grid-template-columns: 76px 1fr;
+  padding: 14px 0;
+}
+.lr-m .lr-ft-ct a {
+  font-size: 15px;
+}
+.lr-m .lr-ft-grid {
+  grid-template-columns: 1fr 1fr;
+  justify-content: stretch;
+  gap: 44px 20px;
+}
+.lr-m .lr-ft-c.wide .lr-ft-ls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+.lr-m .lr-ft-c.wide {
+  grid-column: 1 / -1;
+}
+.lr-m .lr-ft-ls a {
+  font-size: 15px;
+}
+.lr-m .lr-ft-word {
+  padding: 0 12px;
+}
+.lr-m .lr-ft-legal {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 21px 34px;
+  font-size: 11px;
+}
+.lr-m .lr-ft-legal div {
+  flex-wrap: wrap;
+  gap: 10px 20px;
 }
 .lr-top i {
   display: inline-block;
@@ -2097,52 +2289,6 @@
   top: -44px;
 }
 
-.lr-m .lr-ft-top {
-  grid-template-columns: 1fr;
-  gap: 36px;
-  padding: 80px 21px 50px;
-}
-.lr-m .lr-ft-mail {
-  font-size: 27px;
-}
-.lr-m .lr-ft-hi p {
-  font-size: 15px;
-}
-.lr-m .lr-ft-cards {
-  grid-template-columns: 1fr;
-}
-.lr-m .lr-ft-grid {
-  grid-template-columns: 1fr 1fr;
-  gap: 36px 20px;
-  padding: 50px 21px 60px;
-}
-.lr-m .lr-ft-stack {
-  gap: 36px;
-}
-.lr-m .lr-ft-c a {
-  font-size: 14px;
-}
-.lr-m .lr-ft-sky {
-  height: 330px;
-}
-.lr-m .lr-ft-sky .hm-layer img:where(:not(.pxsvg)) {
-  width: 390px;
-  height: 330px;
-}
-.lr-m .lr-ft-legal {
-  left: 21px;
-  right: 21px;
-  bottom: 30px;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  font-size: 11px;
-}
-.lr-m .lr-ft-legal div {
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
 
 /* la dernière carte des réalisations : toutes les autres, en éventail */
 .lr-pj-all {
@@ -2212,33 +2358,6 @@
   opacity: 0;
 }
 
-/* l'avis : la phrase à gauche, la vidéo à droite */
-.lr-avis-in {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  align-items: center;
-  gap: 90px;
-}
-.lr-avis-in .lr-q {
-  font-size: 50px;
-}
-.lr-avis-v.avs-row {
-  display: block;
-}
-.lr-avis-v .avs-c {
-  width: 300px;
-}
-.lr-m .lr-avis-in {
-  grid-template-columns: 1fr;
-  gap: 44px;
-}
-.lr-m .lr-avis-in .lr-q {
-  font-size: 27px;
-}
-.lr-m .lr-avis-v .avs-c {
-  width: 230px;
-  margin: 0 auto;
-}
 .lr-m .lr-pj-fan {
   order: -1;
   width: 348px;
