@@ -65,6 +65,7 @@ function Page({ view, mobile }: { view: string; mobile: boolean }) {
         img={p.img}
         alt={p.alt}
         capt={p.capt.replace(/\.?$/, '.')}
+        sub={p.sub}
       />
       <Pile
         ch={1}

@@ -21,6 +21,8 @@ export type Profil = {
   img: string
   alt: string
   capt: string
+  /** la seconde ligne de la bannière, en couleur */
+  sub?: string
   ocs: { t: string; d: string }[]
   cells: Cell[]
   cas: Cas | null
@@ -876,7 +878,8 @@ export const PROFILS: Record<string, Profil> = {
     lead: 'Artisans, cabinets, commerces, entreprises de services : un site professionnel, rapide et bien référencé, que vous mettez à jour vous-même, sans y passer vos soirées.',
     img: '/images/39a74e2967868d.png',
     alt: 'Un atelier de menuiserie ouvert sur une rue de village, en pixel art',
-    capt: 'L’atelier ouvre ses portes, 8 h',
+    capt: 'Un bon artisan se recommande.',
+    sub: 'Un bon site aussi.',
     ocs: [
       {
         t: 'Plus de demandes qualifiées',
@@ -1012,7 +1015,8 @@ export const PROFILS: Record<string, Profil> = {
     lead: 'Consultants, coachs, créatifs, artisans, professions libérales : une présence professionnelle, claire et bien référencée, lancée rapidement avec un budget maîtrisé.',
     img: '/images/83e4db5f4a715d.png',
     alt: 'Un bureau lumineux ouvert sur la mer, en pixel art',
-    capt: 'Le bureau face à la mer, 16 h',
+    capt: 'Vous êtes seul à bord.',
+    sub: 'Votre site travaille avec vous.',
     ocs: [
       {
         t: 'En ligne rapidement',
@@ -1155,7 +1159,8 @@ export const PROFILS: Record<string, Profil> = {
     lead: 'Création et refonte de boutiques Shopify, fiches produits qui convertissent, intégrations logistiques et marketing : on construit la boutique, et les outils pour la faire grandir.',
     img: '/images/20caaf15c9d1a8.png',
     alt: 'Un atelier d’expédition avec des colis prêts à partir, en pixel art',
-    capt: 'L’atelier d’expédition, 10 h',
+    capt: 'Chaque colis porte votre marque.',
+    sub: 'Votre boutique aussi.',
     ocs: [
       {
         t: 'Plus de ventes',
@@ -1430,7 +1435,8 @@ export const PROFILS: Record<string, Profil> = {
     lead: 'Nous concevons des sites internet sur mesure pour les golfs : une image premium, des réservations facilitées et des outils pensés pour les équipes comme pour les joueurs.',
     img: '/images/19687123837f56.png',
     alt: 'Parcours de golf en Provence au crépuscule, en pixel art',
-    capt: 'Green du 18, 19 h 10. Orion se lève',
+    capt: 'Orion se lève sur le green du 18.',
+    sub: 'Vos joueurs réservent déjà le prochain départ.',
     ocs: [
       {
         t: 'Sites internet',

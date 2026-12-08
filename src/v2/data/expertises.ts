@@ -70,8 +70,8 @@ export const EXPERTISES_HERO: Record<string, Hero> = {
     lead: 'Fiches produits claires, panier fluide, paiement sans friction : une boutique sur mesure que vous gérez vous-même. Elle est référencée sur Google et par les IA.',
     img: '/images/20caaf15c9d1a8.png',
     alt: '',
-    capt: 'Le rideau tombe à 19 h.',
-    sub: 'Votre boutique, elle, encaisse encore à minuit.',
+    capt: 'Le rideau tombe.',
+    sub: 'Votre boutique, elle, encaisse encore.',
     cta: {
       t: 'Et si votre site',
       serif: 'prenait les commandes à votre place ?',

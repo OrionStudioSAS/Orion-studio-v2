@@ -337,7 +337,7 @@ export function Avis({ ch }: { ch: number }) {
 export function Fin({
   ch,
   mobile,
-  k = '22:40 · la nuit revient',
+  k,
   title = 'Et votre site,',
   serif = 'il raconte quoi ?',
   p = 'On regarde votre site ensemble, gratuitement : analyse et maquette envoyées par e-mail sous quelques jours.',
@@ -358,7 +358,7 @@ export function Fin({
         loading="lazy"
       />
       <div className="lr-fin-in">
-        <span className="lr-k">{k}</span>
+        {k && <span className="lr-k">{k}</span>}
         <h2 className="lr-fin-h">
           {title}
           <span className="serif">{serif}</span>

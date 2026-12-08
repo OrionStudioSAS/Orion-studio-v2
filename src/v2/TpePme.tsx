@@ -195,8 +195,8 @@ export function TpePme({ mobile = false }: { mobile?: boolean }) {
         lead="Artisans, cabinets, commerces, entreprises de services : un site professionnel, rapide et bien référencé, que vous mettez à jour vous-même, sans y passer vos soirées."
         img="/images/39a74e2967868d.png"
         alt="Un atelier ouvert sur une rue de village, au matin, en pixel art"
-        capt="L’atelier ouvre ses portes, 8 h."
-        sub="Les demandes, elles, arrivent à toute heure."
+        capt="Un bon artisan se recommande."
+        sub="Un bon site aussi."
       />
       <Pile
         ch={1}
