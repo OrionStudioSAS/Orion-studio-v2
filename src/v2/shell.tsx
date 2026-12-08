@@ -253,10 +253,22 @@ export function Avis({ ch }: { ch: number }) {
             <span className="lr-av-count" aria-live="polite">
               <b>01</b> / {String(n).padStart(2, '0')}
             </span>
-            <button type="button" className="lr-av-btn" data-dir="-1" aria-label="Avis précédent" disabled={n < 2}>
+            <button
+              type="button"
+              className="lr-av-btn"
+              data-dir="-1"
+              aria-label="Avis précédent"
+              disabled={n < 2}
+            >
               <i aria-hidden="true">←</i>
             </button>
-            <button type="button" className="lr-av-btn" data-dir="1" aria-label="Avis suivant" disabled={n < 2}>
+            <button
+              type="button"
+              className="lr-av-btn"
+              data-dir="1"
+              aria-label="Avis suivant"
+              disabled={n < 2}
+            >
               <i aria-hidden="true">→</i>
             </button>
           </div>
@@ -285,11 +297,19 @@ export function Avis({ ch }: { ch: number }) {
                     <img className="avs-poster" src={r.poster} alt="" />
                     <span className="avs-veil" />
                     <span className="avs-play">
-                      <svg viewBox="0 0 7 8" width="14" height="16" shapeRendering="crispEdges" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 7 8"
+                        width="14"
+                        height="16"
+                        shapeRendering="crispEdges"
+                        aria-hidden="true"
+                      >
                         <path fill="currentColor" d="M0 0h2v1h2v1h2v1h1v2H6v1H4v1H2v1H0z" />
                       </svg>
                     </span>
-                    <span className="avs-bot">{!r.video && <span className="avs-soon">Vidéo à venir</span>}</span>
+                    <span className="avs-bot">
+                      {!r.video && <span className="avs-soon">Vidéo à venir</span>}
+                    </span>
                   </button>
                 </div>
                 <div className="lr-by">
@@ -429,24 +449,25 @@ const Col = ({ k, links, wide }: { k: string; links: L[]; wide?: boolean }) => (
   </div>
 )
 
-/** Le pied de page : le studio et ses coordonnées, toutes les pages, et la signature en grand. */
+/** Le pied de page : la nuit continue sous l'image de la fin, le plan du site sous les étoiles. */
 export function Pied(_: { mobile: boolean }) {
   return (
     <footer className="lr-ft">
+      <canvas className="lr-ft-sky" aria-hidden="true" />
       <div className="lr-ft-main">
         <div className="lr-ft-id">
           <Link to="/" className="lr-ft-logo">
             <img className="pxsvg" src="/px/omark-214dbacb.svg" alt="" width={22} height={22} />
             Orion Studio
           </Link>
-          <p>Studio de design et de développement web à Paris. Sites, e-commerce, applications et visibilité.</p>
+          <p>
+            Studio de design et de développement web à Paris. Sites, e-commerce, applications et visibilité.
+          </p>
+          <a href="mailto:hello@orion-studio.io" className="lr-ft-mail">
+            hello@orion-studio.io
+          </a>
           <ul className="lr-ft-ct">
             <li>
-              <span>Écrire</span>
-              <a href="mailto:hello@orion-studio.io">hello@orion-studio.io</a>
-            </li>
-            <li>
-              <span>Passer</span>
               <a
                 href="https://www.google.com/maps/search/?api=1&query=60%20rue%20Fran%C3%A7ois%20Ier%2075008%20Paris"
                 target="_blank"
@@ -455,14 +476,11 @@ export function Pied(_: { mobile: boolean }) {
                 60 rue François Ier, 75008 Paris
               </a>
             </li>
+            <li>Partout en France en visio</li>
             <li>
-              <span>Appeler</span>
-              <a data-go="cta">30 minutes avec Julien ou Théo</a>
+              <a data-go="cta">Réserver 30 minutes avec Julien ou Théo</a>
             </li>
           </ul>
-          <a className="lr-btn" data-go="cta">
-            Démarrer un projet <Arrow />
-          </a>
         </div>
         <nav className="lr-ft-grid" aria-label="Plan du site">
           <Col k="Expertises" links={EXPERTISES} wide />
@@ -470,9 +488,6 @@ export function Pied(_: { mobile: boolean }) {
           <Col k="Près de chez vous" links={VILLES} />
           <Col k="Le studio" links={FT_STUDIO} />
         </nav>
-      </div>
-      <div className="lr-ft-word" aria-hidden="true">
-        Orion Studio
       </div>
       <div className="lr-ft-legal">
         <span>© 2026 Orion Studio SAS · RCS 938 775 368</span>

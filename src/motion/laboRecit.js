@@ -104,6 +104,7 @@ function laboRecit(R, mob) {
   videoStories(root)
   const top = $('.lr-top', root)
   if (top) top.addEventListener('click', () => smoothTo(0))
+  pied(root)
 
   blocksUI(root, anim)
 
@@ -150,12 +151,12 @@ function laboRecit(R, mob) {
         fg = mix(fg, f2, t)
       }
     }
-    // le pied de page est clair : quand il passe sous la barre du haut, la barre prend ses couleurs
+    // le pied de page est la nuit : quand il passe sous la barre du haut, la barre prend ses couleurs
     if (foot) {
       const t = ease(clamp((120 - foot.getBoundingClientRect().top) / 120))
       if (t > 0) {
-        bg = mix(bg, '#f1ede4', t)
-        fg = mix(fg, '#0e0e0c', t)
+        bg = mix(bg, '#0e0e0c', t)
+        fg = mix(fg, '#f4f4f1', t)
       }
     }
     root.style.setProperty('--bg', bg)
@@ -626,6 +627,22 @@ function fin(root) {
       scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: true },
     },
   )
+}
+
+/* ---------- le pied de page : le ciel ne tourne que quand il est à l'écran ---------- */
+function pied(root) {
+  const canvas = $('.lr-ft .lr-ft-sky', root)
+  if (!canvas) return
+  const sky = starfield(canvas)
+  sky.start()
+  if (!anim) return
+  sky.stop()
+  ST.create({
+    trigger: canvas.parentElement,
+    start: 'top bottom',
+    end: 'bottom top',
+    onToggle: (s) => (s.isActive ? sky.start() : sky.stop()),
+  })
 }
 
 export { laboRecit }
