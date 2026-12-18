@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from './Link'
 import { PROJECTS } from '../components/services/servicesData'
 import type { Work } from './shell'
 import { Arrow, Avis, Etapes, Fin, Hud, Menu, Pied, Projets, STEPS, css } from './shell'
@@ -51,15 +51,8 @@ const WORK: Work[] = [
 // la dernière carte : toutes les réalisations, en éventail
 const FAN = [PROJECTS.chateau, PROJECTS.bocaux, PROJECTS.moulin, PROJECTS.osmose]
 
-// la constellation des métiers : la position de chaque étoile dans un ciel de 1000 × 600
+// la constellation des métiers : les sites, puis le référencement (ciel de 1000 × 600)
 const SERVICES = [
-  {
-    id: 'site-internet',
-    n: 'Site internet',
-    d: 'Le site qui travaille pour votre entreprise, ouvert jour et nuit.',
-    x: 90,
-    y: 420,
-  },
   {
     id: 'site-vitrine',
     n: 'Site vitrine',
@@ -88,48 +81,20 @@ const SERVICES = [
     x: 480,
     y: 120,
   },
-  {
-    id: 'developpement-applications',
-    n: 'Applications',
-    d: 'Des outils sur mesure, taillés pour votre métier.',
-    x: 560,
-    y: 260,
-  },
-  {
-    id: 'configurateur-3d',
-    n: 'Configurateur 3D',
-    d: 'Vos clients composent leur produit en 3D, avec le prix en direct.',
-    x: 520,
-    y: 430,
-  },
-  {
-    id: 'saas',
-    n: 'SaaS',
-    d: 'Votre logiciel en ligne, de la première version au lancement.',
-    x: 660,
-    y: 500,
-  },
-  {
-    id: 'automatisations',
-    n: 'Automatisations',
-    d: 'Vos tâches répétitives se font toutes seules.',
-    x: 720,
-    y: 340,
-  },
-  { id: 'seo', n: 'SEO', d: 'Être trouvé sur Google, au moment où on vous cherche.', x: 800, y: 190 },
+  { id: 'seo', n: 'SEO', d: 'Être trouvé sur Google, au moment où on vous cherche.', x: 640, y: 170 },
   {
     id: 'geo',
     n: 'GEO',
     d: 'Être cité par ChatGPT, Perplexity et les réponses IA de Google.',
-    x: 900,
+    x: 790,
     y: 90,
   },
   {
     id: 'sea',
     n: 'SEA',
     d: 'Des annonces qui rapportent des contacts, pas seulement des clics.',
-    x: 930,
-    y: 300,
+    x: 910,
+    y: 230,
   },
 ]
 
@@ -491,8 +456,8 @@ function Metiers() {
         <div className="lr-mt-t">
           <span className="lr-k">Nos métiers</span>
           <h2 className="lr-h2">
-            Douze métiers,
-            <span className="serif">une seule équipe.</span>
+            Créer votre site,
+            <span className="serif">puis le faire trouver.</span>
           </h2>
           <div className="lr-mt-cur">
             <div className="lr-mt-names">

@@ -14,7 +14,7 @@ export type Section = { t: string; b: Block[] }
 export type Article = {
   slug: string
   /** clé du filtre de la page Ressources */
-  k: 'guides' | 'methode' | 'seo' | 'golf' | 'auto' | 'shop'
+  k: 'guides' | 'methode' | 'seo' | 'golf' | 'auto' | 'shop' | '3d' | 'app'
   cat: string
   /** court libellé pour le fil d'Ariane */
   short: string

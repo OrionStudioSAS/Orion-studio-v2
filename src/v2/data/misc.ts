@@ -1,3 +1,5 @@
+import { CUR, IS_STUDIO } from '../../site'
+
 /** Le contenu de la FAQ et des pages légales, repris des pages d'origine. */
 type LBlock = string | { h3: string } | { ul: string[] }
 export type Legal = { title: string; lead: string; upd: string; secs: { t: string; b: LBlock[] }[] }
@@ -153,7 +155,7 @@ export const LEGAL: Record<'mentions' | 'confidentialite', Legal> = {
       {
         t: 'Éditeur du site',
         b: [
-          'Le site orion-studio.fr est édité par Orion Studio, société par actions simplifiée (SAS) au capital de [capital social à compléter].',
+          `Le site ${IS_STUDIO ? 'orion-studio.fr' : CUR.domain} est édité par Orion Studio, société par actions simplifiée (SAS) au capital de [capital social à compléter].`,
           'Siège social : 60 rue François Ier, 75008 Paris. RCS 938 775 368. Numéro de TVA intracommunautaire : [à compléter].',
           'Contact : hello@orion-studio.io.',
         ],

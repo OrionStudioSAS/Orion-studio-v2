@@ -13,11 +13,18 @@ import { EXPERTISES_HERO } from './data/expertises'
 // l'éventail : les projets cités par la page d'abord, puis les autres jusqu'à cinq
 const AUTRES: (keyof typeof PROJECTS)[] = ['housses', 'chateau', 'dathy', 'moulin', 'entrepreneurs', 'bocaux']
 
+// où mène chaque marche du fil d'Ariane
+const CRUMB_TO: Record<string, string> = {
+  Services: '/expertises/site-internet',
+  'Orion Web': '/expertises/site-internet',
+  'Orion Growth': '/expertises/referencement',
+}
+
 function Page({ id, mobile }: { id: ServiceId; mobile: boolean }) {
   const h = EXPERTISES_HERO[id]
   const S = SERVICES[id]
   const parts = h.crumb.split(' / ')
-  const name = parts[parts.length - 1]
+  const name = h.nom || parts[parts.length - 1]
   const keys = [...S.refs.map((r) => r.p), ...AUTRES.filter((k) => !S.refs.some((r) => r.p === k))]
   const fan: Project[] = keys.slice(0, 5).map((k) => PROJECTS[k])
   const CH: Chapter[] = [
@@ -27,7 +34,7 @@ function Page({ id, mobile }: { id: ServiceId; mobile: boolean }) {
     { id: 'faq', name: 'Questions', time: '', bg: '#f1ede4', fg: '#0e0e0c' },
     { id: 'fin', name: 'À vous', time: '', bg: '#08102a', fg: '#f4f4f1' },
   ]
-  const crumb = parts.map((t, i) => (i === parts.length - 1 ? { t } : { t, to: '/expertises/site-internet' }))
+  const crumb = parts.map((t, i) => (i === parts.length - 1 ? { t } : { t, to: CRUMB_TO[t] }))
   return (
     <div className={mobile ? 'lr lr-m lr-pg' : 'lr lr-pg'} data-chapters={JSON.stringify(CH)}>
       <Hud chapters={CH} />

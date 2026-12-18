@@ -1,4 +1,5 @@
 import { PROJECTS } from '../components/services/servicesData'
+import { SAT_OR_NULL } from '../sites'
 import type { Chapter, Project } from './shell'
 import { Fin, Hud, Menu, Pied, Toutes } from './shell'
 import { Allume, Cas, Galerie, Ouverture } from './blocks'
@@ -16,8 +17,10 @@ function Page({ view, mobile }: { view: string; mobile: boolean }) {
   const r = REALS[view]
   const p = PROJECTS[r.key as keyof typeof PROJECTS] as Project
   const [first, ...rest] = r.secs
-  const fan = (Object.keys(PROJECTS) as (keyof typeof PROJECTS)[])
-    .filter((k) => k !== r.key && k !== 'admin')
+  // sur le site d'un studio, les autres projets sont ceux de ce studio
+  const keys = SAT_OR_NULL ? SAT_OR_NULL.projets : (Object.keys(PROJECTS) as (keyof typeof PROJECTS)[])
+  const fan = keys
+    .filter((k) => k !== r.key && (SAT_OR_NULL || k !== 'admin'))
     .slice(0, 5)
     .map((k) => PROJECTS[k] as Project)
   const shot = r.shot || p.real

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from './Link'
 import { CARDS, articlePath } from '../components/articles'
 import { SECTORS } from '../components/sectors/sectors'
 import { PROJECTS } from '../components/services/servicesData'
@@ -24,7 +24,7 @@ const chap = (id: string, name: string, bg: string, fg = '#0e0e0c'): Chapter => 
 })
 
 /** L'en-tête d'une page index : un titre sur deux lignes, et une phrase. */
-function Tete({
+export function Tete({
   ch,
   k,
   a,

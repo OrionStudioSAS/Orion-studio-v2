@@ -2018,9 +2018,16 @@
 }
 .lr-ft-main {
   display: grid;
-  grid-template-columns: 360px 1fr;
   gap: 90px;
   padding: 130px 120px 110px;
+}
+/* le studio et ses coordonnées sur une ligne, le plan du site sur toute la largeur en dessous */
+.lr-ft-id {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: 60px;
 }
 .lr-ft-logo {
   display: inline-flex;
@@ -2032,7 +2039,7 @@
   color: inherit;
 }
 .lr-ft-id p {
-  margin: 26px 0 44px;
+  margin: 26px 0 0;
   font: 400 17px/1.5 'Geist';
   opacity: 0.6;
 }
@@ -2056,7 +2063,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 30px 0 0;
+  margin: 26px 0 0;
   padding: 0;
   list-style: none;
   font: 400 15px/1.4 'Geist';
@@ -2072,9 +2079,16 @@
 }
 .lr-ft-grid {
   display: grid;
-  grid-template-columns: repeat(4, max-content);
+  grid-template-columns: repeat(5, max-content);
   justify-content: space-between;
   gap: 32px;
+  padding-top: 56px;
+  border-top: 1px solid rgba(244, 244, 241, 0.14);
+}
+.lr-ft-2 {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
 }
 .lr-ft-k {
   display: block;
@@ -2127,13 +2141,16 @@
 .lr-ft-legal button:hover {
   color: var(--fg);
 }
-.lr-m .lr-ft-main {
+.lr-m .lr-ft-id {
   grid-template-columns: 1fr;
+  gap: 36px;
+}
+.lr-m .lr-ft-main {
   gap: 60px;
   padding: 90px 21px 70px;
 }
 .lr-m .lr-ft-id p {
-  margin: 20px 0 32px;
+  margin: 20px 0 0;
   font-size: 16px;
 }
 .lr-m .lr-ft-mail {
@@ -2143,14 +2160,7 @@
   grid-template-columns: 1fr 1fr;
   justify-content: stretch;
   gap: 44px 20px;
-}
-.lr-m .lr-ft-c.wide .lr-ft-ls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 20px;
-}
-.lr-m .lr-ft-c.wide {
-  grid-column: 1 / -1;
+  padding-top: 44px;
 }
 .lr-m .lr-ft-legal {
   flex-direction: column;

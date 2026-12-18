@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 export function MobileMenu() {
   return (
     <nav className="mo-menu" id="m-menu" aria-label="Menu">
-      <div className="mo-mk">Expertises</div>
+      <div className="mo-mk">Services</div>
       <div className="mo-mg">
         <Link to="/expertises/site-internet" className="mo-mi" data-exp="site-internet">
           <img className="pxsvg picon" src="/px/picon-89906f55.svg" alt="" width={20} height={20} />
@@ -22,25 +22,9 @@ export function MobileMenu() {
           <img className="pxsvg picon" src="/px/picon-808b4de1.svg" alt="" width={20} height={20} />
           <span>E-commerce</span>
         </Link>
-        <Link
-          to="/expertises/developpement-applications"
-          className="mo-mi"
-          data-exp="developpement-applications"
-        >
-          <img className="pxsvg picon" src="/px/picon-8236c841.svg" alt="" width={20} height={20} />
-          <span>Développement d’applications</span>
-        </Link>
-        <Link to="/expertises/configurateur-3d" className="mo-mi" data-exp="configurateur-3d">
-          <img className="pxsvg picon" src="/px/picon-3d.svg" alt="" width={20} height={20} />
-          <span>Configurateur 3D</span>
-        </Link>
-        <Link to="/expertises/saas" className="mo-mi" data-exp="saas">
-          <img className="pxsvg picon" src="/px/picon-saas.svg" alt="" width={20} height={20} />
-          <span>SaaS</span>
-        </Link>
-        <Link to="/expertises/automatisations" className="mo-mi" data-exp="automatisations">
-          <img className="pxsvg picon" src="/px/picon-163f1643.svg" alt="" width={20} height={20} />
-          <span>Automatisations</span>
+        <Link to="/expertises/referencement" className="mo-mi" data-exp="referencement">
+          <img className="pxsvg picon" src="/px/picon-43178318.svg" alt="" width={20} height={20} />
+          <span>Référencement</span>
         </Link>
         <Link to="/expertises/seo" className="mo-mi" data-exp="seo">
           <img className="pxsvg picon" src="/px/picon-43178318.svg" alt="" width={20} height={20} />
@@ -53,6 +37,22 @@ export function MobileMenu() {
         <Link to="/expertises/sea" className="mo-mi" data-exp="sea">
           <img className="pxsvg picon" src="/px/picon-011bf99b.svg" alt="" width={20} height={20} />
           <span>SEA</span>
+        </Link>
+        <Link to="/expertises/configurateur-3d" className="mo-mi" data-exp="configurateur-3d">
+          <img className="pxsvg picon" src="/px/picon-3d.svg" alt="" width={20} height={20} />
+          <span>Orion 3D</span>
+        </Link>
+        <Link to="/expertises/automatisations" className="mo-mi" data-exp="automatisations">
+          <img className="pxsvg picon" src="/px/picon-163f1643.svg" alt="" width={20} height={20} />
+          <span>Orion Automation</span>
+        </Link>
+        <Link
+          to="/expertises/developpement-applications"
+          className="mo-mi"
+          data-exp="developpement-applications"
+        >
+          <img className="pxsvg picon" src="/px/picon-8236c841.svg" alt="" width={20} height={20} />
+          <span>Orion Software</span>
         </Link>
       </div>
       <div className="mo-mk">Pour qui ?</div>

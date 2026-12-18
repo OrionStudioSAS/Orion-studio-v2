@@ -1,6 +1,7 @@
 import { G, ST, anim, $, $$, split, onWin, onView, goTo, smoothTo } from './core'
 import { videoStories } from './localPages'
 import { blocks, blocksUI } from './laboPages'
+import { satellites } from './satellites'
 
 /* ---------- Labo : l'accueil raconté comme une nuit ----------
    Une seule histoire au défilement. Le fond de la page est calculé en continu : chaque chapitre
@@ -107,6 +108,8 @@ function laboRecit(R, mob) {
   pied(root)
 
   blocksUI(root, anim)
+  // les sites des studios : chacun son geste
+  satellites(root, anim)
 
   if (!anim) {
     root.classList.add('static')

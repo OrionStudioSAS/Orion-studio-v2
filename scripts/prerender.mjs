@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const ssr = join(root, 'dist-ssr')
 
-const { render, ROUTES, SERVICES, SITE, TITLES, ORG_DESCRIPTION, HOME_DESCRIPTION } = await import(
+const { render, ROUTES, SERVICES, SITE, TITLES, ORG_DESCRIPTION, HOME_DESCRIPTION, CUR, SITES, IS_STUDIO } = await import(
   pathToFileURL(join(ssr, 'prerender.js')).href
 )
 
@@ -53,17 +53,31 @@ const firstH1 = (html) => {
   const m = html.match(/<h1[^>]*>(.*?)<\/h1>/s)
   return m ? text(m[1]) : ''
 }
-const short = (title) => title.replace(/ — Orion Studio$/, '').replace(/^Orion Studio — /, '')
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const short = (title) =>
+  title.replace(new RegExp(` — ${esc(CUR.name)}$`), '').replace(new RegExp(`^${esc(CUR.name)} — `), '')
+
+// les questions d'une page, lues dans son HTML (blocs « Questions fréquentes »)
+const faqOf = (html) =>
+  [...html.matchAll(/class="lr-fq-q"[^>]*><span>(.*?)<\/span>.*?class="lr-fq-a"[^>]*><p>(.*?)<\/p>/gs)].map((m) => [
+    text(m[1]),
+    text(m[2]),
+  ])
+
+// sur les sites des studios, les études de cas sont celles d'Orion Studio : la page de référence reste là-bas
+const shared = (path) => !IS_STUDIO && (/^\/realisations\/./.test(path) || path === '/orion-admin')
+const canonicalOf = (path) => (shared(path) ? SITES.studio.url : SITE) + (path === '/' ? '/' : path)
 
 /* ---------- données structurées ---------- */
 const ORG_ID = `${SITE}/#org`
 const ORG = {
   '@type': 'ProfessionalService',
   '@id': ORG_ID,
-  name: 'Orion Studio',
+  name: CUR.name,
   url: `${SITE}/`,
   logo: `${SITE}/favicon.svg`,
-  image: `${SITE}/images/bc42c16dc85167.png`,
+  image: `${SITE}${CUR.og}`,
+  ...(IS_STUDIO ? {} : { parentOrganization: { '@type': 'Organization', name: 'Orion Studio', url: `${SITES.studio.url}/` } }),
   email: 'hello@orion-studio.io',
   description: ORG_DESCRIPTION,
   address: {
@@ -76,22 +90,18 @@ const ORG = {
   // basés à Paris, mais on travaille partout en France, à distance
   areaServed: { '@type': 'Country', name: 'France' },
   availableLanguage: ['fr', 'en'],
-  knowsAbout: [
-    'Création de site internet',
-    'Site e-commerce Shopify',
-    'Développement d’applications web',
-    'SaaS',
-    'SEO',
-    'GEO',
-    'SEA',
-    'Automatisation',
-  ],
+  knowsAbout: {
+    studio: ['Création de site internet', 'Site e-commerce Shopify', 'SEO', 'GEO', 'SEA'],
+    '3d': ['Configurateur 3D', 'Personnalisation de produits', 'Expériences 3D interactives', 'WebGL'],
+    automation: ['Automatisation', 'Interconnexion des outils', 'Automatisation des processus métiers', 'Make'],
+    software: ['Développement d’applications web', 'SaaS', 'Espace client', 'Back-office'],
+  }[CUR.id],
 }
 const WEBSITE = {
   '@type': 'WebSite',
   '@id': `${SITE}/#website`,
   url: `${SITE}/`,
-  name: 'Orion Studio',
+  name: CUR.name,
   inLanguage: 'fr-FR',
   publisher: { '@id': ORG_ID },
 }
@@ -123,7 +133,7 @@ const faqPage = (url, pairs) =>
   }
 
 function graph(route, html, title, description) {
-  const url = SITE + (route.path === '/' ? '/' : route.path)
+  const url = canonicalOf(route.path)
   const name = short(title)
   const page = {
     '@type': 'WebPage',
@@ -149,8 +159,8 @@ function graph(route, html, title, description) {
       provider: { '@id': ORG_ID },
       areaServed: FRANCE,
     })
-    const faq = (SERVICES[v] && SERVICES[v].faq) || []
-    const f = faqPage(url, faq.map((x) => [x.q, x.a]))
+    const faq = IS_STUDIO && SERVICES[v] ? SERVICES[v].faq.map((x) => [x.q, x.a]) : faqOf(html)
+    const f = faqPage(url, faq)
     if (f) out.push(f)
   } else if (route.path.startsWith('/creation-site-internet/')) {
     const city = name.replace(/^Création de site internet à /, '')
@@ -167,7 +177,7 @@ function graph(route, html, title, description) {
     out.push({
       '@type': 'Service',
       name,
-      serviceType: 'Création de site internet',
+      serviceType: IS_STUDIO ? 'Création de site internet' : CUR.name.replace('Orion ', ''),
       description,
       url,
       provider: { '@id': ORG_ID },
@@ -192,6 +202,9 @@ function graph(route, html, title, description) {
       author: { '@id': ORG_ID },
       publisher: { '@id': ORG_ID },
     })
+  } else if (route.path === '/' && !IS_STUDIO) {
+    const f = faqPage(url, faqOf(html))
+    if (f) out.push(f)
   } else if (route.path === '/faq') {
     const pairs = [...html.matchAll(/<h3[^>]*>(.*?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/gs)].map((m) => [text(m[1]), text(m[2])])
     const f = faqPage(url, pairs)
@@ -217,18 +230,18 @@ const pages = ROUTES.filter((r) => r.path !== '*' && !r.path.startsWith('/labo')
 
 for (const route of pages) {
   const html = await render(route.path)
-  const title = TITLES[route.view] || `${firstH1(html)} — Orion Studio`
+  const title = TITLES[route.view] || `${firstH1(html)} — ${CUR.name}`
   const description = cut(route.path === '/' ? HOME_DESCRIPTION : firstLead(html) || ORG_DESCRIPTION)
-  const url = SITE + (route.path === '/' ? '/' : route.path)
+  const url = canonicalOf(route.path)
   const head = [
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="Orion Studio" />`,
+    `<meta property="og:site_name" content="${attr(CUR.name)}" />`,
     `<meta property="og:locale" content="fr_FR" />`,
     `<meta property="og:title" content="${attr(title)}" />`,
     `<meta property="og:description" content="${attr(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${SITE}/images/bc42c16dc85167.png" />`,
+    `<meta property="og:image" content="${SITE}${CUR.og}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<style>#root>[data-pre]{display:none}</style>`,
     `<script type="application/ld+json">${JSON.stringify(graph(route, html, title, description)).replace(/</g, '\\u003c')}</script>`,
@@ -243,7 +256,7 @@ for (const route of pages) {
   const file = route.path === '/' ? join(dist, 'index.html') : join(dist, route.path.slice(1) + '.html')
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, page)
-  if (!/^\/(mentions-legales|confidentialite)$/.test(route.path)) urls.push(url)
+  if (!/^\/(mentions-legales|confidentialite)$/.test(route.path) && !shared(route.path)) urls.push(url)
 }
 
 /* ---------- sitemap et robots ---------- */

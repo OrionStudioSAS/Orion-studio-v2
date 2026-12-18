@@ -1,5 +1,6 @@
 import type React from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from './Link'
+import { IS_STUDIO } from '../site'
 import { Arrow, css } from './shell'
 
 /**
@@ -28,6 +29,7 @@ export function Ouverture({
   capt,
   sub,
   scene,
+  site,
 }: {
   ch: number
   crumb: Crumb[]
@@ -40,6 +42,8 @@ export function Ouverture({
   sub?: string
   /** une scène posée sur l'image : ratio de l'image, décalage de la fenêtre de départ (en part d'écran) et contenu */
   scene?: { ratio: number; pan?: number; children: React.ReactNode }
+  /** le métier vit sur le site d'un studio : un seul bouton, vers ce site */
+  site?: string
 }) {
   return (
     <section className="lr-ch lr-ov" data-ch={ch}>
@@ -68,14 +72,22 @@ export function Ouverture({
             <span className="lr-l serif">{b}</span>
           </h1>
           <p className="lr-ov-lead">{lead}</p>
-          <div className="lr-ov-b">
-            <a className="lr-btn" data-go="cta">
-              Démarrer un projet
-            </a>
-            <Link to="/realisations" className="lr-btn lr-btn-g">
-              Voir nos réalisations
-            </Link>
-          </div>
+          {site ? (
+            <div className="lr-ov-b lr-ov-site">
+              <a className="lr-btn" href={site} target="_blank" rel="noopener">
+                Voir le site <i aria-hidden="true">↗</i>
+              </a>
+            </div>
+          ) : (
+            <div className="lr-ov-b">
+              <a className="lr-btn" data-go="cta">
+                Démarrer un projet
+              </a>
+              <Link to="/realisations" className="lr-btn lr-btn-g">
+                Voir nos réalisations
+              </Link>
+            </div>
+          )}
           <span className="lr-proof">
             <Star /> 5/5 sur Google · Paris · France
           </span>
@@ -176,7 +188,16 @@ export function Pile({
 }
 
 /** Les questions : la colonne de gauche reste, les réponses s'ouvrent en douceur. */
-export function Questions({ ch, items }: { ch: number; items: { q: string; a: string }[] }) {
+export function Questions({
+  ch,
+  items,
+  all = IS_STUDIO,
+}: {
+  ch: number
+  items: { q: string; a: string }[]
+  /** le lien vers la page de toutes les questions (Orion Studio seulement) */
+  all?: boolean
+}) {
   return (
     <section className="lr-ch lr-faq" data-ch={ch}>
       <div className="lr-faq-in">
@@ -186,9 +207,11 @@ export function Questions({ ch, items }: { ch: number; items: { q: string; a: st
             Les questions
             <span className="serif">qu’on nous pose.</span>
           </h2>
-          <Link to="/faq" className="lr-link">
-            Toute la FAQ <Arrow />
-          </Link>
+          {all && (
+            <Link to="/faq" className="lr-link">
+              Toute la FAQ <Arrow />
+            </Link>
+          )}
         </div>
         <div className="lr-faq-l">
           {items.map((x) => (

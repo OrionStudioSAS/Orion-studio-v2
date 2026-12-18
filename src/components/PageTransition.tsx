@@ -4,7 +4,6 @@ import { useLocation, useNavigationType, type Location } from 'react-router-dom'
 import { jumpTo, smoothTo } from '../motion/core'
 import { runPendingAfter } from '../motion/nav'
 import { findRoute, isMobileViewport, loadPage, pageId } from '../pageLoader'
-import { TITLES } from '../seo'
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -12,7 +11,8 @@ const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)'
 const COL_MS = 400
 const ECART = 20 // décalage d'une colonne à l'autre
 const SUIT = 50 // la nuit suit l'orange
-const LU_MS = 150 // le temps minimum pour lire le nom de la page
+const VU_MS = 200 // le temps minimum sous la nuit, pour voir passer l'étoile filante
+const FILE_MS = 480 // la traversée de l'étoile filante
 
 // Orion, à peu près comme dans le ciel : Bételgeuse, Bellatrix, la ceinture (Alnitak, Alnilam, Mintaka), Saïph, Rigel
 const ORION: [number, number][] = [
@@ -34,23 +34,13 @@ const TRAITS: [number, number][] = [
   [4, 6],
 ]
 
-/** Le nom court de la page d'arrivée, tiré du titre de l'onglet. */
-const nomDe = (view: string) =>
-  view === 'accueil' ? 'Orion Studio' : (TITLES[view] || 'Orion Studio').replace(/ — Orion Studio$/, '')
-
 /**
  * Le passage de nuit : des colonnes orange, puis de nuit, tombent l'une après l'autre ;
- * sur la nuit, le ciel s'allume, Orion se trace et le nom de la page d'arrivée monte.
+ * sur la nuit, le ciel s'allume, Orion se trace et une étoile filante traverse l'écran.
  * La nouvelle page prend la place de l'ancienne à l'abri, puis les colonnes continuent leur chute et la découvrent.
  * Si le fichier de la page n'est pas encore arrivé (`ready`), le ciel reste affiché en l'attendant.
  */
-function passage(
-  nom: string,
-  adresse: string,
-  ready: Promise<unknown>,
-  onCovered: () => void,
-  onDone: () => void,
-) {
+function passage(ready: Promise<unknown>, onCovered: () => void, onDone: () => void) {
   const w = innerWidth
   const h = innerHeight
   const n = w < 820 ? 4 : 6
@@ -69,18 +59,7 @@ function passage(
   const nuits = cols('pg-col')
   const ciel = document.createElement('canvas')
   ciel.className = 'pg-ciel'
-  const titre = document.createElement('div')
-  titre.className = 'pg-t'
-  const u = document.createElement('span')
-  u.className = 'pg-u'
-  u.textContent = adresse
-  const hm = document.createElement('span')
-  hm.className = 'pg-h'
-  const hi = document.createElement('span')
-  hi.textContent = nom
-  hm.append(hi)
-  titre.append(u, hm)
-  box.append(ciel, titre)
+  box.append(ciel)
   document.body.append(box)
 
   // le ciel : des étoiles qui scintillent et Orion qui se trace, à droite de l'écran
@@ -101,6 +80,12 @@ function passage(
   const ox = n === 4 ? (w - S) / 2 : w - S - w * 0.07
   const oy = n === 4 ? h * 0.1 : (h - S) / 2
   const pts = ORION.map(([x, y]) => [ox + x * S, oy + y * S])
+  // l'étoile filante : elle part du haut à gauche et file vers le bas à droite, en légère pente
+  const fx = w * (0.04 + Math.random() * 0.12)
+  const fy = h * (0.08 + Math.random() * 0.14)
+  const fl = Math.hypot(w, h) * 0.75
+  const fa = (18 + Math.random() * 10) * (Math.PI / 180)
+  const queue = Math.max(200, w * 0.26)
   const t0 = performance.now() + COL_MS * 0.7
   let vivant = true
   const ciel1 = (now: number) => {
@@ -135,6 +120,35 @@ function passage(
       const s = i === 0 || i === 6 ? 4 : 3
       ctx.fillRect(x - s / 2, y - s / 2, s, s)
     })
+    // l'étoile filante : une tête vive, une traînée qui s'efface, elle s'éteint en fin de course
+    const f = Math.max(0, Math.min(1, (now - t0 - 60) / FILE_MS))
+    if (f > 0 && f < 1) {
+      const e = 1 - Math.pow(1 - f, 3)
+      const hx = fx + Math.cos(fa) * fl * e
+      const hy = fy + Math.sin(fa) * fl * e
+      const lq = queue * Math.min(1, f * 3) * (1 - f * 0.4)
+      const tx = hx - Math.cos(fa) * lq
+      const ty = hy - Math.sin(fa) * lq
+      const vie = f < 0.75 ? 1 : 1 - (f - 0.75) / 0.25
+      const g = ctx.createLinearGradient(tx, ty, hx, hy)
+      g.addColorStop(0, 'rgba(255, 77, 26, 0)')
+      g.addColorStop(0.6, 'rgba(255, 140, 90, 0.45)')
+      g.addColorStop(1, 'rgba(255, 255, 255, 1)')
+      ctx.globalAlpha = vie
+      ctx.strokeStyle = g
+      ctx.lineCap = 'round'
+      ctx.lineWidth = 2.5
+      ctx.beginPath()
+      ctx.moveTo(tx, ty)
+      ctx.lineTo(hx, hy)
+      ctx.stroke()
+      const halo = ctx.createRadialGradient(hx, hy, 0, hx, hy, 12)
+      halo.addColorStop(0, 'rgba(255, 255, 255, 0.9)')
+      halo.addColorStop(0.35, 'rgba(255, 170, 130, 0.35)')
+      halo.addColorStop(1, 'rgba(255, 77, 26, 0)')
+      ctx.fillStyle = halo
+      ctx.fillRect(hx - 12, hy - 12, 24, 24)
+    }
     ctx.globalAlpha = 1
     requestAnimationFrame(ciel1)
   }
@@ -158,31 +172,13 @@ function passage(
   const couvert = tomber(nuits, 'translateY(-101%)', 'translateY(0)', SUIT, 1)
   const apparait = { duration: 260, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'forwards' as const }
   ciel.animate([{ opacity: 0 }, { opacity: 1 }], { ...apparait, delay: COL_MS * 0.7 })
-  u.animate(
-    [
-      { opacity: 0, transform: 'translateY(12px)' },
-      { opacity: 1, transform: 'none' },
-    ],
-    {
-      ...apparait,
-      delay: COL_MS * 0.8,
-    },
-  )
-  hi.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], {
-    duration: 360,
-    delay: COL_MS * 0.6,
-    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-    fill: 'forwards',
-  })
 
   couvert.then(() => {
     ready.finally(() => {
       onCovered()
-      const reste = Math.max(0, debut + COL_MS + SUIT + ECART * n + LU_MS - performance.now())
+      const reste = Math.max(0, debut + COL_MS + SUIT + ECART * n + VU_MS - performance.now())
       setTimeout(() => {
         const sort = { duration: 200, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' as const }
-        hi.animate([{ transform: 'none' }, { transform: 'translateY(-105%)' }], sort)
-        u.animate([{ opacity: 1 }, { opacity: 0 }], sort)
         ciel.animate([{ opacity: 1 }, { opacity: 0 }], sort)
         // les colonnes continuent leur chute : la nuit d'abord, l'orange derrière
         tomber(nuits, 'translateY(0)', 'translateY(101%)', 0, 1)
@@ -231,7 +227,7 @@ export function PageTransition({ children }: { children: (location: Location) =>
         return
       }
       busyRef.current = true
-      passage(nomDe(route.view), 'orion-studio.io' + latestRef.current.pathname, ready, swap, () => {
+      passage(ready, swap, () => {
         busyRef.current = false
         run() // une autre page a été demandée pendant le rideau
       })

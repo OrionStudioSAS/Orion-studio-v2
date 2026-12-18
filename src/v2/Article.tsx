@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from './Link'
 import { articleBySlug, articlePath, cardBySlug, readTime } from '../components/articles'
 import type { Article, Block } from '../components/articles/types'
 import type { Chapter } from './shell'

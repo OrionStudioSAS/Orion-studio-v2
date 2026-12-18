@@ -10,6 +10,7 @@ export type ServiceId =
   | 'developpement-applications'
   | 'configurateur-3d'
   | 'saas'
+  | 'referencement'
   | 'seo'
   | 'geo'
   | 'sea'
@@ -806,6 +807,47 @@ export const SERVICES: Record<ServiceId, Service> = {
       },
     ],
   },
+  referencement: {
+    what: {
+      title: 'le référencement ?',
+      lead: 'C’est tout le travail qui vous rend visible quand vos clients cherchent ce que vous faites : sur Google, dans les réponses des IA et dans les annonces. Trois leviers, qu’on combine selon vos objectifs.',
+      points: [
+        {
+          t: 'SEO',
+          d: 'Apparaître sur Google sans payer la publicité : technique, vitesse, contenus, fiche Google et suivi des positions.',
+          links: [{ to: '/expertises/seo', label: 'Le SEO' }],
+        },
+        {
+          t: 'GEO',
+          d: 'Être cité par ChatGPT, Perplexity et les réponses IA de Google, grâce à des réponses claires et des données structurées.',
+          links: [{ to: '/expertises/geo', label: 'Le GEO' }],
+        },
+        {
+          t: 'SEA',
+          d: 'Des annonces Google pilotées au nombre de contacts, avec des pages d’atterrissage qui convertissent.',
+          links: [{ to: '/expertises/sea', label: 'Le SEA' }],
+        },
+      ],
+    },
+    steps: [
+      ['On fait le point', 'On regarde votre site, vos concurrents et ce que vos clients recherchent.'],
+      ['On choisit les leviers', 'SEO, GEO, SEA : on combine ce qui sert vos objectifs et votre budget.'],
+      ['On agit', 'Corrections techniques, contenus, données structurées, campagnes.'],
+      ['On mesure', 'Un compte rendu lisible chaque mois : où vous en êtes, et ce qu’on fait ensuite.'],
+    ],
+    after: [
+      {
+        t: 'Un rapport chaque mois',
+        d: 'Un compte rendu lisible : où vous en êtes, et ce qu’on fait ensuite.',
+      },
+      {
+        t: 'Pas de fausse promesse',
+        d: 'Personne ne peut garantir la première place. On s’engage sur un travail mesurable.',
+      },
+    ],
+    refs: [{ p: 'chateau' }],
+    faq: [],
+  },
   seo: {
     what: {
       title: 'le SEO ?',
@@ -1068,6 +1110,9 @@ export const SERVICES: Record<ServiceId, Service> = {
   },
 }
 
+// le référencement : les questions les plus posées sur chacun des trois leviers
+SERVICES.referencement.faq = [...SERVICES.seo.faq, SERVICES.geo.faq[0], SERVICES.sea.faq[0]]
+
 /** Les pages qui vendent un site : on y met en avant le référencement. */
 const SHOP_PAGES: readonly ServiceId[] = [
   'site-internet',
@@ -1089,6 +1134,7 @@ const EXTRA: Record<ServiceId, Point[]> = {
   'developpement-applications': [],
   'configurateur-3d': [],
   saas: [SAAS_GROWTH],
+  referencement: [],
   seo: [SEO_GEO_LINK, ADS],
   geo: [ADS],
   sea: [SEA_SEO],

@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react'
+import { MOVED_ARTICLES, SITE_ID } from './site'
+import { SATELLITE_ROUTES } from './sites/routes'
 
 export type SiteRoute = {
   view: string
@@ -8,8 +10,8 @@ export type SiteRoute = {
   Mobile: () => Promise<ComponentType>
 }
 
-/** Toutes les pages du site. Chaque version (desktop, mobile) est un fichier chargé à la demande. */
-export const ROUTES: SiteRoute[] = [
+/** Les pages d'Orion Studio. Chaque version (desktop, mobile) est un fichier chargé à la demande. */
+const STUDIO_ROUTES: SiteRoute[] = [
   { view: "accueil", path: "/", wrap: "view v-pg", Desktop: () => import('./v2/Accueil').then((m) => m.page(false)), Mobile: () => import('./v2/Accueil').then((m) => m.page(true)) },
   { view: "realisations", path: "/realisations", wrap: "view v-pg", Desktop: () => import('./v2/Pages').then((m) => m.page("realisations", false)), Mobile: () => import('./v2/Pages').then((m) => m.page("realisations", true)) },
   { view: "chateau-larc", path: "/realisations/chateau-larc", wrap: "view v-pg", Desktop: () => import('./v2/Realisation').then((m) => m.realisation("chateau-larc", false)), Mobile: () => import('./v2/Realisation').then((m) => m.realisation("chateau-larc", true)) },
@@ -53,13 +55,13 @@ export const ROUTES: SiteRoute[] = [
   { view: "site-dynamique", path: "/expertises/site-dynamique", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("site-dynamique", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("site-dynamique", true)) },
   { view: "site-concept", path: "/expertises/site-concept", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("site-concept", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("site-concept", true)) },
   { view: "e-commerce", path: "/expertises/e-commerce", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("e-commerce", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("e-commerce", true)) },
-  { view: "developpement-applications", path: "/expertises/developpement-applications", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("developpement-applications", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("developpement-applications", true)) },
-  { view: "configurateur-3d", path: "/expertises/configurateur-3d", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("configurateur-3d", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("configurateur-3d", true)) },
-  { view: "saas", path: "/expertises/saas", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("saas", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("saas", true)) },
+  { view: "developpement-applications", path: "/expertises/developpement-applications", wrap: "view v-pg", Desktop: () => import('./v2/Satellite').then((m) => m.studio("developpement-applications", false)), Mobile: () => import('./v2/Satellite').then((m) => m.studio("developpement-applications", true)) },
+  { view: "configurateur-3d", path: "/expertises/configurateur-3d", wrap: "view v-pg", Desktop: () => import('./v2/Satellite').then((m) => m.studio("configurateur-3d", false)), Mobile: () => import('./v2/Satellite').then((m) => m.studio("configurateur-3d", true)) },
   { view: "seo", path: "/expertises/seo", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("seo", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("seo", true)) },
   { view: "geo", path: "/expertises/geo", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("geo", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("geo", true)) },
   { view: "sea", path: "/expertises/sea", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("sea", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("sea", true)) },
-  { view: "automatisations", path: "/expertises/automatisations", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("automatisations", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("automatisations", true)) },
+  { view: "referencement", path: "/expertises/referencement", wrap: "view v-pg", Desktop: () => import('./v2/Expertise').then((m) => m.expertise("referencement", false)), Mobile: () => import('./v2/Expertise').then((m) => m.expertise("referencement", true)) },
+  { view: "automatisations", path: "/expertises/automatisations", wrap: "view v-pg", Desktop: () => import('./v2/Satellite').then((m) => m.studio("automatisations", false)), Mobile: () => import('./v2/Satellite').then((m) => m.studio("automatisations", true)) },
   { view: "moulin-de-balme", path: "/realisations/moulin-de-balme", wrap: "view v-pg", Desktop: () => import('./v2/Realisation').then((m) => m.realisation("moulin-de-balme", false)), Mobile: () => import('./v2/Realisation').then((m) => m.realisation("moulin-de-balme", true)) },
   { view: "creation-site-internet-versailles", path: "/creation-site-internet/versailles", wrap: "view v-pg", Desktop: () => import('./v2/Ville').then((m) => m.ville("versailles", false)), Mobile: () => import('./v2/Ville').then((m) => m.ville("versailles", true)) },
   { view: "creation-site-internet-cergy", path: "/creation-site-internet/cergy", wrap: "view v-pg", Desktop: () => import('./v2/Ville').then((m) => m.ville("cergy", false)), Mobile: () => import('./v2/Ville').then((m) => m.ville("cergy", true)) },
@@ -79,3 +81,12 @@ export const ROUTES: SiteRoute[] = [
   { view: "orion-admin", path: "/orion-admin", wrap: "view v-pg", Desktop: () => import('./v2/Pages').then((m) => m.page("orion-admin", false)), Mobile: () => import('./v2/Pages').then((m) => m.page("orion-admin", true)) },
   { view: "studio", path: "/le-studio", wrap: "view v-pg", Desktop: () => import('./v2/Studio').then((m) => m.page(false)), Mobile: () => import('./v2/Studio').then((m) => m.page(true)) },
 ]
+
+/** Les pages du site construit : Orion Studio, ou l'un de ses studios. */
+export const ROUTES: SiteRoute[] =
+  SITE_ID === 'studio'
+    ? STUDIO_ROUTES.filter((r) => !MOVED_ARTICLES.some((slug) => r.path === `/ressources/${slug}`))
+    : SATELLITE_ROUTES()
+
+const PATHS = new Set(ROUTES.map((r) => r.path))
+export const hasRoute = (path: string) => PATHS.has(path)

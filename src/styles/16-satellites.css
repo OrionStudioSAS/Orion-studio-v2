@@ -1,0 +1,783 @@
+/* ==========================================================================
+   Les sites des studios : Orion 3D, Orion Automation, Orion Software.
+   La DA d'Orion Studio (mêmes repères : 1440 sur ordinateur, 390 sur mobile, --zvh = hauteur d'écran),
+   et pour chacun son geste : la 3D, le flux, le code.
+   ========================================================================== */
+
+/* ---------- les titres de chapitre ---------- */
+.sat-tt .lr-h2 {
+  margin-top: 18px;
+}
+.sat-tt-p {
+  max-width: 560px;
+  margin-top: 22px;
+  font: 400 18px/1.5 'Geist';
+  opacity: 0.78;
+}
+
+/* ---------- les cartes (pour qui, ressources, autres métiers) ---------- */
+.sat-cards-in {
+  padding: 140px 120px 150px;
+}
+.sat-cards-h {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+.sat-cg-t {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 64px;
+}
+.sat-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+  padding: 30px 28px 26px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 20px;
+  color: inherit;
+  transition:
+    background 0.35s,
+    border-color 0.35s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sat-card:hover {
+  border-color: var(--acc);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  transform: translateY(-4px);
+}
+.sat-card .lr-card-k {
+  margin: 0 0 14px;
+}
+.sat-card b {
+  font: 600 24px/1.15 'Geist';
+  letter-spacing: -0.03em;
+}
+.sat-card p {
+  margin-top: 12px;
+  font: 400 15px/1.5 'Geist';
+  opacity: 0.72;
+}
+.sat-card-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 26px;
+  font: 500 14px/1 'Geist';
+  color: var(--acc);
+}
+.sat-cg.lr-cards {
+  margin-top: 64px;
+}
+.sat-idx-n {
+  margin-top: 72px;
+  font: 400 15px/1.5 'Geist';
+  opacity: 0.7;
+}
+.sat-idx-n a {
+  color: inherit;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---------- la famille Orion ---------- */
+.sat-autres-g {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 64px;
+}
+.sat-autre {
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  padding: 26px 24px 22px;
+  border: 1px solid rgba(244, 244, 241, 0.16);
+  border-radius: 20px;
+  color: inherit;
+  transition:
+    border-color 0.35s,
+    background 0.35s;
+}
+.sat-autre:hover {
+  border-color: var(--acc);
+  background: rgba(244, 244, 241, 0.04);
+}
+.sat-autre b {
+  margin-top: 22px;
+  font: 600 22px/1.15 'Geist';
+  letter-spacing: -0.03em;
+}
+.sat-autre p {
+  margin-top: 10px;
+  font: 400 15px/1.5 'Geist';
+  opacity: 0.72;
+}
+.sat-autre span {
+  margin-top: auto;
+  padding-top: 22px;
+  font: 400 12px/1 'Geist Mono';
+  letter-spacing: 0.03em;
+  opacity: 0.6;
+}
+.sat-autre span i {
+  font-style: normal;
+  color: var(--acc);
+}
+
+/* ---------- les ouvertures ---------- */
+.sat-hero {
+  height: calc(var(--zvh, 100vh) * 1.7);
+}
+.sat-hero-in {
+  position: absolute;
+  left: 120px;
+  top: 50%;
+  z-index: 2;
+  width: 680px;
+  transform: translateY(-46%);
+}
+.sat-h1 {
+  margin-top: 26px;
+  font: 600 80px/0.96 'Geist';
+  letter-spacing: -0.055em;
+}
+.sat-h1 .lr-l {
+  display: block;
+}
+.sat-h1 .serif {
+  margin-top: 8px;
+  font-size: 48px;
+  color: var(--acc);
+}
+.sat-lead {
+  max-width: 520px;
+  margin-top: 28px;
+  font: 400 18px/1.5 'Geist';
+  opacity: 0.8;
+}
+
+/* ---------- le chapitre signature ---------- */
+.sat-sig .lr-st {
+  display: flex;
+  align-items: center;
+}
+.sat-sig-t {
+  position: relative;
+  z-index: 2;
+  width: 520px;
+  margin-left: 120px;
+}
+.sat-sig-t .lr-link {
+  margin-top: 36px;
+}
+
+/* ---------- Orion 3D ---------- */
+.sat3d-c {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sat3d-capt {
+  position: absolute;
+  right: 120px;
+  bottom: 44px;
+  font: 400 12px/1 'Geist Mono';
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.sat3d-hero .lr-scroll {
+  right: auto;
+  left: 120px;
+}
+.sat3d-cfg {
+  height: calc(var(--zvh, 100vh) * 3.4);
+}
+.sat3d-opts {
+  display: grid;
+  gap: 22px;
+  margin-top: 40px;
+}
+.sat3d-g {
+  opacity: 0.45;
+  transition: opacity 0.4s;
+}
+.sat3d-g.cur {
+  opacity: 1;
+}
+.sat3d-o {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.sat3d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid rgba(244, 244, 241, 0.22);
+  border-radius: 999px;
+  font: 500 14px/1 'Geist';
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.sat3d-chip i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.sat3d-chip.on {
+  border-color: #f4f4f1;
+  background: #f4f4f1;
+  color: #0e0e0c;
+}
+/* sans WebGL : la scène laisse sa place au texte */
+.sat3d-off .sat3d-c,
+.sat3d-off .sat3d-capt {
+  display: none;
+}
+
+/* ---------- Orion Automation ---------- */
+.satau-svg {
+  position: absolute;
+  right: 100px;
+  top: 50%;
+  width: 560px;
+  transform: translateY(-50%);
+  overflow: visible;
+}
+.satau-trace {
+  fill: none;
+  stroke: rgba(244, 244, 241, 0.28);
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+  animation: satau-dash 1.4s linear infinite;
+}
+@keyframes satau-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.satau-pk {
+  fill: var(--acc);
+  rx: 3;
+}
+.satau-n rect {
+  fill: #14241a;
+  stroke: rgba(244, 244, 241, 0.22);
+}
+.satau-n circle {
+  fill: #7ed49b;
+  animation: satau-blink 2.4s ease-in-out infinite;
+}
+.satau-n:nth-of-type(2n) circle {
+  animation-delay: -1.2s;
+}
+@keyframes satau-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.satau-n text {
+  fill: #f4f4f1;
+  font: 500 16px 'Geist';
+}
+.satau-flow {
+  height: calc(var(--zvh, 100vh) * (1 + var(--n) * 0.5));
+}
+.satau-steps {
+  position: absolute;
+  left: 700px;
+  top: 50%;
+  width: 340px;
+  transform: translateY(-50%);
+  list-style: none;
+}
+.satau-steps li {
+  position: relative;
+  padding: 0 0 22px 34px;
+  opacity: 0.32;
+  transition: opacity 0.4s;
+}
+.satau-steps li::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 18px;
+  bottom: -2px;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.3;
+}
+.satau-steps li:last-child::before {
+  display: none;
+}
+.satau-steps li i {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 15px;
+  height: 15px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.4s;
+}
+.satau-steps li.on {
+  opacity: 1;
+}
+.satau-steps li.on i {
+  border-color: var(--acc);
+  background: var(--acc);
+}
+.satau-steps li.cur i {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--acc) 25%, transparent);
+}
+.satau-steps b {
+  display: block;
+  font: 600 19px/1.2 'Geist';
+  letter-spacing: -0.02em;
+}
+.satau-steps span {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  margin-top: 6px;
+  font: 400 15px/1.45 'Geist';
+  opacity: 0.75;
+  transition: max-height 0.5s;
+}
+.satau-steps li.cur span {
+  max-height: 80px;
+}
+.satau-log {
+  position: absolute;
+  right: 80px;
+  top: 50%;
+  width: 300px;
+  padding: 22px 22px 16px;
+  border: 1px solid rgba(244, 244, 241, 0.14);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  transform: translateY(-50%);
+}
+.satau-log ul {
+  margin-top: 14px;
+  list-style: none;
+}
+.satau-log li {
+  padding: 7px 0;
+  font: 400 13px/1.4 'Geist Mono';
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+.satau-log li.on {
+  opacity: 0.85;
+  transform: none;
+}
+.satau-log li i {
+  font-style: normal;
+  color: #7ed49b;
+}
+
+/* ---------- Orion Software ---------- */
+.satsw-duo {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  width: 720px;
+  height: 480px;
+  transform: translateY(-50%);
+}
+.satsw-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(244, 244, 241, 0.1);
+}
+.satsw-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(244, 244, 241, 0.25);
+}
+.satsw-bar span {
+  margin-left: 10px;
+  font: 400 12px/1 'Geist Mono';
+  opacity: 0.6;
+}
+.satsw-ed {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 410px;
+  border: 1px solid rgba(244, 244, 241, 0.14);
+  border-radius: 14px;
+  background: #070c20;
+  overflow: hidden;
+}
+.satsw-ed pre {
+  padding: 16px 18px 20px;
+  font: 400 13px/1.75 'Geist Mono';
+  white-space: pre;
+}
+.satsw-ln {
+  display: block;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.satsw-ln.on {
+  opacity: 1;
+  transform: none;
+}
+.c-k {
+  color: #c792ea;
+}
+.c-f {
+  color: #82aaff;
+}
+.c-v {
+  color: #f4f4f1;
+}
+.c-s {
+  color: #c3e88d;
+}
+.c-t {
+  color: #ff9a76;
+}
+.c-p {
+  color: rgba(244, 244, 241, 0.6);
+}
+.satsw-pv {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 370px;
+  border-radius: 14px;
+  background: #f4f4f1;
+  color: #0e0e0c;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.satsw-pv .satsw-bar {
+  border-color: rgba(14, 14, 12, 0.08);
+}
+.satsw-pv .satsw-bar i {
+  background: rgba(14, 14, 12, 0.18);
+}
+.satsw-app {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr 1fr;
+  grid-template-rows: 34px 64px 120px;
+  gap: 10px;
+  height: 270px;
+  padding: 12px;
+}
+.satsw-b {
+  border-radius: 8px;
+  background: #e7e3da;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.35s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.satsw-b.on {
+  opacity: 1;
+  transform: none;
+}
+.satsw-top {
+  grid-column: 1 / -1;
+  background: #0e0e0c;
+}
+.satsw-side {
+  grid-row: 2 / 4;
+  background: #4f8cff;
+}
+.satsw-k1 {
+  background: #ff4d1a;
+}
+.satsw-chart {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 14px;
+}
+.satsw-chart i {
+  flex: 1;
+  height: var(--h);
+  border-radius: 4px 4px 0 0;
+  background: #4f8cff;
+}
+.satsw-build {
+  height: calc(var(--zvh, 100vh) * 3);
+}
+.satsw-ph {
+  margin-top: 36px;
+  list-style: none;
+}
+.satsw-ph li {
+  padding: 16px 0;
+  border-top: 1px solid rgba(244, 244, 241, 0.14);
+  opacity: 0.35;
+  transition: opacity 0.4s;
+}
+.satsw-ph li.cur {
+  opacity: 1;
+}
+.satsw-ph b {
+  font: 600 20px/1.2 'Geist';
+  letter-spacing: -0.02em;
+}
+.satsw-ph span {
+  display: block;
+  margin-top: 6px;
+  font: 400 15px/1.45 'Geist';
+  opacity: 0.8;
+}
+.satsw-stage {
+  position: absolute;
+  right: 120px;
+  top: 50%;
+  width: 520px;
+  height: 420px;
+  transform: translateY(-50%);
+}
+.satsw-stage .satsw-pv {
+  top: 0;
+  bottom: auto;
+  width: 100%;
+}
+.satsw-stage .satsw-app {
+  height: 300px;
+  grid-template-rows: 34px 74px 140px;
+}
+.satsw-stage .satsw-b {
+  opacity: 1;
+  transform: none;
+  transition:
+    background 0.6s,
+    border-color 0.6s;
+}
+/* la maquette : des contours, sans couleur */
+.satsw-stage[data-p='0'] .satsw-b {
+  border: 1.5px dashed rgba(14, 14, 12, 0.35);
+  background: transparent;
+}
+.satsw-stage[data-p='0'] .satsw-chart i {
+  background: rgba(14, 14, 12, 0.12);
+}
+/* le développement : les couleurs arrivent, le reste suit */
+.satsw-stage[data-p='1'] .satsw-k2,
+.satsw-stage[data-p='1'] .satsw-k3 {
+  border: 1.5px dashed rgba(14, 14, 12, 0.35);
+  background: transparent;
+}
+.satsw-term {
+  position: absolute;
+  left: -40px;
+  bottom: 0;
+  width: 300px;
+  padding: 16px 18px;
+  border: 1px solid rgba(244, 244, 241, 0.14);
+  border-radius: 12px;
+  background: #070c20;
+  font: 400 13px/1.8 'Geist Mono';
+  color: #c3e88d;
+}
+.satsw-term span {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.satsw-term span.on {
+  opacity: 1;
+}
+
+/* ---------- sans animation : tout est déjà là ---------- */
+.lr.static .satsw-ln,
+.lr.static .satsw-b,
+.lr.static .satau-log li {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- mobile (repère 390) ---------- */
+.lr-m .sat-cards-in {
+  padding: 96px 20px 100px;
+}
+.lr-m .sat-cards-h {
+  display: block;
+}
+.lr-m .sat-cards-h > .lr-link {
+  margin-top: 28px;
+}
+.lr-m .sat-cg-t,
+.lr-m .sat-autres-g {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 40px;
+}
+.lr-m .sat-card,
+.lr-m .sat-autre {
+  min-height: 0;
+}
+.lr-m .sat-tt-p {
+  font-size: 16px;
+}
+.lr-m .sat-hero-in {
+  left: 20px;
+  top: auto;
+  bottom: 72px;
+  width: 350px;
+  transform: none;
+}
+.lr-m .sat-h1 {
+  font-size: 44px;
+}
+.lr-m .sat-h1 .serif {
+  font-size: 30px;
+}
+.lr-m .sat-lead {
+  margin-top: 18px;
+  font-size: 15px;
+}
+.lr-m .sat-hero .lr-scroll,
+.lr-m .sat3d-capt {
+  display: none;
+}
+.lr-m .sat-sig .lr-st {
+  display: block;
+}
+.lr-m .sat-sig-t {
+  width: 350px;
+  margin: 0 20px;
+  padding-top: 90px;
+}
+.lr-m .sat-sig-t .sat-tt-p {
+  display: none;
+}
+.lr-m .sat3d-cfg .sat-sig-t {
+  position: absolute;
+  bottom: 40px;
+  padding-top: 0;
+}
+.lr-m .sat3d-opts {
+  gap: 14px;
+  margin-top: 22px;
+}
+.lr-m .sat3d-cfg .lr-link {
+  display: none;
+}
+.lr-m .satau-svg {
+  right: 50%;
+  top: 70px;
+  width: 340px;
+  transform: translateX(50%);
+}
+.lr-m .satau-steps {
+  left: 20px;
+  top: auto;
+  bottom: 40px;
+  width: 350px;
+  transform: none;
+}
+.lr-m .satau-steps li {
+  padding-bottom: 12px;
+}
+.lr-m .satau-steps b {
+  font-size: 16px;
+}
+.lr-m .satau-steps span {
+  font-size: 14px;
+}
+.lr-m .satau-log,
+.lr-m .satau-flow .lr-link {
+  display: none;
+}
+.lr-m .satsw-duo {
+  right: 50%;
+  top: 80px;
+  width: 350px;
+  height: 300px;
+  transform: translateX(50%);
+}
+.lr-m .satsw-ed {
+  width: 260px;
+}
+.lr-m .satsw-ed pre {
+  font-size: 10px;
+}
+.lr-m .satsw-pv {
+  width: 240px;
+}
+.lr-m .satsw-app {
+  grid-template-columns: 44px 1fr 1fr 1fr;
+  grid-template-rows: 22px 40px 70px;
+  gap: 6px;
+  height: 170px;
+  padding: 8px;
+}
+.lr-m .satsw-stage {
+  right: 20px;
+  top: auto;
+  bottom: 90px;
+  width: 350px;
+  height: 260px;
+  transform: none;
+}
+.lr-m .satsw-stage .satsw-pv {
+  width: 100%;
+}
+.lr-m .satsw-stage .satsw-app {
+  height: 200px;
+  grid-template-rows: 24px 50px 90px;
+}
+.lr-m .satsw-term {
+  left: auto;
+  right: 0;
+  bottom: -20px;
+  width: 220px;
+  font-size: 11px;
+}
+.lr-m .satsw-ph {
+  margin-top: 20px;
+}
+.lr-m .satsw-ph span {
+  display: none;
+}
+.lr-m .satsw-ph li {
+  padding: 10px 0;
+}
+
+/* les pages des studios sur Orion Studio : le bouton vers leur site reste visible sur mobile */
+.lr-m .lr-ov-b.lr-ov-site {
+  display: flex;
+  margin-top: 20px;
+}
+.lr-ov-site .lr-btn i {
+  margin-left: 8px;
+  font-style: normal;
+}

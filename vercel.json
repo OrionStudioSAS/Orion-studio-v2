@@ -1,5 +1,30 @@
 {
   "cleanUrls": true,
-  "redirects": [{ "source": "/expertises/google-ads", "destination": "/expertises/sea", "permanent": true }],
+  "redirects": [
+    {
+      "source": "/expertises/google-ads",
+      "has": [{ "type": "host", "value": "(?:www\\.)?orion-studio\\.io" }],
+      "destination": "/expertises/sea",
+      "permanent": true
+    },
+    {
+      "source": "/expertises/saas",
+      "has": [{ "type": "host", "value": "(?:www\\.)?orion-studio\\.io" }],
+      "destination": "/expertises/developpement-applications",
+      "permanent": true
+    },
+    {
+      "source": "/ressources/automatiser-devis-make",
+      "has": [{ "type": "host", "value": "(?:www\\.)?orion-studio\\.io" }],
+      "destination": "https://orion-studio-automation.fr/ressources/automatiser-devis-make",
+      "permanent": true
+    },
+    {
+      "source": "/ressources/espace-client",
+      "has": [{ "type": "host", "value": "(?:www\\.)?orion-studio\\.io" }],
+      "destination": "https://orion-studio-software.fr/ressources/espace-client",
+      "permanent": true
+    }
+  ],
   "rewrites": [{ "source": "/((?!images/|px/|media/|assets/|favicon).*)", "destination": "/spa" }]
 }

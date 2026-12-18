@@ -1,8 +1,9 @@
 import type React from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from './Link'
 import type { PROJECTS } from '../components/services/servicesData'
 import { REVIEWS } from '../components/shared/reviewsData'
-import { EXPERTISES, MENU, PROFILS, REALISATIONS, STUDIO, VILLES } from './siteMap'
+import { CUR, IS_STUDIO } from '../site'
+import { FOOTER, MENU, REALISATIONS } from './siteMap'
 import type { L } from './siteMap'
 
 /**
@@ -37,7 +38,7 @@ export function Hud({ chapters }: { chapters: readonly Chapter[] }) {
       <div className="lr-bar">
         <Link to="/" className="lr-logo">
           <img className="pxsvg" src="/px/omark-214dbacb.svg" alt="" width={18} height={18} />
-          Orion Studio
+          {CUR.name}
         </Link>
         <div className="lr-chap" aria-live="polite">
           <span className="lr-chap-t">{chapters[0].name}</span>
@@ -143,7 +144,17 @@ export function Projets({
 }
 
 /** Toutes les réalisations, en une seule scène : les captures arrivent en éventail quand on arrive dessus. */
-export function Toutes({ ch, fan, k = 'Nos réalisations' }: { ch: number; fan: Project[]; k?: string }) {
+export function Toutes({
+  ch,
+  fan,
+  k = 'Nos réalisations',
+  p = `${REALISATIONS.length} projets en ligne : golf, e-commerce, start-up, associations, artisans…`,
+}: {
+  ch: number
+  fan: Project[]
+  k?: string
+  p?: string
+}) {
   return (
     <section className="lr-ch lr-tt" data-ch={ch} style={css({ '--n': fan.length })}>
       <div className="lr-tt-in">
@@ -153,7 +164,7 @@ export function Toutes({ ch, fan, k = 'Nos réalisations' }: { ch: number; fan: 
             Voir tous
             <span className="serif">nos projets.</span>
           </h2>
-          <p>{REALISATIONS.length} projets en ligne : golf, e-commerce, start-up, associations, artisans…</p>
+          <p>{p}</p>
           <Link to="/realisations" className="lr-btn">
             Toutes les réalisations <Arrow />
           </Link>
@@ -237,8 +248,9 @@ export function Etapes({
 }
 
 /** 7. Les avis : un à la fois, des flèches pour passer de l'un à l'autre. */
-export function Avis({ ch }: { ch: number }) {
-  const list = REVIEWS.filter((x) => x.quote)
+/** only : les noms des projets dont on montre l'avis (tous par défaut). */
+export function Avis({ ch, only }: { ch: number; only?: string[] }) {
+  const list = REVIEWS.filter((x) => x.quote && (!only || only.includes(x.name)))
   const n = list.length
   return (
     <section className="lr-ch lr-avis" data-ch={ch}>
@@ -433,11 +445,8 @@ export function Menu() {
   )
 }
 
-// le studio, sans les réalisations ni les ressources
-const FT_STUDIO = STUDIO.filter((l) => l.to !== '/realisations' && l.to !== '/ressources')
-
-const Col = ({ k, links, wide }: { k: string; links: L[]; wide?: boolean }) => (
-  <div className={wide ? 'lr-ft-c wide' : 'lr-ft-c'}>
+const Col = ({ k, links }: { k: string; links: L[] }) => (
+  <div className="lr-ft-c">
     <span className="lr-ft-k">{k}</span>
     <div className="lr-ft-ls">
       {links.map((l) => (
@@ -456,41 +465,53 @@ export function Pied(_: { mobile: boolean }) {
       <canvas className="lr-ft-sky" aria-hidden="true" />
       <div className="lr-ft-main">
         <div className="lr-ft-id">
-          <Link to="/" className="lr-ft-logo">
-            <img className="pxsvg" src="/px/omark-214dbacb.svg" alt="" width={22} height={22} />
-            Orion Studio
-          </Link>
-          <p>
-            Studio de design et de développement web à Paris. Sites, e-commerce, applications et visibilité.
-          </p>
-          <a href="mailto:hello@orion-studio.io" className="lr-ft-mail">
-            hello@orion-studio.io
-          </a>
-          <ul className="lr-ft-ct">
-            <li>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=60%20rue%20Fran%C3%A7ois%20Ier%2075008%20Paris"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                60 rue François Ier, 75008 Paris
-              </a>
-            </li>
-            <li>Partout en France en visio</li>
-            <li>
-              <a data-go="cta">Réserver 30 minutes avec Julien ou Théo</a>
-            </li>
-          </ul>
+          <div>
+            <Link to="/" className="lr-ft-logo">
+              <img className="pxsvg" src="/px/omark-214dbacb.svg" alt="" width={22} height={22} />
+              {CUR.name}
+            </Link>
+            <p>{CUR.about}</p>
+          </div>
+          <div>
+            <a href="mailto:hello@orion-studio.io" className="lr-ft-mail">
+              hello@orion-studio.io
+            </a>
+            <ul className="lr-ft-ct">
+              <li>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=60%20rue%20Fran%C3%A7ois%20Ier%2075008%20Paris"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  60 rue François Ier, 75008 Paris
+                </a>
+              </li>
+              <li>Partout en France en visio</li>
+              <li>
+                <a data-go="cta">Réserver 30 minutes avec Julien ou Théo</a>
+              </li>
+            </ul>
+          </div>
         </div>
         <nav className="lr-ft-grid" aria-label="Plan du site">
-          <Col k="Expertises" links={EXPERTISES} wide />
-          <Col k="Pour qui ?" links={PROFILS} />
-          <Col k="Près de chez vous" links={VILLES} />
-          <Col k="Le studio" links={FT_STUDIO} />
+          {FOOTER.map((col, i) =>
+            col.length === 1 ? (
+              <Col k={col[0].k} links={col[0].links} key={i} />
+            ) : (
+              <div className="lr-ft-c lr-ft-2" key={i}>
+                {col.map((g) => (
+                  <Col k={g.k} links={g.links} key={g.k} />
+                ))}
+              </div>
+            ),
+          )}
         </nav>
       </div>
       <div className="lr-ft-legal">
-        <span>© 2026 Orion Studio SAS · RCS 938 775 368</span>
+        <span>
+          © 2026 Orion Studio SAS · RCS 938 775 368
+          {!IS_STUDIO && ' · un studio d’Orion Studio'}
+        </span>
         <div>
           <Link to="/mentions-legales">Mentions légales</Link>
           <Link to="/confidentialite">Confidentialité</Link>

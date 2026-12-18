@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from './Link'
 import { PROJECTS } from '../components/services/servicesData'
 import type { Chapter } from './shell'
 import { Arrow, Fin, Hud, Menu, Pied, Toutes } from './shell'

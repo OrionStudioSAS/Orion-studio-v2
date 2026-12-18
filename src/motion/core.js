@@ -28,6 +28,8 @@ const esc = (s) =>
 /* ---------- écouteurs globaux liés à la page en cours (retirés quand elle se démonte) ---------- */
 let pageAC = new AbortController()
 const onWin = (type, fn, opts = {}) => addEventListener(type, fn, { ...opts, signal: pageAC.signal })
+/** Le signal de la page en cours : il se déclenche quand elle se démonte (pour libérer la 3D, par exemple). */
+const pageSignal = () => pageAC.signal
 const pageTimers = new Set()
 const pageEvery = (fn, ms) => {
   const id = setInterval(fn, ms)
@@ -305,6 +307,7 @@ export {
   pageAfter,
   pageClear,
   resetPageScope,
+  pageSignal,
   fit,
   split,
   onView,

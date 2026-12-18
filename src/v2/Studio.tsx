@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from './Link'
 import { VILLES } from './siteMap'
 import type { Chapter } from './shell'
 import { Arrow, Avis, Etapes, Fin, Hud, Menu, Pied, STEPS, css } from './shell'
@@ -28,7 +28,7 @@ const PP: Record<string, [string, string]> = {
   'pp-julien': ['/px/pp-blink-839f6700.svg', '/px/pp-walk-058adaa0.svg'],
   'pp-theo': ['/px/pp-blink-f3d664dc.svg', '/px/pp-walk-d0b828f3.svg'],
 }
-function Equipage({ mobile }: { mobile: boolean }) {
+export function Equipage({ mobile }: { mobile: boolean }) {
   // l'équipe fait ses allées et venues sans sortir de la fenêtre de départ
   const pos = mobile
     ? { rest: [44, 50, 56], desk: [42, 58], dog: [45, 55] }
@@ -91,15 +91,16 @@ function Equipage({ mobile }: { mobile: boolean }) {
 }
 
 /** L'équipe : le texte s'allume, les trois polaroids se posent. */
-function Equipe({ ch }: { ch: number }) {
+/** quoi : ce que l'équipe dessine et code (vos sites, vos configurateurs…) */
+export function Equipe({ ch, quoi = 'sites' }: { ch: number; quoi?: string }) {
   return (
     <section className="lr-ch lr-studio" data-ch={ch}>
       <div className="lr-studio-in">
         <span className="lr-k">Le studio · Paris · France</span>
         <p className="lr-mani">
           On passe nos journées à <em>dessiner</em>
-          <img className="lr-ip lr-ip-s pxsvg" src="/px/art-13e55d0a.svg" alt="" /> et à <em>coder</em> vos
-          sites, sans relais. Et il y a <img className="lr-ip" src="/images/4f470e228f8d42.png" alt="" />{' '}
+          <img className="lr-ip lr-ip-s pxsvg" src="/px/art-13e55d0a.svg" alt="" /> et à <em>coder</em> vos{' '}
+          {quoi}, sans relais. Et il y a <img className="lr-ip" src="/images/4f470e228f8d42.png" alt="" />{' '}
           Doggy, qui relit tout.
         </p>
         <div className="lr-team">
@@ -159,7 +160,7 @@ const MUR: { src: string; c: string; d: number[]; m: number[] }[] = [
     m: [224, 500, 5, 140],
   },
 ]
-function Coulisses({ ch, mobile }: { ch: number; mobile: boolean }) {
+export function Coulisses({ ch, mobile }: { ch: number; mobile: boolean }) {
   return (
     <section className="lr-ch lr-mur" data-ch={ch} style={css({ '--n': MUR.length })}>
       <div className="lr-st">

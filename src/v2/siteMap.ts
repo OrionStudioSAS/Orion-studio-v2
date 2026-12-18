@@ -1,20 +1,52 @@
+import { SAT_MAP } from '../sites/map'
+
 /** Toutes les pages du site, rangées comme dans le menu et le pied de page du labo. */
 export type L = { t: string; to: string }
 
-export const EXPERTISES: L[] = [
-  { t: 'Site internet', to: '/expertises/site-internet' },
+// Orion Web : les sites internet, le cœur du studio
+export const WEB: L[] = [
+  { t: 'Création de site internet', to: '/expertises/site-internet' },
   { t: 'Site vitrine', to: '/expertises/site-vitrine' },
   { t: 'Site dynamique', to: '/expertises/site-dynamique' },
   { t: 'Site concept', to: '/expertises/site-concept' },
   { t: 'E-commerce', to: '/expertises/e-commerce' },
-  { t: 'Développement d’applications', to: '/expertises/developpement-applications' },
-  { t: 'Configurateur 3D', to: '/expertises/configurateur-3d' },
-  { t: 'SaaS', to: '/expertises/saas' },
-  { t: 'Automatisations', to: '/expertises/automatisations' },
+]
+
+// Orion Growth : être trouvé, sur Google, dans les IA et en publicité
+export const GROWTH: L[] = [
+  { t: 'Référencement', to: '/expertises/referencement' },
   { t: 'SEO', to: '/expertises/seo' },
   { t: 'GEO', to: '/expertises/geo' },
   { t: 'SEA', to: '/expertises/sea' },
 ]
+
+/** Les studios voisins : une page courte ici, et leur propre site pour le détail. */
+export type Voisin = L & { id: string; site: string; d: string }
+export const STUDIOS: Voisin[] = [
+  {
+    id: 'configurateur-3d',
+    t: 'Orion 3D',
+    to: '/expertises/configurateur-3d',
+    site: 'orion-studio-3d.fr',
+    d: 'Configurateurs, personnalisation de produits et expériences 3D.',
+  },
+  {
+    id: 'automatisations',
+    t: 'Orion Automation',
+    to: '/expertises/automatisations',
+    site: 'orion-studio-automation.fr',
+    d: 'Automatisations, outils reliés entre eux et processus métiers.',
+  },
+  {
+    id: 'developpement-applications',
+    t: 'Orion Software',
+    to: '/expertises/developpement-applications',
+    site: 'orion-studio-software.fr',
+    d: 'Applications web et logiciels en ligne (SaaS).',
+  },
+]
+
+export const EXPERTISES: L[] = [...WEB, ...GROWTH, ...STUDIOS]
 
 export const PROFILS: L[] = [
   { t: 'TPE & PME', to: '/pour-qui/tpe-pme' },
@@ -81,9 +113,19 @@ export const STUDIO: L[] = [
 
 /** Le menu : une entrée principale, et ce qu'on montre à côté quand on la survole. */
 // m : sur mobile, le nombre de liens montrés (0 : le groupe est masqué), pour que « Tout voir » tienne à l'écran
-export const MENU: { t: string; to: string; k: string; groups: { k?: string; links: L[]; m?: number }[] }[] =
+export type MenuEntry = { t: string; to: string; k: string; groups: { k?: string; links: L[]; m?: number }[] }
+const STUDIO_MENU: MenuEntry[] =
   [
-    { t: 'Expertises', to: '/expertises/site-internet', k: 'Douze métiers', groups: [{ links: EXPERTISES }] },
+    {
+      t: 'Services',
+      to: '/expertises/site-internet',
+      k: 'Orion Web · Orion Growth',
+      groups: [
+        { k: 'Orion Web', links: WEB },
+        { k: 'Orion Growth', links: GROWTH },
+        { k: 'Nos autres studios', links: STUDIOS },
+      ],
+    },
     {
       t: 'Pour qui ?',
       to: '/pour-qui',
@@ -110,3 +152,23 @@ export const MENU: { t: string; to: string; k: string; groups: { k?: string; lin
     },
     { t: 'Ressources', to: '/ressources', k: 'Guides et articles', groups: [{ links: RESSOURCES, m: 1 }] },
   ]
+
+// le studio, sans les réalisations ni les ressources
+const FT_STUDIO = STUDIO.filter((l) => l.to !== '/realisations' && l.to !== '/ressources')
+
+/** Le pied de page : des colonnes, chacune faite d'un ou plusieurs groupes de liens. */
+export type FooterCol = { k: string; links: L[] }[]
+const STUDIO_FOOTER: FooterCol[] = [
+  [{ k: 'Orion Web', links: WEB }],
+  [
+    { k: 'Orion Growth', links: GROWTH },
+    { k: 'Nos autres studios', links: STUDIOS },
+  ],
+  [{ k: 'Pour qui ?', links: PROFILS }],
+  [{ k: 'Près de chez vous', links: VILLES }],
+  [{ k: 'Le studio', links: FT_STUDIO }],
+]
+
+const SAT = SAT_MAP
+export const MENU: MenuEntry[] = SAT ? SAT.menu : STUDIO_MENU
+export const FOOTER: FooterCol[] = SAT ? SAT.footer : STUDIO_FOOTER

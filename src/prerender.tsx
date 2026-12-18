@@ -8,7 +8,7 @@ import { ROUTES } from './routes'
 import { SERVICES, type ServiceId } from './components/services/servicesData'
 
 export { ROUTES, SERVICES }
-export { SITE, TITLES, ORG_DESCRIPTION, HOME_DESCRIPTION } from './seo'
+export { SITE, TITLES, ORG_DESCRIPTION, HOME_DESCRIPTION, CUR, SITES, IS_STUDIO } from './seo'
 export type { ServiceId }
 
 export async function render(path: string): Promise<string> {

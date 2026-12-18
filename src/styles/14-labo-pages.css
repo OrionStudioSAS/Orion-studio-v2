@@ -1720,3 +1720,51 @@
 .lr-m .lr-au-l b {
   font-size: 15px;
 }
+
+/* ---------- le site du studio voisin : un lien discret, en bas de page ---------- */
+.lr-out-in {
+  padding: 150px 120px;
+  max-width: 1100px;
+}
+.lr-out-t {
+  margin-top: 26px;
+  font: 600 44px/1.1 'Geist';
+  letter-spacing: -0.04em;
+}
+.lr-out-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 36px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+  font: 500 17px/1 'Geist';
+  color: inherit;
+  transition: color 0.25s;
+}
+.lr-out-a:hover {
+  color: var(--acc);
+}
+.lr-out-a i {
+  font-style: normal;
+}
+.lr-out-o {
+  margin-top: 56px;
+  font: 400 13px/1.6 'Geist Mono';
+  opacity: 0.6;
+}
+.lr-out-o a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lr-out-o a:hover {
+  color: var(--acc);
+}
+.lr-m .lr-out-in {
+  padding: 100px 21px;
+}
+.lr-m .lr-out-t {
+  margin-top: 20px;
+  font-size: 30px;
+}
